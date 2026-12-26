@@ -6,4 +6,5 @@ export type OfferItemProps = {
   isSignedIn: boolean;
   isBookmarked: boolean;
   isApplied: boolean;
+  detailsClassName?: string;
 };

@@ -14,12 +14,7 @@ import {
   EmptyTitle
 } from '@/components/ui/empty';
 import { SearchXIcon } from 'lucide-react';
-import { JobPostCard, JobPostCardSkeleton } from './job-card';
-import { JobPostRow, JobPostRowSkeleton } from './job-row';
-import { OffersLayoutView } from './offers-layout-view';
-import { OffersListHeader } from './offers-list-header';
-
-const SKELETON_KEYS = Array.from({ length: 6 }, (_, idx) => idx);
+import { OffersCollection } from './offers-collection';
 
 export async function PostsContainer({
   postsPromise,
@@ -46,27 +41,7 @@ export async function PostsContainer({
   );
 
   return offers.length > 0 ? (
-    <OffersLayoutView
-      savedView={savedView}
-      table={
-        <OffersTable>
-          {offers.map(offer => (
-            <li key={offer.post.id} className="border-b">
-              <JobPostRow {...offer} />
-            </li>
-          ))}
-        </OffersTable>
-      }
-      cards={
-        <OffersGrid>
-          {offers.map(offer => (
-            <li key={offer.post.id}>
-              <JobPostCard {...offer} />
-            </li>
-          ))}
-        </OffersGrid>
-      }
-    />
+    <OffersCollection offers={offers} savedView={savedView} />
   ) : (
     <Empty className="py-20">
       <EmptyHeader>
@@ -77,48 +52,5 @@ export async function PostsContainer({
         <EmptyDescription>Clear a filter or widen the salary range to see more.</EmptyDescription>
       </EmptyHeader>
     </Empty>
-  );
-}
-
-export function PostsContainerSkeleton({ savedView }: { savedView: OffersView }) {
-  return (
-    <OffersLayoutView
-      savedView={savedView}
-      table={
-        <OffersTable>
-          {SKELETON_KEYS.map(key => (
-            <li key={key} className="border-b">
-              <JobPostRowSkeleton />
-            </li>
-          ))}
-        </OffersTable>
-      }
-      cards={
-        <OffersGrid>
-          {SKELETON_KEYS.map(key => (
-            <li key={key}>
-              <JobPostCardSkeleton />
-            </li>
-          ))}
-        </OffersGrid>
-      }
-    />
-  );
-}
-
-function OffersTable({ children }: React.PropsWithChildren) {
-  return (
-    <>
-      <OffersListHeader />
-      <ul>{children}</ul>
-    </>
-  );
-}
-
-function OffersGrid({ children }: React.PropsWithChildren) {
-  return (
-    <ul className="grid grid-cols-1 gap-3 md:gap-4 p-4 md:p-6 @min-[40rem]:grid-cols-2 @min-[68rem]:grid-cols-3">
-      {children}
-    </ul>
   );
 }

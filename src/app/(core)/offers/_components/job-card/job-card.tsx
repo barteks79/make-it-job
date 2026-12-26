@@ -10,7 +10,14 @@ import { ExperienceLevel } from './experience-level';
 import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
 import { type OfferItemProps } from './offer-item';
 
-export function JobPostCard({ post, company, isSignedIn, isBookmarked, isApplied }: OfferItemProps) {
+export function JobPostCard({
+  post,
+  company,
+  isSignedIn,
+  isBookmarked,
+  isApplied,
+  detailsClassName
+}: OfferItemProps) {
   return (
     <Card className="relative gap-0 h-full py-0 overflow-hidden transition-colors xl:not-has-[[aria-current=true]]:hover:bg-accent/30 has-[[aria-current=true]]:bg-accent/50 has-[[aria-current=true]]:ring-1 has-[[aria-current=true]]:ring-ring">
       <article className="flex flex-col flex-1">
@@ -56,7 +63,7 @@ export function JobPostCard({ post, company, isSignedIn, isBookmarked, isApplied
         </dl>
 
         <footer className="flex gap-2 p-3 border-t">
-          <DetailsButton postId={post.id} />
+          <DetailsButton postId={post.id} className={detailsClassName} />
           <ApplyButton
             size="sm"
             className="relative z-10 flex-1"
