@@ -25,6 +25,7 @@ import {
   FormMessage
 } from '@/components/ui/form';
 
+import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -34,7 +35,7 @@ import { AlertCircleIcon } from 'lucide-react';
 import { changePasswordSchema, type TChangePassword } from '@/types/change-password-schema';
 
 export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
-  const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const form = useForm<TChangePassword>({
     resolver: zodResolver(changePasswordSchema),
@@ -46,24 +47,35 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
   });
 
   const onSubmit = async ({ currentPassword, newPassword }: TChangePassword) => {
-    await authClient.changePassword({
+    let retryAfter: string | null = null;
+
+    const { error } = await authClient.changePassword({
       currentPassword,
       newPassword,
       revokeOtherSessions: true,
       fetchOptions: {
-        onError: async context => {
-          const { response } = context;
-          if (response.status === 429) {
-            const retryAfter = response.headers.get('X-Retry-After');
-            return form.setError('root', {
-              message: `Rate limit exceeded. Retry after ${retryAfter} seconds.`
-            });
-          }
-          form.setError('root', {
-            message: 'Could not change your password. Please try again later.'
-          });
+        onError: ({ response }) => {
+          retryAfter = response.headers.get('X-Retry-After');
         }
       }
+    });
+
+    if (!error) {
+      handleOpenChange(false);
+      toast.success('Password changed');
+      return;
+    }
+
+    if (error.code === 'INVALID_PASSWORD') {
+      form.setError('currentPassword', { message: 'This is not your current password.' });
+      return;
+    }
+
+    form.setError('root', {
+      message:
+        error.status === 429
+          ? `Too many attempts. Try again in ${retryAfter ?? 60} seconds.`
+          : 'Something went wrong. Please try again later.'
     });
   };
 
@@ -76,10 +88,10 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
     <Dialog open={isDialogOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
-        <DialogHeader className="gap-1">
-          <DialogTitle className="text-xl">Change Password</DialogTitle>
-          <DialogDescription className="text-base">
-            Enter your new password below.
+        <DialogHeader className="gap-1.5">
+          <DialogTitle>Change password</DialogTitle>
+          <DialogDescription>
+            You will stay signed in here and be signed out on your other devices.
           </DialogDescription>
         </DialogHeader>
 
@@ -90,9 +102,9 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
               name="currentPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Current Password</FormLabel>
+                  <FormLabel>Current password</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your current password" type="password" {...field} />
+                    <Input type="password" autoComplete="current-password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -104,9 +116,9 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
               name="newPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>New Password</FormLabel>
+                  <FormLabel>New password</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your new password" type="password" {...field} />
+                    <Input type="password" autoComplete="new-password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -118,22 +130,22 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
               name="confirmNewPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm New Password</FormLabel>
+                  <FormLabel>Confirm new password</FormLabel>
                   <FormControl>
-                    <Input placeholder="Confirm your new password" type="password" {...field} />
+                    <Input type="password" autoComplete="new-password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            {form.formState.errors.root && (
+            {form.formState.errors.root ? (
               <Alert variant="destructive">
-                <AlertCircleIcon className="relative top-2" />
-                <AlertTitle>Unexpected error occurred.</AlertTitle>
+                <AlertCircleIcon />
+                <AlertTitle>Password not changed</AlertTitle>
                 <AlertDescription>{form.formState.errors.root.message}</AlertDescription>
               </Alert>
-            )}
+            ) : undefined}
 
             <DialogFooter>
               <DialogClose asChild>
@@ -145,11 +157,11 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
               <Button disabled={form.formState.isSubmitting} type="submit">
                 {form.formState.isSubmitting ? (
                   <>
-                    Changing...
                     <Spinner />
+                    Changing...
                   </>
                 ) : (
-                  'Change Password'
+                  'Change password'
                 )}
               </Button>
             </DialogFooter>

@@ -27,6 +27,7 @@ import {
   FormMessage
 } from '@/components/ui/form';
 
+import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -36,10 +37,10 @@ import { AlertCircleIcon } from 'lucide-react';
 import { setupPasswordSchema, type TSetupPassword } from '@/types/setup-password-schema';
 
 export function SetupPasswordDialog({
-  children,
-  onSetupComplete
-}: { onSetupComplete: () => void } & React.PropsWithChildren) {
-  const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
+  email,
+  children
+}: React.PropsWithChildren<{ email: string }>) {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const router = useRouter();
 
   const form = useForm<TSetupPassword>({
@@ -50,16 +51,16 @@ export function SetupPasswordDialog({
     }
   });
 
-  const onSubmit = async ({ password }: TSetupPassword) => {
-    const success = await setPassword({ password });
+  const onSubmit = async (values: TSetupPassword) => {
+    const { success } = await setPassword(values);
     if (!success) {
       return form.setError('root', {
-        message: 'Failed to set password. Please try again later.'
+        message: 'Something went wrong. Please try again later.'
       });
     }
 
-    setIsDialogOpen(false);
-    onSetupComplete();
+    handleOpenChange(false);
+    toast.success('Password set');
     router.refresh();
   };
 
@@ -72,10 +73,10 @@ export function SetupPasswordDialog({
     <Dialog open={isDialogOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
-        <DialogHeader className="gap-1">
-          <DialogTitle className="text-xl">Setup Password</DialogTitle>
-          <DialogDescription className="text-base">
-            Create a password for your account.
+        <DialogHeader className="gap-1.5">
+          <DialogTitle>Set a password</DialogTitle>
+          <DialogDescription>
+            You will be able to sign in with {email} and this password.
           </DialogDescription>
         </DialogHeader>
 
@@ -88,7 +89,7 @@ export function SetupPasswordDialog({
                 <FormItem>
                   <FormLabel>Password</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your password" type="password" {...field} />
+                    <Input type="password" autoComplete="new-password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -100,22 +101,22 @@ export function SetupPasswordDialog({
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>Confirm password</FormLabel>
                   <FormControl>
-                    <Input placeholder="Confirm your password" type="password" {...field} />
+                    <Input type="password" autoComplete="new-password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            {form.formState.errors.root && (
+            {form.formState.errors.root ? (
               <Alert variant="destructive">
-                <AlertCircleIcon className="relative top-2" />
-                <AlertTitle>Unexpected error occurred.</AlertTitle>
+                <AlertCircleIcon />
+                <AlertTitle>Password not set</AlertTitle>
                 <AlertDescription>{form.formState.errors.root.message}</AlertDescription>
               </Alert>
-            )}
+            ) : undefined}
 
             <DialogFooter>
               <DialogClose asChild>
@@ -127,11 +128,11 @@ export function SetupPasswordDialog({
               <Button disabled={form.formState.isSubmitting} type="submit">
                 {form.formState.isSubmitting ? (
                   <>
-                    Setting up...
                     <Spinner />
+                    Saving...
                   </>
                 ) : (
-                  'Setup Password'
+                  'Set password'
                 )}
               </Button>
             </DialogFooter>
