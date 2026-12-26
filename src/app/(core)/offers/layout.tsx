@@ -14,7 +14,7 @@ export default function OffersLayout({
       {filters}
       <div className="flex flex-col flex-1 overflow-hidden">
         <FiltersHeader />
-        <div className="flex flex-1 min-h-0">
+        <div className="@container flex flex-1 min-h-0">
           {children}
           {details}
         </div>
