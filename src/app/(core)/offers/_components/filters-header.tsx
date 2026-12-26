@@ -1,11 +1,13 @@
 import { Suspense } from 'react';
 import QuickFiltersProvider from '@/store/quick-filters';
+import { getOffersView } from '@/lib/offers-view/get-offers-view';
 import { jobTags } from '@/config/job-tags';
 
 import { Skeleton } from '@/components/ui/skeleton';
 import { FilterInput } from './filter-input';
 import { PositionTag } from './position-tag';
 import { SortingSelect } from './sorting-select';
+import { ViewSwitch } from './view-switch';
 
 export function FiltersHeader() {
   return (
@@ -27,7 +29,11 @@ export function FiltersHeader() {
             ))}
           </ul>
 
-          <div className="row-start-1 col-start-2 md:row-start-2 md:col-start-3">
+          <div className="flex row-start-1 col-start-2 md:row-start-2 md:col-start-3 items-center gap-2">
+            <Suspense fallback={<Skeleton className="w-17.5 h-7.5 rounded-full" />}>
+              <SavedViewSwitch />
+            </Suspense>
+
             <Suspense fallback={<Skeleton className="w-42 h-7.5 rounded-full" />}>
               <SortingSelect />
             </Suspense>
@@ -36,4 +42,8 @@ export function FiltersHeader() {
       </QuickFiltersProvider>
     </header>
   );
+}
+
+async function SavedViewSwitch() {
+  return <ViewSwitch savedView={await getOffersView()} />;
 }

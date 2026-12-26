@@ -2,16 +2,17 @@
 
 import useOptimisticFilter from '@/hooks/use-optimistic-filter';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-// On screens with the details panel the button covers the whole row
-export function DetailsButton({ postId }: { postId: string }) {
+// On screens with the details panel the button covers the whole row or card
+export function DetailsButton({ postId, className }: { postId: string; className?: string }) {
   const [selectedJobId, setOptimisticJobId] = useOptimisticFilter<string>('job', '');
 
   return (
     <Button
       aria-current={selectedJobId === postId}
       onClick={() => setOptimisticJobId(postId)}
-      className="flex-1 cursor-pointer @min-[40rem]:flex-none xl:after:absolute xl:after:inset-0"
+      className={cn('flex-1 cursor-pointer xl:after:absolute xl:after:inset-0', className)}
       variant="outline"
       size="sm"
     >
