@@ -32,6 +32,10 @@ export default function MobileNav() {
               Bookmarks
             </NavItem>
           ) : undefined}
+
+          <NavItem className="text-xl" href="/pricing">
+            Pricing
+          </NavItem>
         </div>
 
         <div className="flex flex-col gap-3">
