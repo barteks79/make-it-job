@@ -47,6 +47,10 @@ type SessionUser = NonNullable<SessionResult['data']>['user'];
 
 const DEFAULT_IMAGE = '/images/user-default1.jpg';
 
+function getInitialImage(user: SessionUser) {
+  return user.image ?? user.providerImage ?? DEFAULT_IMAGE;
+}
+
 export default function ProfileFormProvider({ children }: { children: React.ReactNode }) {
   const { data: auth, isPending, refetch } = authClient.useSession();
 
@@ -72,11 +76,22 @@ function ProfileFormState({
   children: React.ReactNode;
 }) {
   const initialProfile = user.profile as Profile;
-  const initialImage: ImageT = user.image ?? user.providerImage ?? DEFAULT_IMAGE;
+  const initialImage = getInitialImage(user);
 
   const [profile, setProfile] = useState<Profile>(initialProfile);
   const [username, setUsername] = useState<string>(user.name);
   const [image, setImage] = useState<ImageT>(initialImage);
+  const [prevUser, setPrevUser] = useState(user);
+
+  // Follow values changed on the server (e.g. in another tab), but keep unsaved edits otherwise
+  if (user !== prevUser) {
+    setPrevUser(user);
+    if (user.name !== prevUser.name) setUsername(user.name);
+    if (initialImage !== getInitialImage(prevUser)) setImage(initialImage);
+    if (JSON.stringify(user.profile) !== JSON.stringify(prevUser.profile)) {
+      setProfile(initialProfile);
+    }
+  }
 
   return (
     <ProfileFormContext.Provider
