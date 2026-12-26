@@ -1,10 +1,11 @@
 import { cn } from '@/lib/utils';
 
-// The same columns are used by the header, the rows and their skeletons.
-// Below 40rem a row is stacked, from 48rem it also shows the job type and the experience,
-// from 60rem the stack and the post date.
+// The same columns are used by the header, the rows and their skeletons. Below 40rem a row is
+// stacked, from 52.5rem it also shows the job type and the experience, from 59rem the post date
+// and from 75rem the stack. Each breakpoint is the width at which all its columns fit next to
+// the 12rem reserved for the offer name, so recount it after changing a column.
 export const OFFER_ROW_GRID =
-  '@min-[40rem]:grid @min-[40rem]:items-center @min-[40rem]:gap-x-5 @min-[40rem]:grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_auto] @min-[48rem]:grid-cols-[minmax(0,1fr)_10rem_5.5rem_4.5rem_auto] @min-[60rem]:grid-cols-[minmax(0,1.2fr)_10rem_5.5rem_minmax(15rem,1fr)_4.5rem_5rem_auto]';
+  '@min-[40rem]:grid @min-[40rem]:items-center @min-[40rem]:gap-x-5 @min-[40rem]:grid-cols-[minmax(12rem,1fr)_4.5rem_4.5rem_auto] @min-[52.5rem]:grid-cols-[minmax(12rem,1fr)_10rem_5.5rem_4.5rem_auto] @min-[59rem]:grid-cols-[minmax(12rem,1fr)_10rem_5.5rem_4.5rem_5rem_auto] @min-[75rem]:grid-cols-[minmax(12rem,1.2fr)_10rem_5.5rem_minmax(15rem,1fr)_4.5rem_5rem_auto]';
 
 export function OffersListHeader() {
   return (
@@ -17,10 +18,10 @@ export function OffersListHeader() {
     >
       <span>Offer</span>
       <span>Type</span>
-      <span className="hidden @min-[48rem]:block">Experience</span>
-      <span className="hidden @min-[60rem]:block">Stack</span>
+      <span className="hidden @min-[52.5rem]:block">Experience</span>
+      <span className="hidden @min-[75rem]:block">Stack</span>
       <span className="text-right">Salary</span>
-      <span className="hidden @min-[60rem]:block">Posted</span>
+      <span className="hidden @min-[59rem]:block">Posted</span>
       <span className="w-45" />
     </div>
   );
