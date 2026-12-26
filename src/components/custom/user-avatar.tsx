@@ -1,23 +1,17 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 
-export default function CompanyLogo({
-  className,
-  alt,
-  ...props
-}: {
-  image: string | null | undefined;
-  className?: string;
+type UserAvatarProps = {
+  src: string;
   alt: string;
-} & React.ComponentProps<typeof AvatarImage>) {
+  className?: string;
+};
+
+export function UserAvatar({ src, alt, className }: UserAvatarProps) {
   return (
     <Avatar className={cn('size-9 rounded-md', className)}>
-      <AvatarImage
-        className="object-contain object-center"
-        src="/images/user-default1.jpg"
-        alt={alt}
-        {...props}
-      />
+      {/* Fills the square and crops the rest, whatever the proportions of the picture */}
+      <AvatarImage className="object-cover object-center" src={src} alt={alt} />
       <AvatarFallback>
         <AvatarSkeleton />
       </AvatarFallback>

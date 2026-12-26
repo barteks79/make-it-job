@@ -4,7 +4,7 @@ import { authClient } from '@/lib/auth/client';
 import { unauthorized } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
-import CompanyLogo from '@/components/custom/company-logo';
+import { UserAvatar } from '@/components/custom/user-avatar';
 
 import {
   DropdownMenu,
@@ -37,8 +37,7 @@ export default function NavProfileDropdown() {
       <DropdownMenuContent className="min-w-60" align="end" sideOffset={6}>
         <DropdownMenuLabel className="p-0 font-normal">
           <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <CompanyLogo
-              image={user.image}
+            <UserAvatar
               src={getProfileImage(user)}
               className="size-10"
               alt="Profile Picture"
