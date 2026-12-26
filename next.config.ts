@@ -1,23 +1,21 @@
 import type { NextConfig } from 'next';
 
+const storageUrl = process.env.AWS_ENDPOINT_URL_S3;
+
 const nextConfig: NextConfig = {
+  // public address of the storage, used to display files from public buckets
+  env: { NEXT_PUBLIC_STORAGE_URL: storageUrl },
   // enables "use cache" and partial prerendering
   cacheComponents: true,
   // links prefetch only the static shell of a route
   partialPrefetching: true,
   experimental: {
-    serverActions: { bodySizeLimit: '5mb' },
     authInterrupts: true
   },
   images: {
     remotePatterns: [
-      {
-        // local supabase
-        protocol: 'http',
-        hostname: '127.0.0.1',
-        port: '54321',
-        pathname: '/storage/v1/object/sign/make-it-job/**'
-      },
+      // profile pictures
+      ...(storageUrl ? [new URL(`${storageUrl}/avatars/**`)] : []),
       {
         // github avatars
         protocol: 'https',

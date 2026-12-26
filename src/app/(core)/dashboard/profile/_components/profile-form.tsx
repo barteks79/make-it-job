@@ -15,11 +15,12 @@ import { ImageUploader } from '../_components/image-uploader';
 import { SkillDialog } from './skill-dialog';
 import { ResumeUploader } from './resume-uploader';
 
-export function ProfileForm() {
+export function ProfileForm({ resumeName }: { resumeName: string | null }) {
   const profileData = useProfileForm();
 
   const [, formAction, isPending] = useActionState(async () => {
-    await saveProfileChanges(profileData);
+    const { username, initialUsername, profile, initialProfile } = profileData;
+    await saveProfileChanges({ username, initialUsername, profile, initialProfile });
     profileData.refetch({ query: { disableCookieCache: true } });
     toast('Changes were saved');
   }, undefined);
@@ -41,7 +42,7 @@ export function ProfileForm() {
 
         <div className="space-y-2">
           <Label className="text-muted-foreground">Resume</Label>
-          <ResumeUploader />
+          <ResumeUploader initialFileName={resumeName} />
         </div>
       </section>
 
@@ -65,15 +66,6 @@ export function ProfileForm() {
           </div>
         </section>
       </section>
-
-      <div className="flex gap-8">
-        {/* <section className="flex flex-col gap-3">
-          <Label className="text-muted-foreground">Profile Picture</Label>
-          <div className="flex items-center gap-5">
-            <ImageUploader />
-          </div>
-        </section> */}
-      </div>
 
       <section className="col-span-2 flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">

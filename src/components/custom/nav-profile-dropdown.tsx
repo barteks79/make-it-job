@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import DropdownLink from '@/components/custom/dropdown-link';
 import DropdownLogout from './dropdown-logout';
+import { getProfileImage } from '@/lib/storage/get-profile-image';
 
 import { BriefcaseBusinessIcon, InboxIcon, UserIcon, SettingsIcon } from 'lucide-react';
 
@@ -36,7 +37,12 @@ export default function NavProfileDropdown() {
       <DropdownMenuContent className="min-w-60" align="end" sideOffset={6}>
         <DropdownMenuLabel className="p-0 font-normal">
           <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <CompanyLogo image={user.image} className="size-10" alt="Profile Picture" />
+            <CompanyLogo
+              image={user.image}
+              src={getProfileImage(user)}
+              className="size-10"
+              alt="Profile Picture"
+            />
             <div className="grid flex-1 text-sm">
               <span className="truncate font-semibold">{user.name}</span>
               <span className="truncate text-foreground/80">{user.email}</span>

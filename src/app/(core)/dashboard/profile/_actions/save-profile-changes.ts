@@ -8,7 +8,12 @@ import { updateProfile, updateUsername } from './update-db-profile';
 import { shallowCompare } from '@/lib/utils';
 import { type ProfileFormT } from '@/store/profile-form';
 
-export const saveProfileChanges = async (profileData: ProfileFormT) => {
+type ProfileChanges = Pick<
+  ProfileFormT,
+  'username' | 'initialUsername' | 'profile' | 'initialProfile'
+>;
+
+export const saveProfileChanges = async (profileData: ProfileChanges) => {
   const data = await auth.api.getSession({ headers: await headers() });
   if (!data) unauthorized();
 

@@ -2,34 +2,31 @@
 
 import { useState, useContext, createContext, SetStateAction } from 'react';
 import { authClient } from '@/lib/auth/client';
+import { getProfileImage } from '@/lib/storage/get-profile-image';
 import { type Profile } from '@/db/schema';
 
-type ImageT = File | string | null;
-
 export type ProfileFormT = {
-  image: ImageT; // Realtime selected image
-  setImage: (file: File | null) => void;
-  initialImage: ImageT; // Custom image or provider
+  image: string; // Custom, provider or default image
+  isCustomImage: boolean;
   username: string;
   initialUsername: string;
   setUsername: (value: string) => void;
   profile: Profile;
   setProfile: React.Dispatch<SetStateAction<Profile>>;
   initialProfile: Profile;
-  refetch: (query: { query?: { disableCookieCache?: boolean; } }) => void;
+  refetch: (query: { query?: { disableCookieCache?: boolean } }) => Promise<void>;
 };
 
 export const ProfileFormContext = createContext<ProfileFormT>({
-  image: null,
-  setImage: () => {},
-  initialImage: '',
+  image: '',
+  isCustomImage: false,
   username: '',
   initialUsername: '',
   setUsername: () => {},
   profile: { biography: '', skills: [] },
   setProfile: () => {},
   initialProfile: { biography: '', skills: [] },
-  refetch: () => {}
+  refetch: async () => {}
 });
 
 export function useProfileForm() {
@@ -45,10 +42,8 @@ export function useProfileForm() {
 type SessionResult = ReturnType<typeof authClient.useSession>;
 type SessionUser = NonNullable<SessionResult['data']>['user'];
 
-const DEFAULT_IMAGE = '/images/user-default1.jpg';
-
-function getInitialImage(user: SessionUser) {
-  return user.image ?? user.providerImage ?? DEFAULT_IMAGE;
+function isSameList(a: string[] = [], b: string[] = []) {
+  return a.length === b.length && a.every((item, idx) => item === b[idx]);
 }
 
 export default function ProfileFormProvider({ children }: { children: React.ReactNode }) {
@@ -76,29 +71,32 @@ function ProfileFormState({
   children: React.ReactNode;
 }) {
   const initialProfile = user.profile as Profile;
-  const initialImage = getInitialImage(user);
 
   const [profile, setProfile] = useState<Profile>(initialProfile);
   const [username, setUsername] = useState<string>(user.name);
-  const [image, setImage] = useState<ImageT>(initialImage);
   const [prevUser, setPrevUser] = useState(user);
 
-  // Follow values changed on the server (e.g. in another tab), but keep unsaved edits otherwise
+  // Follow values changed on the server (e.g. in another tab), but only in fields without edits
   if (user !== prevUser) {
+    const prevProfile = prevUser.profile as Profile;
+
     setPrevUser(user);
-    if (user.name !== prevUser.name) setUsername(user.name);
-    if (initialImage !== getInitialImage(prevUser)) setImage(initialImage);
-    if (JSON.stringify(user.profile) !== JSON.stringify(prevUser.profile)) {
-      setProfile(initialProfile);
-    }
+    if (username === prevUser.name) setUsername(user.name);
+    setProfile({
+      ...profile,
+      biography:
+        profile.biography === prevProfile.biography ? initialProfile.biography : profile.biography,
+      skills: isSameList(profile.skills, prevProfile.skills)
+        ? initialProfile.skills
+        : profile.skills
+    });
   }
 
   return (
     <ProfileFormContext.Provider
       value={{
-        image,
-        initialImage,
-        setImage,
+        image: getProfileImage(user),
+        isCustomImage: Boolean(user.image),
         username,
         setUsername,
         initialUsername: user.name,
