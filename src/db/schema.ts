@@ -2,11 +2,11 @@ import {
   pgTable,
   uuid,
   text,
-  varchar,
   timestamp,
   boolean,
   jsonb,
-  doublePrecision
+  doublePrecision,
+  pgEnum
 } from 'drizzle-orm/pg-core';
 
 import type { InferSelectModel, InferInsertModel } from 'drizzle-orm';
@@ -19,21 +19,26 @@ const timestamps = {
     .$onUpdate(() => new Date())
 };
 
+export const experienceEnum = pgEnum('experience', ['Junior', 'Mid', 'Senior']);
+export const jobTypeEnum = pgEnum('jobType', ['Full time', 'Part-time', 'Freelance', 'Internship']);
+export const workTypeEnum = pgEnum('workType', ['Remote', 'On-site', 'Hybrid']);
+export const resumeExtensionEnum = pgEnum('resumeExtension', ['.pdf', '.doc', '.docx']);
+
 export type Profile = { biography?: string; skills?: string[] };
 
 export const users = pgTable('user', {
-  id: uuid('id').primaryKey(),
-  name: varchar('name', { length: 50 }).notNull(),
-  email: varchar('email', { length: 100 }).unique().notNull(),
-  emailVerified: boolean('emailVerified').notNull(),
-  image: text('image'),
-  profile: jsonb('profile').$type<Profile>().notNull(),
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').unique().notNull(),
+  emailVerified: boolean('emailVerified').default(false).notNull(),
+  image: text('image'), // object key in the "avatars" bucket
+  profile: jsonb('profile').$type<Profile>().default({}).notNull(),
   providerImage: text('providerImage'),
   ...timestamps
 });
 
 export const accounts = pgTable('account', {
-  id: uuid('id').primaryKey(),
+  id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('userId')
     .notNull()
     .references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
@@ -50,46 +55,46 @@ export const accounts = pgTable('account', {
 });
 
 export const sessions = pgTable('session', {
-  id: uuid('id').primaryKey(),
-  userId: uuid('userId').references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
-  token: text('token').notNull(),
-  expiresAt: timestamp('expiresAt', { withTimezone: true }).defaultNow().notNull(),
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('userId')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+  token: text('token').notNull().unique(),
+  expiresAt: timestamp('expiresAt', { withTimezone: true }).notNull(),
   ipAddress: text('ipAddress'),
   userAgent: text('userAgent'),
   ...timestamps
 });
 
 export const verifications = pgTable('verification', {
-  id: uuid('id').primaryKey(),
+  id: uuid('id').defaultRandom().primaryKey(),
   identifier: text('identifier').notNull(),
   value: text('value').notNull(),
-  expiresAt: timestamp('expiresAt', { withTimezone: true }).defaultNow().notNull(),
+  expiresAt: timestamp('expiresAt', { withTimezone: true }).notNull(),
   ...timestamps
 });
 
 export const companies = pgTable('company', {
-  id: uuid('id').primaryKey(),
-  name: varchar('name', { length: 50 }).notNull().unique(),
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: text('name').notNull().unique(),
   ownerId: uuid('ownerId').references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
-  description: varchar('description', { length: 255 }),
-  image: varchar('image', { length: 50 }),
+  description: text('description'),
+  image: text('image').unique(),
   ...timestamps
 });
 
 export const posts = pgTable('post', {
-  id: uuid('id').primaryKey(),
-  position: varchar('position', { length: 50 }).notNull(),
+  id: uuid('id').defaultRandom().primaryKey(),
+  position: text('position').notNull(),
   companyId: uuid('companyId')
     .references(() => companies.id, { onDelete: 'cascade', onUpdate: 'cascade' })
     .notNull(),
-  experience: text('experience', { enum: ['Junior', 'Mid', 'Senior'] }).notNull(),
-  jobType: text('jobType', {
-    enum: ['Full time', 'Part-time', 'Freelance', 'Internship']
-  }).notNull(),
-  workType: text('workType', { enum: ['On-site', 'Remote', 'Hybrid'] }).notNull(),
+  experience: experienceEnum('experience').notNull(),
+  jobType: jobTypeEnum('jobType').notNull(),
+  workType: workTypeEnum('workType').notNull(),
   salary: doublePrecision('salary').notNull(),
-  description: varchar('description', { length: 120 }).notNull(),
-  tags: varchar('tags', { length: 25 }).array().notNull(),
+  description: text('description').notNull(),
+  tags: text('tags').array().notNull(),
   information: text('information').array().notNull(),
   requirements: text('requirements').array().notNull(),
   ...timestamps
@@ -106,6 +111,18 @@ export const bookmarks = pgTable('bookmark', {
   ...timestamps
 });
 
+export const resumes = pgTable('resume', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('userId')
+    .references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' })
+    .notNull()
+    .unique(), // one resume per user
+  fileName: text('fileName').notNull(),
+  extension: resumeExtensionEnum('extension').notNull(),
+  key: text('key').notNull(), // object key in the "resumes" bucket
+  ...timestamps
+});
+
 export type User = InferSelectModel<typeof users>;
 export type NewUser = InferInsertModel<typeof users>;
 
@@ -117,3 +134,6 @@ export type NewJobPost = InferInsertModel<typeof posts>;
 
 export type Bookmark = InferSelectModel<typeof bookmarks>;
 export type NewBookmark = InferInsertModel<typeof bookmarks>;
+
+export type Resume = InferSelectModel<typeof resumes>;
+export type NewResume = InferInsertModel<typeof resumes>;

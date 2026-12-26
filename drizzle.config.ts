@@ -1,6 +1,9 @@
 import { type Config } from 'drizzle-kit';
 
-if (!process.env.DATABASE_URL) {
+// Neon needs a direct connection for migrations, the pooled one is for the app
+const databaseUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+
+if (!databaseUrl) {
   throw new Error('Database URL is not set.');
 }
 
@@ -9,6 +12,6 @@ export default {
   schema: './src/db/schema.ts',
   out: './drizzle',
   dbCredentials: {
-    url: process.env.DATABASE_URL
+    url: databaseUrl
   }
 } satisfies Config;
