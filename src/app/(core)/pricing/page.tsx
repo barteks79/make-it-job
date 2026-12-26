@@ -1,67 +1,49 @@
-import { PricingCard } from './pricing-card';
+import { Suspense } from 'react';
 
-const pricingPlans = [
-  {
-    title: 'FREE',
-    description: 'Default plan available for everyone. Recommanded for new users.',
-    price: 0,
-    priceSuffix: 'per month',
-    features: [
-      'Unlimited job applications',
-      'One job offer to post',
-      'Sorting mechanisms based on user preferences'
-    ],
-    buttonText: 'Current plan',
-    isCurrentPlan: true,
-    isNotAvailable: false,
-    cardClassName: 'py-4 mt-4'
-  },
-  {
-    title: 'BUSINESS',
-    description:
-      'Best for businesses and recruiters who need advanced hiring tools, data driven insights, and premium support to find top talent efficiently.',
-    price: 15,
-    priceSuffix: 'per month',
-    includesSubtitle: 'Everything from the PREMIUM plan and...',
-    features: ['100 posts per month', 'Access to analytics', 'Team collaboration tools'],
-    buttonText: 'Not Available',
-    isCurrentPlan: false,
-    isNotAvailable: true,
-    cardClassName: 'py-4'
-  },
-  {
-    title: 'PREMIUM',
-    description:
-      'Recommended for professionals looking to maximize their job search efficiency with better tools and visibility.',
-    price: 5,
-    priceSuffix: 'per month',
-    includesSubtitle: 'Everything from the FREE plan and...',
-    features: ['10 posts per month', 'Priority customer support', 'Advanced job search filters'],
-    buttonText: 'Not Available',
-    isCurrentPlan: false,
-    isNotAvailable: true,
-    cardClassName: 'py-4 mt-3'
-  }
-];
+import { PLANS } from '@/config/pricing';
+import { Skeleton } from '@/components/ui/skeleton';
+import { FreePlanAction } from './_components/free-plan-action';
+import { PlanComparison } from './_components/plan-comparison';
+import { PlanSummary } from './_components/plan-summary';
 
 export default function PricingPage() {
   return (
-    <main className="overflow-y-auto h-full px-3">
-      <div className="flex flex-col items-center h-full gap-5">
-        <section className="flex flex-col gap-2 pt-5">
-          <h2 className="text-center text-2xl sm:text-3xl font-semibold tracking-tight">
-            Pricing plans
-          </h2>
-          <p className="text-base text-balance text-center sm:text-lg text-muted-foreground tracking-tight">
-            One post for every user. Select the right plan for your needs.
-          </p>
-        </section>
+    <main className="flex-1 overflow-y-auto">
+      <div className="max-w-6xl mx-auto px-4 md:px-10 py-8 md:py-12">
+        {/* On large screens the plans and the comparison share the columns of one table,
+            and this box is the background of the recommended plan */}
+        <div className="relative isolate">
+          <div
+            aria-hidden
+            className="absolute inset-y-0 left-[54%] -z-10 w-[23%] rounded-2xl bg-card shadow-raised hidden lg:block"
+          />
 
-        <section className="flex flex-wrap items-start gap-6 justify-center pb-5">
-          {pricingPlans.map((plan, index) => (
-            <PricingCard key={index} {...plan} />
-          ))}
-        </section>
+          <section className="grid gap-4 md:grid-cols-3 lg:grid-cols-[31%_23%_23%_23%] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-0">
+            <header className="flex flex-col gap-3 pb-4 md:col-span-3 lg:col-span-1 lg:row-span-4 lg:py-6 lg:pr-10">
+              <h1 className="text-3xl font-bold tracking-tight text-balance">
+                Plans for job seekers and companies
+              </h1>
+              <p className="text-muted-foreground text-pretty">
+                Applying for jobs is free and unlimited on every plan. Paid plans add more job posts
+                and better tools.
+              </p>
+            </header>
+
+            {PLANS.map((plan, index) => (
+              <PlanSummary key={plan.id} plan={plan} previousPlan={PLANS[index - 1]}>
+                {plan.id === 'free' ? (
+                  <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
+                    <FreePlanAction />
+                  </Suspense>
+                ) : undefined}
+              </PlanSummary>
+            ))}
+          </section>
+
+          <PlanComparison />
+        </div>
+
+        <p className="pt-6 text-sm text-muted-foreground">Prices are in US dollars.</p>
       </div>
     </main>
   );
