@@ -3,8 +3,10 @@ import { getPostsWithCompany, type PostsWithCompanyT } from '@/lib/post/get-post
 import { getOffersView } from '@/lib/offers-view/get-offers-view';
 import { getAppliedFilters, type FilterSearchParams } from '@/lib/filter';
 
-import { PostsContainer, PostsContainerSkeleton } from './_components/job-card/posts-container';
-import { PostsSummary, PostsSummarySkeleton } from './_components/job-card/posts-summary';
+import { OffersCollectionSkeleton } from './_components/job-card/offers-collection';
+import { PostsContainer } from './_components/job-card/posts-container';
+import { PostsSummary } from './_components/job-card/posts-summary';
+import { SummaryBarSkeleton } from './_components/job-card/summary-bar';
 
 export default function JobPosts({ searchParams }: { searchParams: FilterSearchParams }) {
   // Not awaited here, so the page shell can be prerendered
@@ -18,7 +20,7 @@ export default function JobPosts({ searchParams }: { searchParams: FilterSearchP
         </Suspense>
       </div>
 
-      <Suspense fallback={<PostsSummarySkeleton />}>
+      <Suspense fallback={<SummaryBarSkeleton />}>
         <PostsSummary postsPromise={postsPromise} />
       </Suspense>
     </section>
@@ -30,7 +32,7 @@ async function OffersList({ postsPromise }: { postsPromise: PostsWithCompanyT })
   const savedView = await getOffersView();
 
   return (
-    <Suspense fallback={<PostsContainerSkeleton savedView={savedView} />}>
+    <Suspense fallback={<OffersCollectionSkeleton savedView={savedView} />}>
       <PostsContainer postsPromise={postsPromise} savedView={savedView} />
     </Suspense>
   );

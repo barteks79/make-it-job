@@ -12,7 +12,14 @@ import { type OfferItemProps } from './offer-item';
 
 const VISIBLE_TAGS = 2;
 
-export function JobPostRow({ post, company, isSignedIn, isBookmarked, isApplied }: OfferItemProps) {
+export function JobPostRow({
+  post,
+  company,
+  isSignedIn,
+  isBookmarked,
+  isApplied,
+  detailsClassName
+}: OfferItemProps) {
   const hiddenTags = post.tags.slice(VISIBLE_TAGS);
 
   return (
@@ -85,7 +92,10 @@ export function JobPostRow({ post, company, isSignedIn, isBookmarked, isApplied 
           />
         ) : undefined}
 
-        <DetailsButton postId={post.id} className="@min-[40rem]:flex-none" />
+        <DetailsButton
+          postId={post.id}
+          className={cn('@min-[40rem]:flex-none', detailsClassName)}
+        />
 
         <ApplyButton
           size="sm"
