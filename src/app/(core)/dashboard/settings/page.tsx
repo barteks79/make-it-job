@@ -1,37 +1,30 @@
 import { Suspense } from 'react';
+
 import { Toaster } from '@/components/ui/sonner';
-import { SettingsForm } from './_components/settings-form';
-import { AppearanceForm } from './_components/appearance-form';
-import { SettingsFormSkeleton } from './_components/skeletons';
+import { FormSection, FormSections } from '../_components/form-section';
+import { AccountSections } from './_components/account-sections';
+import { AccountSectionsSkeleton } from './_components/skeletons';
+import { ThemePicker } from './_components/theme-picker';
 
-export default async function SettingsPage() {
+type SettingsPageProps = { searchParams: Promise<{ error?: string | string[] }> };
+
+export default function SettingsPage({ searchParams }: SettingsPageProps) {
   return (
-    <div className="space-y-6 pb-8">
-      <section className="space-y-5">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-bold tracking-tight">Account Settings</h1>
-          <p className="text-muted-foreground">Update your account settings.</p>
-        </div>
+    <div className="flex flex-col gap-6 max-w-6xl pb-8">
+      <header className="flex flex-col gap-1">
+        <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
+        <p className="text-muted-foreground">Manage how you sign in and how the app looks.</p>
+      </header>
 
-        <div className="h-px w-full bg-border" />
-
-        <Suspense fallback={<SettingsFormSkeleton />}>
-          <SettingsForm />
+      <FormSections>
+        <Suspense fallback={<AccountSectionsSkeleton />}>
+          <AccountSections searchParams={searchParams} />
         </Suspense>
-      </section>
 
-      <section className="space-y-5">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-bold tracking-tight">Appearance</h1>
-          <p className="text-muted-foreground">
-            Customize the look of application for your preferences.
-          </p>
-        </div>
-
-        <div className="h-px w-full bg-border" />
-
-        <AppearanceForm />
-      </section>
+        <FormSection title="Appearance" description="Saved in this browser.">
+          <ThemePicker />
+        </FormSection>
+      </FormSections>
 
       <Toaster position="top-center" />
     </div>
