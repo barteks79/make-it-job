@@ -9,11 +9,20 @@
   --breakpoint-xl: 84rem;
   --breakpoint-3xl: 108rem;
 
-  --spacing-details-sm: 25rem;
-  --spacing-details-lg: 31rem;
+  /* Limits of the offer details panel. 100cqw is the @container from offers/layout.tsx,
+     so the maximum always leaves 41rem for the list of offers. */
+  --spacing-details-min: 22rem;
+  --spacing-details-max: min(100cqw - 41rem, 45rem);
 }
 
 @theme inline {
+  /* A third of the container until the user resizes the panel, which sets --details-width */
+  --spacing-details: clamp(
+    var(--spacing-details-min),
+    var(--details-width, clamp(25rem, 100cqw / 3, 31rem)),
+    var(--spacing-details-max)
+  );
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-geist: var(--font-geist);

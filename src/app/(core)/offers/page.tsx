@@ -12,7 +12,7 @@ export default function JobPosts({ searchParams }: { searchParams: FilterSearchP
   const postsPromise = getAppliedFilters(searchParams).then(getPostsWithCompany);
 
   return (
-    <section className="flex flex-col flex-1 pt-4 gap-3 md:gap-4">
+    <section className="@container flex flex-col flex-1 pt-4 gap-3 md:gap-4">
       <div className="flex justify-between items-center px-5 md:px-7">
         <p className="text-sm md:text-base text-muted-foreground">
           Showing{' '}
@@ -30,7 +30,7 @@ export default function JobPosts({ searchParams }: { searchParams: FilterSearchP
       </div>
 
       <div className="overflow-y-scroll flex-1 pb-4 px-5 md:pb-5 md:px-7">
-        <ul className="grid grid-cols-1 md:grid-cols-2 3xl:grid-cols-3 gap-5 items-stretch">
+        <ul className="grid grid-cols-1 md:grid-cols-2 3xl:@min-[60rem]:grid-cols-3 gap-5 items-stretch">
           <Suspense fallback={<PostsContainerSkeleton />}>
             <PostsContainer postsPromise={postsPromise} />
           </Suspense>
