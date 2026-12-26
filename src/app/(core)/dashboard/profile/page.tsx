@@ -5,25 +5,25 @@ import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 
 import { ProfileForm } from './_components/profile-form';
+import { ProfileSkeleton } from './_components/profile-skeleton';
 import ProfileFormProvider from '@/store/profile-form';
 import { Toaster } from '@/components/ui/sonner';
 
 export default async function ProfilePage() {
   return (
-    <div className="space-y-6 pb-8">
-      <section className="space-y-5">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-bold tracking-tight">Public Profile</h1>
-          <p className="text-muted-foreground">Employers will see information provided by you.</p>
-        </div>
-      </section>
+    <div className="flex flex-col gap-6 pb-8">
+      <header className="flex flex-col gap-1">
+        <h1 className="text-3xl font-bold tracking-tight">Public Profile</h1>
+        <p className="text-muted-foreground">Employers will see information provided by you.</p>
+      </header>
 
-      <ProfileFormProvider>
-        <Toaster position="top-center" />
-        <Suspense fallback={<p>Loading...</p>}>
+      <ProfileFormProvider fallback={<ProfileSkeleton />}>
+        <Suspense fallback={<ProfileSkeleton />}>
           <ProfileFormWithResume />
         </Suspense>
       </ProfileFormProvider>
+
+      <Toaster position="top-center" />
     </div>
   );
 }
@@ -33,5 +33,5 @@ async function ProfileFormWithResume() {
   if (!data) unauthorized();
 
   const resume = await getResumeByUserId(data.user.id);
-  return <ProfileForm resumeName={resume ? `${resume.fileName}${resume.extension}` : null} />;
+  return <ProfileForm initialResumeName={resume ? `${resume.fileName}${resume.extension}` : null} />;
 }

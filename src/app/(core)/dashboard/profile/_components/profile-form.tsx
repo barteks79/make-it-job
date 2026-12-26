@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import { useProfileForm } from '@/store/profile-form';
 import { saveProfileChanges } from '../_actions/save-profile-changes';
 
@@ -9,110 +9,93 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
-import { ImageUploader } from '../_components/image-uploader';
-import { SkillDialog } from './skill-dialog';
+import { FormSection, FormSections } from '../../_components/form-section';
+import { ImageUploader } from './image-uploader';
+import { ProfileLayout } from './profile-layout';
+import { ProfilePreview } from './profile-preview';
 import { ResumeUploader } from './resume-uploader';
+import { SkillsInput } from './skills-input';
 
-export function ProfileForm({ resumeName }: { resumeName: string | null }) {
+export function ProfileForm({ initialResumeName }: { initialResumeName: string | null }) {
   const profileData = useProfileForm();
+  const { username, setUsername, profile, setProfile, hasChanges } = profileData;
+
+  const [resumeName, setResumeName] = useState(initialResumeName);
 
   const [, formAction, isPending] = useActionState(async () => {
-    const { username, initialUsername, profile, initialProfile } = profileData;
+    const { initialUsername, initialProfile } = profileData;
     await saveProfileChanges({ username, initialUsername, profile, initialProfile });
-    profileData.refetch({ query: { disableCookieCache: true } });
+    await profileData.refetch({ query: { disableCookieCache: true } });
     toast('Changes were saved');
   }, undefined);
 
   return (
-    <form action={formAction} className="flex flex-col gap-5 pb-10">
-      <section className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-2">
-          <Label className="text-muted-foreground">Biography</Label>
-          <Textarea
-            className="h-full resize-none shadow-sm"
-            placeholder="Tell us about yourself"
-            value={profileData.profile.biography}
-            onChange={e =>
-              profileData.setProfile({ ...profileData.profile, biography: e.target.value })
-            }
-          ></Textarea>
-        </div>
-
-        <div className="space-y-2">
-          <Label className="text-muted-foreground">Resume</Label>
-          <ResumeUploader initialFileName={resumeName} />
-        </div>
-      </section>
-
-      <section className="grid grid-cols-2 gap-3">
-        <section className="flex flex-col gap-3">
-          <div className="flex flex-col gap-2">
-            <Label className="text-muted-foreground">First Name</Label>
-            <Input className="text-base" placeholder="Enter the first name" />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label className="text-muted-foreground">Last Name</Label>
-            <Input className="text-base" placeholder="Enter the last name" />
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-2">
-          <Label className="text-muted-foreground">Profile Picture</Label>
-          <div className="flex items-center gap-5">
+    <ProfileLayout>
+      <form action={formAction}>
+        <FormSections>
+          <FormSection title="Basics" description="Your picture and the name employers see.">
             <ImageUploader />
-          </div>
-        </section>
-      </section>
 
-      <section className="col-span-2 flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5">
-          <Label className="tracking-tight text-muted-foreground text-sm">Username</Label>
-          <Input
-            value={profileData.username}
-            onChange={e => profileData.setUsername(e.target.value)}
-            placeholder="Enter your username"
-          />
-        </div>
-      </section>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="username">Username</Label>
+              <Input
+                id="username"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+                placeholder="Enter your username"
+                autoComplete="username"
+                className="md:text-sm"
+                required
+              />
+            </div>
 
-      <section className="flex flex-col gap-3">
-        <Label className="tracking-tight text-muted-foreground text-base">Skills</Label>
+            {/* The names have no place in the database yet, so they can't be edited */}
+            <div className="grid @md:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="first-name">First name</Label>
+                <Input id="first-name" placeholder="Coming soon" className="md:text-sm" disabled />
+              </div>
 
-        <ul className="flex flex-wrap gap-3">
-          {profileData.profile.skills?.map(skill => (
-            <Tooltip key={skill}>
-              <TooltipTrigger asChild>
-                <Button
-                  onClick={() => {
-                    profileData.setProfile({
-                      ...profileData.profile,
-                      skills: profileData.profile.skills!.filter(item => item !== skill)
-                    });
-                  }}
-                  variant="secondary"
-                  className="h-8 px-5"
-                  type="button"
-                >
-                  {skill}
-                </Button>
-              </TooltipTrigger>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="last-name">Last name</Label>
+                <Input id="last-name" placeholder="Coming soon" className="md:text-sm" disabled />
+              </div>
+            </div>
+          </FormSection>
 
-              <TooltipContent>Click to Delete</TooltipContent>
-            </Tooltip>
-          ))}
+          <FormSection title="Biography" description="A few sentences about you and your work.">
+            <Textarea
+              aria-label="Biography"
+              className="min-h-28 resize-none"
+              placeholder="Tell us about yourself"
+              value={profile.biography ?? ''}
+              onChange={e => setProfile({ ...profile, biography: e.target.value })}
+            />
+          </FormSection>
 
-          <SkillDialog />
-        </ul>
-      </section>
+          <FormSection title="Skills" description="Technologies and tools you work with.">
+            <SkillsInput />
+          </FormSection>
 
-      <div className="self-end">
-        <Button type="submit" disabled={isPending} variant="outline">
-          {isPending ? 'Saving...' : 'Save Changes'}
-        </Button>
-      </div>
-    </form>
+          <FormSection title="Resume" description="Saved as soon as you upload it.">
+            <ResumeUploader fileName={resumeName} onFileNameChange={setResumeName} />
+          </FormSection>
+
+          {/* The line stays above the bar while the sections scroll under it */}
+          <footer className="sticky bottom-0 -mt-[0.5px] flex justify-between items-center gap-4 px-4 @md:px-6 py-3 rounded-b-xl border-t bg-card">
+            <p aria-live="polite" className="text-sm text-muted-foreground">
+              {hasChanges ? 'You have unsaved changes' : 'Everything is saved'}
+            </p>
+
+            <Button type="submit" disabled={isPending || !hasChanges}>
+              {isPending ? 'Saving...' : 'Save changes'}
+            </Button>
+          </footer>
+        </FormSections>
+      </form>
+
+      <ProfilePreview resumeName={resumeName} />
+    </ProfileLayout>
   );
 }

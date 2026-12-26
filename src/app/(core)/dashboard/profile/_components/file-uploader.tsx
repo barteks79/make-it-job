@@ -5,11 +5,10 @@ import { useFileUpload, formatBytes } from '@/hooks/use-file-upload';
 import { createUpload } from '../_actions/create-upload';
 import { sendFile } from '@/lib/storage/send-file';
 
-import { CheckCircle } from 'lucide-react';
-import { Card, CardContent, CardAction } from '@/components/ui/card';
-import { Empty, EmptyContent, EmptyDescription, EmptyTitle } from '@/components/ui/empty';
+import { UploadIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+import { cn } from '@/lib/utils';
 import { UPLOAD_RULES, type UploadKind } from '@/config/uploads';
 
 type FileUploaderProps = {
@@ -59,7 +58,7 @@ export function FileUploader({
   };
 
   const [
-    { errors },
+    { errors, isDragging },
     {
       handleDragEnter,
       handleDragLeave,
@@ -99,75 +98,77 @@ export function FileUploader({
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
       onDrop={upload ? event => event.preventDefault() : handleDrop}
-      className="w-full max-w-full space-y-3"
+      className="@container flex flex-col gap-2.5"
     >
-      <input {...getInputProps()} aria-label={`Choose your ${label}`} className="sr-only" />
+      <input
+        {...getInputProps()}
+        aria-label={`Choose your ${label}`}
+        tabIndex={-1}
+        className="sr-only"
+      />
 
       {upload || savedFile ? (
-        <Card className="p-0">
-          <CardContent className="p-4 space-y-1.5">
-            <div className="flex items-start gap-3">
-              {renderThumbnail(upload?.preview)}
+        <div
+          className={cn(
+            'flex flex-col @md:flex-row @md:items-center gap-x-4 gap-y-3 p-3 rounded-xl bg-raised shadow-raised transition-shadow',
+            { 'ring-2 ring-ring/60': isDragging }
+          )}
+        >
+          <div className="flex flex-1 items-center gap-3.5 min-w-0">
+            {renderThumbnail(upload?.preview)}
 
-              <div className="min-w-0 flex-1 space-y-1 py-0.5">
-                <div className="flex items-center justify-between gap-2">
-                  <FileName
-                    name={upload?.file.name ?? savedFile?.name}
-                    href={upload ? undefined : savedFile?.href}
-                  />
-                  {upload ? (
-                    <span className="text-xs text-muted-foreground">
-                      {Math.round(upload.progress)}%
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
-                      <CheckCircle className="size-3" strokeWidth={2.5} /> Saved
-                    </span>
-                  )}
-                </div>
-
-                {upload ? <UploadProgress {...upload} /> : undefined}
-              </div>
+            <div className="flex flex-1 flex-col gap-0.5 min-w-0">
+              <FileName
+                name={upload?.file.name ?? savedFile?.name}
+                href={upload ? undefined : savedFile?.href}
+              />
+              {upload ? (
+                <UploadProgress {...upload} />
+              ) : (
+                <p className="text-xs text-muted-foreground">{hint}</p>
+              )}
             </div>
+          </div>
 
-            {upload ? undefined : (
-              <CardAction className="flex gap-2">
+          {upload ? undefined : (
+            <div className="flex gap-2">
+              <Button onClick={openFileDialog} type="button" variant="outline" size="sm">
+                Change
+              </Button>
+
+              {savedFile?.isRemovable ? (
                 <Button
-                  onClick={openFileDialog}
+                  onClick={handleRemove}
+                  disabled={isRemoving}
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
+                  className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                 >
-                  Change
+                  {isRemoving ? 'Removing...' : 'Remove'}
                 </Button>
-
-                {savedFile?.isRemovable ? (
-                  <Button
-                    onClick={handleRemove}
-                    disabled={isRemoving}
-                    type="button"
-                    variant="destructive"
-                    size="sm"
-                  >
-                    {isRemoving ? 'Removing...' : 'Remove'}
-                  </Button>
-                ) : undefined}
-              </CardAction>
-            )}
-          </CardContent>
-        </Card>
+              ) : undefined}
+            </div>
+          )}
+        </div>
       ) : (
-        <Empty onClick={openFileDialog} className="border h-20 cursor-pointer">
-          <EmptyContent className="text-center gap-1">
-            <EmptyTitle className="font-normal text-sm text-muted-foreground">
-              Drop your {label} here or{' '}
-              <span className="font-medium text-foreground underline underline-offset-4">browse files</span>
-            </EmptyTitle>
-            <EmptyDescription className="mt-1 text-xs text-muted-foreground">
-              {hint}
-            </EmptyDescription>
-          </EmptyContent>
-        </Empty>
+        <button
+          onClick={openFileDialog}
+          type="button"
+          className={cn(
+            'flex items-center gap-3.5 p-3 w-full rounded-xl border border-dashed border-input text-left outline-none transition-colors cursor-pointer hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring/60',
+            { 'border-ring bg-accent/50': isDragging }
+          )}
+        >
+          <span className="grid place-items-center size-12 shrink-0 rounded-lg bg-secondary text-muted-foreground">
+            <UploadIcon aria-hidden="true" className="size-4.5" />
+          </span>
+
+          <span className="flex flex-col gap-0.5 min-w-0">
+            <span className="text-sm font-medium">Drop your {label} here or browse files</span>
+            <span className="text-xs text-muted-foreground">{hint}</span>
+          </span>
+        </button>
       )}
 
       {messages.map(message => (
@@ -180,10 +181,15 @@ export function FileUploader({
 }
 
 function FileName({ name, href }: { name?: string; href?: string }) {
-  const className = 'truncate text-xs font-medium text-foreground/80';
+  const className = 'truncate text-sm font-medium';
 
   return href ? (
-    <a href={href} target="_blank" rel="noreferrer" className={`${className} hover:underline`}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={cn(className, 'underline-offset-4 hover:underline')}
+    >
       {name}
     </a>
   ) : (
@@ -193,25 +199,20 @@ function FileName({ name, href }: { name?: string; href?: string }) {
 
 function UploadProgress({ file, progress }: Upload) {
   return (
-    <>
-      <div className="h-1.5 w-full rounded-full bg-accent">
+    <div className="flex flex-col gap-1.5 pt-1">
+      <div className="h-1 w-full rounded-full bg-accent overflow-hidden">
         <div
-          className={`h-1.5 rounded-md transition-all duration-300 ease-out ${getProgressColor(progress)}`}
+          className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        {formatBytes(Math.round(file.size * (progress / 100)))} of {formatBytes(file.size)}
+      <p className="flex justify-between text-xs text-muted-foreground tabular-nums">
+        <span>
+          {formatBytes(Math.round(file.size * (progress / 100)))} of {formatBytes(file.size)}
+        </span>
+        <span>{Math.round(progress)}%</span>
       </p>
-    </>
+    </div>
   );
-}
-
-// Only show green at 100%, transition from red to orange to yellow
-function getProgressColor(progress: number) {
-  if (progress < 33) return 'bg-red-500';
-  if (progress < 66) return 'bg-orange-500';
-  if (progress < 99) return 'bg-yellow-500';
-  return 'bg-green-500';
 }

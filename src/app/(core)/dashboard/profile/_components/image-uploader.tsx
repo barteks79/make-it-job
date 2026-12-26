@@ -3,8 +3,8 @@
 import { useProfileForm } from '@/store/profile-form';
 import { removeImage, saveImage } from '../_actions/save-image';
 
-import Image from 'next/image';
 import { FileUploader } from './file-uploader';
+import { ProfilePicture } from './profile-picture';
 
 export function ImageUploader() {
   const { image, isCustomImage, refetch } = useProfileForm();
@@ -16,19 +16,9 @@ export function ImageUploader() {
     <FileUploader
       kind="avatar"
       label="profile picture"
-      hint="PNG, JPG, JPEG, WebP (max 5MB)"
-      savedFile={{ name: 'Profile Picture', isRemovable: isCustomImage }}
-      renderThumbnail={preview => (
-        <div className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-          <Image
-            src={preview ?? image}
-            className="object-cover object-center"
-            alt="Profile Picture"
-            fill
-            sizes="40px"
-          />
-        </div>
-      )}
+      hint="PNG, JPG or WebP, up to 5 MB"
+      savedFile={{ name: 'Profile picture', isRemovable: isCustomImage }}
+      renderThumbnail={preview => <ProfilePicture src={preview ?? image} className="size-12" />}
       onSave={async key => {
         await saveImage(key);
         await refreshSession();
