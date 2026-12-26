@@ -25,7 +25,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
       <body className={`flex flex-col h-svh antialiased overflow-hidden ${GeistSans.className}`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

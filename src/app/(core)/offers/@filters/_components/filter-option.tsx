@@ -13,33 +13,26 @@ export function FilterOption({ option }: { option: Option }) {
   const paramName = slugify(option.type, { lower: true });
   const [optimisticValue, setOptimisticValue] = useOptimisticFilter<boolean>(paramName, false);
   const isEnabled = option.count > 0;
+  const isChecked = !!optimisticValue;
 
   return (
-    <li className="flex items-center gap-2.5">
-      <Checkbox
-        disabled={!isEnabled}
-        checked={!!optimisticValue}
-        onCheckedChange={setOptimisticValue}
-        className="cursor-pointer"
-      />
-
+    <li>
       <label
-        className={cn('text-sm text-foreground flex-1', {
-          'font-medium': optimisticValue,
-          'text-muted-foreground': !isEnabled
-        })}
+        className={cn(
+          'flex items-center gap-2.5 h-7.5 px-2 rounded-lg text-sm transition-colors',
+          isEnabled ? 'hover:bg-sidebar-accent/60 cursor-pointer' : 'text-muted-foreground',
+          { 'font-medium bg-sidebar-accent hover:bg-sidebar-accent': isChecked }
+        )}
       >
-        {option.type}
+        <Checkbox
+          disabled={!isEnabled}
+          checked={isChecked}
+          onCheckedChange={setOptimisticValue}
+          className="cursor-pointer"
+        />
+        <span className="flex-1">{option.type}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">{option.count}</span>
       </label>
-
-      <span
-        className={cn('text-sm text-muted-foreground', {
-          'text-primary dark:text-foreground font-medium dark:font-semibold': optimisticValue,
-          'text-muted-foreground/75': !isEnabled
-        })}
-      >
-        {option.count}
-      </span>
     </li>
   );
 }

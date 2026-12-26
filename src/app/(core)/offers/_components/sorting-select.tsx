@@ -10,32 +10,41 @@ import {
   SelectTrigger
 } from '@/components/ui/select';
 
-type SortOptions = 'latest' | 'relevance' | 'high-low' | 'low-high';
+const SORT_OPTIONS = {
+  latest: 'Latest',
+  relevance: 'Relevance',
+  'high-low': 'Highest salary',
+  'low-high': 'Lowest salary'
+} as const;
+
+type SortOption = keyof typeof SORT_OPTIONS;
 
 export function SortingSelect() {
-  const [optimisticValue, setOptimisticValue] = useOptimisticFilter<SortOptions>(
+  const [optimisticValue, setOptimisticValue] = useOptimisticFilter<SortOption>(
     'sort',
     'relevance'
   );
 
   return (
     <Select value={optimisticValue} onValueChange={setOptimisticValue}>
-      <SelectTrigger size="sm" className="w-45">
-        <SelectValue>
-          <p className="text-sm text-muted-foreground">
-            Sort by:
-            <span className="ml-2 text-foreground font-medium">
-              {optimisticValue.at(0)?.toUpperCase() + optimisticValue.slice(1)}
-            </span>
-          </p>
-        </SelectValue>
+      <SelectTrigger
+        aria-label="Sort offers"
+        className="gap-0 py-0 pl-0 text-xs font-medium data-[size=sm]:h-7.5"
+        size="sm"
+      >
+        <span className="flex items-center self-stretch pl-3 pr-2.5 mr-2.5 font-normal text-muted-foreground border-r">
+          Sort by
+        </span>
+        <SelectValue />
+        <span className="w-1.5" />
       </SelectTrigger>
 
-      <SelectContent>
-        <SelectItem value="latest">Latest</SelectItem>
-        <SelectItem value="relevance">Relevance</SelectItem>
-        <SelectItem value="high-low">Salary (high-low)</SelectItem>
-        <SelectItem value="low-high">Salary (low-high)</SelectItem>
+      <SelectContent align="end">
+        {Object.entries(SORT_OPTIONS).map(([value, label]) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

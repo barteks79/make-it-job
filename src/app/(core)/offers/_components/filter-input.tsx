@@ -1,70 +1,51 @@
 'use client';
 
-import { useState, useEffect, useRef, type ChangeEvent } from 'react';
+import { useRef } from 'react';
 import { useQuickFilters } from '@/store/quick-filters';
-import { SearchIcon, TrashIcon } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { MapPinIcon, SearchIcon, XIcon } from 'lucide-react';
 
 export function FilterInput({
-	variant,
-	placeholder
+  variant,
+  placeholder
 }: {
-	variant: 'search' | 'location';
-	placeholder: string;
+  variant: 'search' | 'location';
+  placeholder: string;
 }) {
-	const { search, location, setSearch, setLocation } = useQuickFilters();
-	const [isFocused, setIsFocused] = useState(false);
-	const inputRef = useRef<HTMLInputElement>(null);
+  const { search, location, setSearch, setLocation } = useQuickFilters();
+  const inputRef = useRef<HTMLInputElement>(null);
 
-	useEffect(() => {
-		if (isFocused) inputRef?.current?.focus();
-	}, [isFocused]);
+  const Icon = variant === 'search' ? SearchIcon : MapPinIcon;
+  const value = variant === 'search' ? search : location;
+  const setValue = variant === 'search' ? setSearch : setLocation;
 
-	const isClearButtonEnabled =
-		variant === 'search' ? !!search : !!location;
+  function handleClear() {
+    setValue(undefined);
+    inputRef.current?.focus();
+  }
 
-	function handleValueChange(e: ChangeEvent<HTMLInputElement>) {
-		const newValue = e.target.value;
+  return (
+    <label className="flex flex-1 items-center gap-2 min-w-0 px-3.5 cursor-text">
+      <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
 
-		if (variant === 'search') {
-			setSearch(newValue === '' ? undefined : newValue);
-		} else {
-			setLocation(newValue === '' ? undefined : newValue);
-		}
-	}
+      <input
+        ref={inputRef}
+        value={value ?? ''}
+        aria-label={placeholder}
+        placeholder={placeholder}
+        onChange={e => setValue(e.target.value || undefined)}
+        className="flex-1 min-w-0 text-base md:text-sm bg-transparent outline-none placeholder:text-muted-foreground"
+      />
 
-	return (
-		<div
-			onClick={() => setIsFocused(true)}
-			className={cn(
-				'flex-1 flex items-center gap-2 px-3 py-1 bg-background border border-input rounded-md cursor-pointer min-w-0',
-				{ 'border-input': isFocused }
-			)}
-		>
-			<SearchIcon className="text-muted-foreground h-4" />
-
-			<input
-				ref={inputRef}
-				value={variant === 'search' ? search ?? '' : location ?? ''}
-				placeholder={placeholder}
-				onBlur={() => setIsFocused(false)}
-				onChange={handleValueChange}
-				className="flex-1 h-6.5 text-foreground text-sm outline-none border-input placeholder:text-muted-foreground pointer-events-none min-w-0"
-			/>
-
-			<button
-				disabled={!isClearButtonEnabled}
-				onClick={() => {
-					if (variant === 'search') {
-						setSearch(undefined);
-					} else {
-						setLocation(undefined);
-					}
-				}}
-				className="not-disabled:cursor-pointer h-full"
-			>
-				<TrashIcon className="text-muted-foreground h-4" />
-			</button>
-		</div>
-	);
+      {value ? (
+        <button
+          type="button"
+          aria-label={variant === 'search' ? 'Clear job search' : 'Clear location search'}
+          onClick={handleClear}
+          className="grid place-items-center size-5 -mr-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer"
+        >
+          <XIcon className="size-3.5" />
+        </button>
+      ) : undefined}
+    </label>
+  );
 }

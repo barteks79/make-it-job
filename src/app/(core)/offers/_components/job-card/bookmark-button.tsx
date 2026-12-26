@@ -34,17 +34,16 @@ export function BookmarkButton({
   return (
     <Button
       {...props}
+      aria-label="Save offer"
+      aria-pressed={optimisticBookmarked}
       variant="outline"
       size="icon"
       onClick={handleToggleBookmark}
-      className={cn('size-7 cursor-pointer', className, {
-        'border-destructive/15 dark:bg-destructive/10 bg-destructive/10 hover:bg-destructive/15 hover:dark:bg-destructive/15':
-          optimisticBookmarked
-      })}
+      className={cn('size-7.5 cursor-pointer', className)}
     >
       <BookmarkIcon
-        className={cn('pointer-events-none text-muted-foreground', {
-          'fill-destructive text-destructive': optimisticBookmarked
+        className={cn('size-3.5 pointer-events-none text-muted-foreground', {
+          'fill-foreground text-foreground': optimisticBookmarked
         })}
       />
     </Button>

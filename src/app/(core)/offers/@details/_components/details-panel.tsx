@@ -54,13 +54,13 @@ export function DetailsPanel({ children }: { children: React.ReactNode }) {
 
       <div
         ref={contentRef}
-        className="flex flex-col w-details min-w-details-min max-w-details-max h-full border-l"
+        className="flex flex-col w-details min-w-details-min max-w-details-max h-full bg-sidebar border-l"
       >
-        <header className="flex justify-between items-center py-2 pl-5 pr-3 border-b">
-          <h2 className="text-foreground font-semibold tracking-tight">Offer details</h2>
+        <header className="flex shrink-0 justify-between items-center h-9 pl-5 pr-1.5 border-b">
+          <h2 className="text-xs text-muted-foreground">Offer details</h2>
           <Button
             aria-label="Close offer details"
-            className="size-8 cursor-pointer"
+            className="size-7 cursor-pointer"
             variant="ghost"
             size="icon"
             onClick={() => setSelectedJobId('')}
@@ -69,7 +69,7 @@ export function DetailsPanel({ children }: { children: React.ReactNode }) {
           </Button>
         </header>
 
-        <div className="flex-1 min-h-0 px-5 overflow-y-scroll">{children}</div>
+        <div className="flex-1 min-h-0 px-5 overflow-y-auto scrollbar-thin">{children}</div>
       </div>
     </aside>
   );
@@ -141,7 +141,7 @@ function ResizeHandle({ size, onResize, onResizingChange }: ResizeHandleProps) {
       className="group absolute inset-y-0 left-0 z-10 flex items-center w-3 outline-none cursor-col-resize select-none touch-none"
     >
       <span className="absolute inset-y-0 left-0 w-0.5 transition-colors group-hover:bg-primary group-focus-visible:bg-primary group-active:bg-primary" />
-      <span className="ml-1 w-1 h-10 rounded-full bg-muted-foreground/40 transition-colors group-hover:bg-primary group-focus-visible:bg-primary group-active:bg-primary" />
+      <span className="ml-1 w-1 h-10 rounded-full bg-input transition-colors group-hover:bg-primary group-focus-visible:bg-primary group-active:bg-primary" />
     </div>
   );
 }

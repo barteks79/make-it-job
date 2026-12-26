@@ -13,7 +13,7 @@ export async function FilterGroupContainer({
   return (
     <>
       <FilterGroup label="Job Type">
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-0.5 -mx-2">
           {categories.jobType.map((option, idx) => (
             <FilterOption key={idx} option={option} />
           ))}
@@ -21,7 +21,7 @@ export async function FilterGroupContainer({
       </FilterGroup>
 
       <FilterGroup label="Work Type">
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-0.5 -mx-2">
           {categories.workType.map((option, idx) => (
             <FilterOption key={idx} option={option} />
           ))}
@@ -29,7 +29,7 @@ export async function FilterGroupContainer({
       </FilterGroup>
 
       <FilterGroup label="Experience">
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-0.5 -mx-2">
           {categories.experience.map((option, idx) => (
             <FilterOption key={idx} option={option} />
           ))}
@@ -43,7 +43,7 @@ export function FilterContainerSkeleton() {
   return (
     <>
       <FilterGroup label="Job Type">
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-0.5 -mx-2">
           {fallbackCategories.jobType.map((option, idx) => (
             <FilterOption key={idx} option={option} />
           ))}
@@ -51,7 +51,7 @@ export function FilterContainerSkeleton() {
       </FilterGroup>
 
       <FilterGroup label="Work Type">
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-0.5 -mx-2">
           {fallbackCategories.workType.map((option, idx) => (
             <FilterOption key={idx} option={option} />
           ))}
@@ -59,7 +59,7 @@ export function FilterContainerSkeleton() {
       </FilterGroup>
 
       <FilterGroup label="Experience">
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-0.5 -mx-2">
           {fallbackCategories.experience.map((option, idx) => (
             <FilterOption key={idx} option={option} />
           ))}

@@ -40,6 +40,13 @@ export function createRelativeDate(date: Date) {
   return 'month ago';
 }
 
+export const formatSalary = (salary: number) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0
+  }).format(salary);
+
 export const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const shallowCompare = <T extends object>(obj1: T, obj2: T): boolean => {

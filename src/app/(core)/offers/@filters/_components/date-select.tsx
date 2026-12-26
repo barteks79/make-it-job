@@ -20,7 +20,7 @@ export function DateSelect() {
 
   return (
     <Select value={optimisticValue} onValueChange={setOptimisticValue}>
-      <SelectTrigger className="text-sm bg-background w-full" size="sm">
+      <SelectTrigger aria-label="Post date" className="w-full" size="sm">
         <SelectValue placeholder="Select date" />
       </SelectTrigger>
 

@@ -12,9 +12,9 @@ export function SidebarLink({ href, children }: { href: string; children: React.
       <Link
         href={href}
         className={cn(
-          'flex items-center text-muted-foreground gap-2.5 px-3 py-2 text-sm rounded-md hover:bg-background hover:text-foreground hover:shadow-xs transition-colors duration-75',
+          'flex items-center text-muted-foreground gap-2.5 h-8 px-2 text-sm font-medium rounded-lg hover:bg-sidebar-accent/60 hover:text-foreground transition-colors duration-75',
           {
-            'text-foreground bg-background shadow-xs': pathname === href
+            'text-foreground bg-sidebar-accent shadow-raised hover:bg-sidebar-accent': pathname === href
           }
         )}
       >

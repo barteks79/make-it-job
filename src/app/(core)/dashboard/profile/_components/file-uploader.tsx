@@ -104,7 +104,7 @@ export function FileUploader({
       <input {...getInputProps()} aria-label={`Choose your ${label}`} className="sr-only" />
 
       {upload || savedFile ? (
-        <Card className="p-0 rounded-md shadow-sm border">
+        <Card className="p-0">
           <CardContent className="p-4 space-y-1.5">
             <div className="flex items-start gap-3">
               {renderThumbnail(upload?.preview)}
@@ -120,7 +120,7 @@ export function FileUploader({
                       {Math.round(upload.progress)}%
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 text-xs text-green-600">
+                    <span className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
                       <CheckCircle className="size-3" strokeWidth={2.5} /> Saved
                     </span>
                   )}
@@ -135,7 +135,8 @@ export function FileUploader({
                 <Button
                   onClick={openFileDialog}
                   type="button"
-                  className="px-4 h-min py-1 w-min border-none bg-primary/10 hover:bg-primary/15"
+                  variant="outline"
+                  size="sm"
                 >
                   Change
                 </Button>
@@ -146,7 +147,7 @@ export function FileUploader({
                     disabled={isRemoving}
                     type="button"
                     variant="destructive"
-                    className="px-4 h-min py-1 w-min border-none bg-destructive/10 hover:bg-destructive/15"
+                    size="sm"
                   >
                     {isRemoving ? 'Removing...' : 'Remove'}
                   </Button>
@@ -160,7 +161,7 @@ export function FileUploader({
           <EmptyContent className="text-center gap-1">
             <EmptyTitle className="font-normal text-sm text-muted-foreground">
               Drop your {label} here or{' '}
-              <span className="font-medium text-primary">browse files</span>
+              <span className="font-medium text-foreground underline underline-offset-4">browse files</span>
             </EmptyTitle>
             <EmptyDescription className="mt-1 text-xs text-muted-foreground">
               {hint}
