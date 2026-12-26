@@ -30,7 +30,7 @@ export function PlanComparison() {
             <th
               scope="rowgroup"
               colSpan={PLANS.length + 1}
-              className="pt-8 pb-3 text-left font-medium"
+              className="pt-8 pb-3 pl-8 text-left font-medium"
             >
               {group.title}
             </th>
@@ -38,7 +38,7 @@ export function PlanComparison() {
 
           {group.features.map(({ label, values }) => (
             <tr key={label} className="border-t">
-              <th scope="row" className="py-3 pr-4 text-left font-normal text-muted-foreground">
+              <th scope="row" className="py-3 pr-4 pl-8 text-left font-normal text-muted-foreground">
                 {label}
               </th>
               {PLANS.map(plan => (
