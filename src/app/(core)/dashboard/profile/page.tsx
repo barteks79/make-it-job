@@ -1,3 +1,9 @@
+import { Suspense } from 'react';
+import { auth } from '@/lib/auth';
+import { getResumeByUserId } from '@/lib/resume/get-resume';
+import { headers } from 'next/headers';
+import { unauthorized } from 'next/navigation';
+
 import { ProfileForm } from './_components/profile-form';
 import ProfileFormProvider from '@/store/profile-form';
 import { Toaster } from '@/components/ui/sonner';
@@ -14,8 +20,18 @@ export default async function ProfilePage() {
 
       <ProfileFormProvider>
         <Toaster position="top-center" />
-        <ProfileForm />
+        <Suspense fallback={<p>Loading...</p>}>
+          <ProfileFormWithResume />
+        </Suspense>
       </ProfileFormProvider>
     </div>
   );
+}
+
+async function ProfileFormWithResume() {
+  const data = await auth.api.getSession({ headers: await headers() });
+  if (!data) unauthorized();
+
+  const resume = await getResumeByUserId(data.user.id);
+  return <ProfileForm resumeName={resume ? `${resume.fileName}${resume.extension}` : null} />;
 }

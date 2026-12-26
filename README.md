@@ -47,9 +47,15 @@
      ```env
 
      # Database
-     DATABASE_URL=
-     POSTGRES_PASSWORD=
-     POSTGRES_DB=
+     DATABASE_URL=postgresql://postgres:password@localhost:5432/make-it-job
+     POSTGRES_PASSWORD=password
+     POSTGRES_DB=make-it-job
+
+     # Storage (Neon Console > "dev" branch > Connect > Storage)
+     AWS_ENDPOINT_URL_S3=
+     AWS_REGION=
+     AWS_ACCESS_KEY_ID=
+     AWS_SECRET_ACCESS_KEY=
 
      # Auth
      BETTER_AUTH_SECRET=
@@ -67,19 +73,36 @@
 
      ```bash
 
-     docker-compose up
+     docker compose up -d
 
      ```
 
-  5. In other terminal, run:
+  5. Create the tables and fill them with sample data
 
-     ```node
+     ```bash
+
+     npm run db:migrate
+     npm run db:seed
+
+     ```
+
+  6. Start the app
+
+     ```bash
 
      npm run dev
 
      ```
      
-  6. Visit <a src="http://localhost:3000">http://localhost:3000</a> in your browser.
+  7. Visit <a src="http://localhost:3000">http://localhost:3000</a> in your browser.
+
+#### Database and file storage
+
+  - The online version uses [Neon](https://neon.com): Postgres and Object Storage from the `production` branch.
+    Set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
+  - Local development uses Postgres from Docker and files from the `dev` branch in Neon, so they never mix with the online version.
+  - Both branches have two buckets: `avatars` (public) and `resumes` (private).
+  - After changing `src/db/schema.ts`, run `npm run db:generate` to create a migration and `npm run db:migrate` to apply it.
      
 
 
