@@ -1,4 +1,5 @@
 import { auth } from '@/lib/auth';
+import { getAppliedPostIds } from '@/lib/application/get-applied-post-ids';
 import { getIsBookmarked } from '@/lib/bookmark/get-is-bookmarked';
 import { headers } from 'next/headers';
 import { io } from 'next/cache';
@@ -32,14 +33,15 @@ export async function PostsContainer({
   await io();
   const data = await auth.api.getSession({ headers: await headers() });
   const userId = data?.user.id;
-  const posts = await postsPromise;
+  const [posts, appliedPostIds] = await Promise.all([postsPromise, getAppliedPostIds(userId)]);
 
   const offers = await Promise.all(
     posts.map(async ({ post, company }) => ({
       post,
       company,
       isSignedIn: Boolean(userId),
-      isBookmarked: await getIsBookmarked(post.id, userId)
+      isBookmarked: await getIsBookmarked(post.id, userId),
+      isApplied: appliedPostIds.includes(post.id)
     }))
   );
 

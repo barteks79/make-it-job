@@ -3,18 +3,19 @@
 import { useOptimistic } from 'react';
 import { type GetUserBookmarks } from '@/lib/bookmark/get-user-bookmarks';
 
-import { Button } from '@/components/ui/button';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { ApplyButton } from '../../offers/_components/job-card/apply-button';
 import { BookmarkButton } from '../../offers/_components/job-card/bookmark-button';
 import { JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
 import { createRelativeDate, formatSalary } from '@/lib/utils';
 
 type BookmarkListItemProps = {
   bookmark: Awaited<GetUserBookmarks>[number];
+  isApplied: boolean;
   onRemove: (postId: string) => void;
 };
 
-function BookmarkListItem({ bookmark, onRemove }: BookmarkListItemProps) {
+function BookmarkListItem({ bookmark, isApplied, onRemove }: BookmarkListItemProps) {
   const { post, company } = bookmark;
 
   return (
@@ -50,14 +51,27 @@ function BookmarkListItem({ bookmark, onRemove }: BookmarkListItemProps) {
             postId={post.id}
             isBookmarked={true}
           />
-          <Button size="sm">Apply</Button>
+          <ApplyButton
+            size="sm"
+            className="w-21"
+            post={post}
+            company={company}
+            isApplied={isApplied}
+            isSignedIn
+          />
         </div>
       </div>
     </li>
   );
 }
 
-export function BookmarksList({ bookmarks }: { bookmarks: Awaited<GetUserBookmarks> }) {
+export function BookmarksList({
+  bookmarks,
+  appliedPostIds
+}: {
+  bookmarks: Awaited<GetUserBookmarks>;
+  appliedPostIds: string[];
+}) {
   const [optimisticBookmarks, setOptimisticBookmarks] =
     useOptimistic<Awaited<GetUserBookmarks>>(bookmarks);
 
@@ -68,7 +82,12 @@ export function BookmarksList({ bookmarks }: { bookmarks: Awaited<GetUserBookmar
   return optimisticBookmarks.length > 0 ? (
     <ul className="flex flex-col mt-1 rounded-xl bg-card shadow-raised divide-y divide-border">
       {optimisticBookmarks.map(row => (
-        <BookmarkListItem key={row.post.id} bookmark={row} onRemove={handleRemoveUIBookmark} />
+        <BookmarkListItem
+          key={row.post.id}
+          bookmark={row}
+          isApplied={appliedPostIds.includes(row.post.id)}
+          onRemove={handleRemoveUIBookmark}
+        />
       ))}
     </ul>
   ) : (

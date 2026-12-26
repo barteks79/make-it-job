@@ -1,16 +1,16 @@
 import { createRelativeDate, formatSalary } from '@/lib/utils';
 
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { ApplyButton } from './apply-button';
 import { BookmarkButton } from './bookmark-button';
 import { DetailsButton } from './details-button';
 import { ExperienceLevel } from './experience-level';
 import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
 import { type OfferItemProps } from './offer-item';
 
-export function JobPostCard({ post, company, isSignedIn, isBookmarked }: OfferItemProps) {
+export function JobPostCard({ post, company, isSignedIn, isBookmarked, isApplied }: OfferItemProps) {
   return (
     <Card className="relative gap-0 h-full py-0 overflow-hidden transition-colors xl:not-has-[[aria-current=true]]:hover:bg-accent/30 has-[[aria-current=true]]:bg-accent/50 has-[[aria-current=true]]:ring-1 has-[[aria-current=true]]:ring-ring">
       <article className="flex flex-col flex-1">
@@ -57,9 +57,14 @@ export function JobPostCard({ post, company, isSignedIn, isBookmarked }: OfferIt
 
         <footer className="flex gap-2 p-3 border-t">
           <DetailsButton postId={post.id} />
-          <Button size="sm" className="relative z-10 flex-1 cursor-pointer">
-            Apply
-          </Button>
+          <ApplyButton
+            size="sm"
+            className="relative z-10 flex-1"
+            post={post}
+            company={company}
+            isApplied={isApplied}
+            isSignedIn={isSignedIn}
+          />
         </footer>
       </article>
     </Card>

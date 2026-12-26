@@ -5,4 +5,5 @@ export type OfferItemProps = {
   company: Pick<Company, 'name' | 'image'>;
   isSignedIn: boolean;
   isBookmarked: boolean;
+  isApplied: boolean;
 };

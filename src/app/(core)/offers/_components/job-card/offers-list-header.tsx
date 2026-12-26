@@ -21,7 +21,7 @@ export function OffersListHeader() {
       <span className="hidden @min-[60rem]:block">Stack</span>
       <span className="text-right">Salary</span>
       <span className="hidden @min-[60rem]:block">Posted</span>
-      <span className="w-41" />
+      <span className="w-45" />
     </div>
   );
 }

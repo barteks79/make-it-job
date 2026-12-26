@@ -1,3 +1,4 @@
+import { Toaster } from '@/components/ui/sonner';
 import { FiltersHeader } from './_components/filters-header';
 
 export default function OffersLayout({
@@ -19,6 +20,7 @@ export default function OffersLayout({
           {details}
         </div>
       </div>
+      <Toaster position="top-center" />
     </main>
   );
 }

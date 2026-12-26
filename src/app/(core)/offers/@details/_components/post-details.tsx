@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { createDateString } from '@/lib/date';
 import { formatSalary } from '@/lib/utils';
 import {
@@ -10,9 +11,11 @@ import {
 } from 'lucide-react';
 
 import { getPostById } from '@/lib/post/get-post-by-id';
+import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { ExperienceLevel } from '../../_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../_components/job-card/job-tag-badge';
+import { DetailsApplyButton } from './details-apply-button';
 import { PostNotFound } from './post-not-found';
 
 export async function PostDetails({ postId }: { postId: string }) {
@@ -36,6 +39,10 @@ export async function PostDetails({ postId }: { postId: string }) {
         </div>
 
         <p className="text-sm text-muted-foreground text-pretty">{job.post.description}</p>
+
+        <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
+          <DetailsApplyButton post={job.post} company={job.company} />
+        </Suspense>
       </header>
 
       <dl className="flex flex-col py-2 -mx-5 px-5 border-y">
