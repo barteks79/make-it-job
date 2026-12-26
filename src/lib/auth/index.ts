@@ -1,13 +1,21 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { z } from 'zod';
 
 import { db } from '@/db';
 import { users, accounts, verifications, sessions } from '@/db/schema';
+import { PASSWORD_LENGTH } from '@/config/auth';
+
+// Google and GitHub pictures, the same hosts as in next.config.ts. Anything else is not saved
+const providerImageSchema = z
+  .url({ protocol: /^https$/, hostname: /^(lh3\.googleusercontent|avatars\.githubusercontent)\.com$/ })
+  .nullable()
+  .catch(null);
 
 export const auth = betterAuth({
   // secrets
   secret: process.env.BETTER_AUTH_SECRET as string,
-  url: process.env.BETTER_AUTH_URL as string,
+  baseURL: process.env.BETTER_AUTH_URL as string,
   // db config
   database: drizzleAdapter(db, {
     provider: 'pg',
@@ -24,7 +32,8 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
         defaultValue: null,
-        input: false
+        // Better Auth 1.7 skips fields with `input: false` also when they come from a provider
+        validator: { input: providerImageSchema }
       },
       profile: {
         type: 'string',
@@ -38,8 +47,8 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
-    minPasswordLength: 8,
-    maxPasswordLength: 100,
+    minPasswordLength: PASSWORD_LENGTH.min,
+    maxPasswordLength: PASSWORD_LENGTH.max,
     autoSignIn: true
   },
   // social providers config
@@ -60,10 +69,8 @@ export const auth = betterAuth({
     github: {
       clientId: process.env.GITHUB_CLIENT_ID as string,
       clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
+      // Better Auth reads the name, the email and whether it is verified from the GitHub API
       mapProfileToUser: profile => ({
-        email: profile.email,
-        emailVerified: profile.two_factor_authentication,
-        name: profile.name,
         image: undefined,
         providerImage: profile.avatar_url
       })
@@ -84,12 +91,8 @@ export const auth = betterAuth({
   rateLimit: {
     enabled: true,
     customRules: {
-      '/api/auth/change-password': async () => {
-        return {
-          max: 3,
-          window: 60
-        };
-      }
+      // paths are relative to /api/auth
+      '/change-password': { max: 3, window: 60 }
     }
   }
 });
