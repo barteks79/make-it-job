@@ -85,7 +85,13 @@ export function SignInForm() {
                 <FormItem>
                   <FormLabel className="text-lg">Password</FormLabel>
                   <FormControl>
-                    <Input className="h-11" placeholder="Enter your password" {...field} />
+                    <Input
+                      className="h-11"
+                      type="password"
+                      autoComplete="current-password"
+                      placeholder="Enter your password"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-base" />
                 </FormItem>

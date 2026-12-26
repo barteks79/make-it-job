@@ -84,7 +84,13 @@ export function SignUpForm() {
                 <FormItem>
                   <FormLabel className="text-lg">Password</FormLabel>
                   <FormControl>
-                    <Input className="h-11" placeholder="Enter your password" {...field} />
+                    <Input
+                      className="h-11"
+                      type="password"
+                      autoComplete="new-password"
+                      placeholder="Enter your password"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-base" />
                 </FormItem>
@@ -98,7 +104,13 @@ export function SignUpForm() {
                 <FormItem>
                   <FormLabel className="text-lg">Confirm Password</FormLabel>
                   <FormControl>
-                    <Input className="h-11" placeholder="Confirm the password" {...field} />
+                    <Input
+                      className="h-11"
+                      type="password"
+                      autoComplete="new-password"
+                      placeholder="Confirm the password"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-base" />
                 </FormItem>
