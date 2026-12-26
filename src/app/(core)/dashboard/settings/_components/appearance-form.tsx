@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
 
 import { AppearanceFormSkeleton } from './skeletons';
@@ -26,13 +26,16 @@ const themes = [
   }
 ] as const;
 
-export function AppearanceForm() {
-  const [mounted, setMounted] = useState<boolean>(false);
-  const { theme, setTheme } = useTheme();
+const subscribe = () => () => {};
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export function AppearanceForm() {
+  // The theme is only known in the browser, so render the skeleton on the server
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
+  const { theme, setTheme } = useTheme();
 
   if (!mounted) {
     return <AppearanceFormSkeleton />;

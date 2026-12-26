@@ -1,22 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useSalaryInputs } from '@/store/salary-inputs';
 import { useSearchParams, usePathname, useRouter } from 'next/navigation';
 
 export function ClearFiltersButton() {
   const { setSalaryMin, setSalaryMax } = useSalaryInputs();
-  const [isEnabled, setIsEnabled] = useState<boolean>(false);
 
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  useEffect(() => {
-    const isJobSelected = searchParams.get('job') !== null;
-    const searchParamsLength = searchParams.size;
-    setIsEnabled(isJobSelected ? searchParamsLength > 1 : searchParamsLength > 0);
-  }, [searchParams]);
+  const isJobSelected = searchParams.get('job') !== null;
+  const isEnabled = isJobSelected ? searchParams.size > 1 : searchParams.size > 0;
 
   function handleClearFilters() {
     const selectedJobPost = searchParams.get('job');
