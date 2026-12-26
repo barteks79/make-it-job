@@ -1,98 +1,105 @@
-'use client';
+import { Suspense } from 'react';
+import { auth } from '@/lib/auth';
+import { getAppliedPostIds } from '@/lib/application/get-applied-post-ids';
+import { getUserBookmarks, type UserBookmark } from '@/lib/bookmark/get-user-bookmarks';
+import { getOffersView } from '@/lib/offers-view/get-offers-view';
+import { unauthorized } from 'next/navigation';
+import { headers } from 'next/headers';
+import { io } from 'next/cache';
 
-import { useOptimistic } from 'react';
-import { type GetUserBookmarks } from '@/lib/bookmark/get-user-bookmarks';
+import {
+  OffersCollection,
+  OffersCollectionSkeleton
+} from '../../offers/_components/job-card/offers-collection';
+import { SummaryBarSkeleton } from '../../offers/_components/job-card/summary-bar';
+import { BookmarksSummary } from './bookmarks-summary';
+import { NoBookmarks } from './no-bookmarks';
+import { type OffersView } from '@/config/offers-view';
 
-import { CompanyMark } from '@/components/custom/company-mark';
-import { ApplyButton } from '../../offers/_components/job-card/apply-button';
-import { BookmarkButton } from '../../offers/_components/job-card/bookmark-button';
-import { JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
-import { createRelativeDate, formatSalary } from '@/lib/utils';
+export type BookmarksSearchParams = Promise<{ order?: string; q?: string; job?: string }>;
 
-type BookmarkListItemProps = {
-  bookmark: Awaited<GetUserBookmarks>[number];
-  isApplied: boolean;
-  onRemove: (postId: string) => void;
-};
+type BookmarksListProps = { searchParams: BookmarksSearchParams };
 
-function BookmarkListItem({ bookmark, isApplied, onRemove }: BookmarkListItemProps) {
-  const { post, company } = bookmark;
+// Reads the saved layout first, so the skeleton already has the right shape
+export async function BookmarksList({ searchParams }: BookmarksListProps) {
+  const savedView = await getOffersView();
 
   return (
-    <li className="flex flex-col md:flex-row md:items-center gap-3.5 md:gap-5 px-4 md:px-5 py-3.5">
-      <div className="flex flex-1 items-center gap-3 min-w-0">
-        <CompanyMark name={company.name} />
-
-        <div className="flex flex-col min-w-0">
-          <h2 className="text-sm font-medium truncate">{post.position}</h2>
-          <p className="text-sm text-muted-foreground truncate">
-            {company.name} · {post.description}
-          </p>
-        </div>
-      </div>
-
-      <ul className="flex gap-1.5">
-        <JobTypeBadge type={post.workType} />
-        <JobTypeBadge type={post.jobType} />
-      </ul>
-
-      <p className="hidden w-20 text-sm text-muted-foreground lg:block">
-        {createRelativeDate(new Date(post.createdAt))}
-      </p>
-
-      <div className="flex justify-between items-center gap-5">
-        <p className="text-sm font-medium tabular-nums md:w-18 md:text-right">
-          {formatSalary(post.salary)}
-        </p>
-
-        <div className="flex items-center gap-2">
-          <BookmarkButton
-            updatedParentUI={() => onRemove(post.id)}
-            postId={post.id}
-            isBookmarked={true}
-          />
-          <ApplyButton
-            size="sm"
-            className="w-21"
-            post={post}
-            company={company}
-            isApplied={isApplied}
-            isSignedIn
-          />
-        </div>
-      </div>
-    </li>
+    <Suspense fallback={<BookmarksListSkeleton savedView={savedView} />}>
+      <SavedOffers searchParams={searchParams} savedView={savedView} />
+    </Suspense>
   );
 }
 
-export function BookmarksList({
-  bookmarks,
-  appliedPostIds
-}: {
-  bookmarks: Awaited<GetUserBookmarks>;
-  appliedPostIds: string[];
-}) {
-  const [optimisticBookmarks, setOptimisticBookmarks] =
-    useOptimistic<Awaited<GetUserBookmarks>>(bookmarks);
+async function SavedOffers({
+  searchParams,
+  savedView
+}: BookmarksListProps & { savedView: OffersView }) {
+  await io(); // the session and the relative dates depend on the current time
+  const data = await auth.api.getSession({ headers: await headers() });
+  if (!data) unauthorized();
 
-  const handleRemoveUIBookmark = (postId: string) => {
-    setOptimisticBookmarks(prev => prev.filter(bookmark => bookmark.post.id !== postId));
-  };
+  const { order, q: query = '' } = await searchParams;
+  const { id: userId } = data.user;
 
-  return optimisticBookmarks.length > 0 ? (
-    <ul className="flex flex-col mt-1 rounded-xl bg-card shadow-raised divide-y divide-border">
-      {optimisticBookmarks.map(row => (
-        <BookmarkListItem
-          key={row.post.id}
-          bookmark={row}
-          isApplied={appliedPostIds.includes(row.post.id)}
-          onRemove={handleRemoveUIBookmark}
+  const [bookmarks, appliedPostIds] = await Promise.all([
+    getUserBookmarks({ userId, order: order === 'latest' ? 'latest' : 'recent' }),
+    getAppliedPostIds(userId)
+  ]);
+
+  const offers = bookmarks
+    .filter(bookmark => matchesQuery(bookmark, query))
+    .map(({ post, company }) => ({
+      post,
+      company,
+      isSignedIn: true,
+      isBookmarked: true,
+      isApplied: appliedPostIds.includes(post.id),
+      // The offer details are visible only on screens this wide
+      detailsClassName: 'hidden xl:inline-flex'
+    }));
+
+  if (offers.length === 0) return <NoBookmarks query={bookmarks.length > 0 ? query : ''} />;
+
+  return (
+    <>
+      <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin">
+        {/* An offer disappears right after its bookmark is unpressed, before the server responds */}
+        <OffersCollection
+          offers={offers}
+          savedView={savedView}
+          itemClassName="has-[[aria-pressed=false]]:hidden"
         />
-      ))}
-    </ul>
-  ) : (
-    <p className="mt-10 text-center text-sm text-muted-foreground">
-      Nothing here yet. Save an offer to find it here later.
-    </p>
+      </div>
+
+      <BookmarksSummary offers={offers} />
+    </>
   );
+}
+
+function BookmarksListSkeleton({ savedView }: { savedView: OffersView }) {
+  return (
+    <>
+      <div className="flex-1 min-h-0 overflow-hidden">
+        <OffersCollectionSkeleton savedView={savedView} />
+      </div>
+
+      <SummaryBarSkeleton />
+    </>
+  );
+}
+
+function matchesQuery({ post, company }: UserBookmark, query: string) {
+  return [
+    post.position,
+    company.name,
+    post.description,
+    post.experience,
+    post.workType,
+    post.jobType,
+    ...post.tags
+  ]
+    .join(' ')
+    .toLowerCase()
+    .includes(query.trim().toLowerCase());
 }

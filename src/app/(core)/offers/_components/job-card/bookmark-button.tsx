@@ -10,25 +10,20 @@ import { cn } from '@/lib/utils';
 export function BookmarkButton({
   postId,
   isBookmarked = true,
-  updatedParentUI,
   className,
   ...props
 }: {
   postId: string;
   isBookmarked: boolean;
-  updatedParentUI?: () => void;
   className?: string;
 } & React.ComponentProps<typeof Button>) {
   const [optimisticBookmarked, setOptimisticBookmarked] = useOptimistic<boolean>(isBookmarked);
 
-  const handleToggleBookmark = async () => {
-    startTransition(() => {
+  const handleToggleBookmark = () => {
+    startTransition(async () => {
       setOptimisticBookmarked(prev => !prev);
-      // Middleware call to update UI in parent component
-      if (updatedParentUI) updatedParentUI();
+      await toggleBookmark({ postId, isDelete: isBookmarked });
     });
-
-    await toggleBookmark({ postId, isDelete: isBookmarked });
   };
 
   return (
