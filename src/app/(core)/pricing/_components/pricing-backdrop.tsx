@@ -1,4 +1,7 @@
-const RIBBON_LINES = 32;
+const RIBBON_LINES = 28;
+const RIBBON_START = -90;
+const RIBBON_END = 1530;
+const RIBBON_STEP = 90;
 
 // Decoration only: a soft glow and a twisted ribbon of thin lines. The ribbon runs above
 // the plans and falls on both sides of them, so it never crosses the text
@@ -36,16 +39,31 @@ export function PricingBackdrop() {
   );
 }
 
-// `position` goes from one edge of the ribbon (0) to the other (1). A negative width swaps
-// the edges, which makes the ribbon look twisted
-function getRibbonLine(position: number) {
-  const y = (center: number, width: number) => Math.round(center + (position - 0.5) * width);
+// `position` goes from one edge of the ribbon (0) to the other (1). Every line is a wave
+// slightly behind the previous one, so the ribbon twists without squeezing into a point.
+// The lines also differ in height, otherwise the edges of the ribbon would be straight
+function getRibbonY(x: number, position: number) {
+  // 0 above the plans, grows to about 1 where the ribbon falls on their sides
+  const fall = Math.max(0, Math.abs(x - 750) - 330) / 470;
+  const center = 64 + 10 * Math.sin(x / 190) + 580 * fall ** 2.1;
+  const height = (44 + 75 * fall) * (0.55 + 0.45 * position);
 
-  return [
-    `M -80 ${y(640, 240)}`,
-    `C 100 ${y(520, 260)}, 160 ${y(60, 120)}, 420 ${y(60, 80)}`,
-    `C 580 ${y(60, 56)}, 620 ${y(64, -100)}, 780 ${y(62, -90)}`,
-    `C 940 ${y(60, -80)}, 1060 ${y(40, 90)}, 1180 ${y(70, 110)}`,
-    `C 1340 ${y(110, 137)}, 1400 ${y(360, 260)}, 1540 ${y(660, 240)}`
-  ].join(' ');
+  return center + height * Math.cos(x / 145 + position * 2.6);
+}
+
+// Joins points of the wave with curves that keep its slope
+function getRibbonLine(position: number) {
+  const getSlope = (x: number) => getRibbonY(x + 0.5, position) - getRibbonY(x - 0.5, position);
+  const third = RIBBON_STEP / 3;
+  let path = `M${RIBBON_START} ${getRibbonY(RIBBON_START, position).toFixed(1)}`;
+
+  for (let x = RIBBON_START; x < RIBBON_END; x += RIBBON_STEP) {
+    const end = x + RIBBON_STEP;
+    const startControl = getRibbonY(x, position) + getSlope(x) * third;
+    const endControl = getRibbonY(end, position) - getSlope(end) * third;
+
+    path += `C${x + third} ${startControl.toFixed(1)} ${end - third} ${endControl.toFixed(1)} ${end} ${getRibbonY(end, position).toFixed(1)}`;
+  }
+
+  return path;
 }
