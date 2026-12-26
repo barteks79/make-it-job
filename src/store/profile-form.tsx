@@ -42,6 +42,10 @@ export function useProfileForm() {
 type SessionResult = ReturnType<typeof authClient.useSession>;
 type SessionUser = NonNullable<SessionResult['data']>['user'];
 
+function isSameList(a: string[] = [], b: string[] = []) {
+  return a.length === b.length && a.every((item, idx) => item === b[idx]);
+}
+
 export default function ProfileFormProvider({ children }: { children: React.ReactNode }) {
   const { data: auth, isPending, refetch } = authClient.useSession();
 
@@ -70,6 +74,23 @@ function ProfileFormState({
 
   const [profile, setProfile] = useState<Profile>(initialProfile);
   const [username, setUsername] = useState<string>(user.name);
+  const [prevUser, setPrevUser] = useState(user);
+
+  // Follow values changed on the server (e.g. in another tab), but only in fields without edits
+  if (user !== prevUser) {
+    const prevProfile = prevUser.profile as Profile;
+
+    setPrevUser(user);
+    if (username === prevUser.name) setUsername(user.name);
+    setProfile({
+      ...profile,
+      biography:
+        profile.biography === prevProfile.biography ? initialProfile.biography : profile.biography,
+      skills: isSameList(profile.skills, prevProfile.skills)
+        ? initialProfile.skills
+        : profile.skills
+    });
+  }
 
   return (
     <ProfileFormContext.Provider

@@ -87,11 +87,9 @@ export function ProfileForm({ resumeName }: { resumeName: string | null }) {
               <TooltipTrigger asChild>
                 <Button
                   onClick={() => {
-                    const idx = profileData.profile.skills!.indexOf(skill);
-                    profileData.profile.skills?.splice(idx, 1);
                     profileData.setProfile({
                       ...profileData.profile,
-                      skills: [...profileData.profile.skills!]
+                      skills: profileData.profile.skills!.filter(item => item !== skill)
                     });
                   }}
                   variant="secondary"
