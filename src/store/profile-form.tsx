@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useContext, createContext, SetStateAction } from 'react';
+import { useState, useContext, createContext, SetStateAction } from 'react';
 import { authClient } from '@/lib/auth/client';
 import { type Profile } from '@/db/schema';
 
@@ -42,29 +42,41 @@ export function useProfileForm() {
   return context;
 }
 
+type SessionResult = ReturnType<typeof authClient.useSession>;
+type SessionUser = NonNullable<SessionResult['data']>['user'];
+
+const DEFAULT_IMAGE = '/images/user-default1.jpg';
+
 export default function ProfileFormProvider({ children }: { children: React.ReactNode }) {
   const { data: auth, isPending, refetch } = authClient.useSession();
-
-  const [profile, setProfile] = useState<Profile>({ biography: '' });
-  const [username, setUsername] = useState<string>('');
-  const [image, setImage] = useState<ImageT>('/images/user-default1.jpg');
-
-  useEffect(() => {
-    if (!auth) return;
-
-    setUsername(auth.user.name);
-    setProfile(auth.user.profile as Profile);
-
-    if (auth.user.image || auth.user.providerImage) {
-      setImage((auth.user.image ?? auth.user.providerImage) as ImageT);
-    }
-  }, [auth]);
 
   if (isPending || !auth) {
     return <p>Loading...</p>;
   }
 
-  const initialImage = auth.user.image ?? auth.user.providerImage ?? '/images/user-default1.jpg';
+  // Keyed by user, so the form state starts over when the account changes
+  return (
+    <ProfileFormState key={auth.user.id} user={auth.user} refetch={refetch}>
+      {children}
+    </ProfileFormState>
+  );
+}
+
+function ProfileFormState({
+  user,
+  refetch,
+  children
+}: {
+  user: SessionUser;
+  refetch: SessionResult['refetch'];
+  children: React.ReactNode;
+}) {
+  const initialProfile = user.profile as Profile;
+  const initialImage: ImageT = user.image ?? user.providerImage ?? DEFAULT_IMAGE;
+
+  const [profile, setProfile] = useState<Profile>(initialProfile);
+  const [username, setUsername] = useState<string>(user.name);
+  const [image, setImage] = useState<ImageT>(initialImage);
 
   return (
     <ProfileFormContext.Provider
@@ -74,10 +86,10 @@ export default function ProfileFormProvider({ children }: { children: React.Reac
         setImage,
         username,
         setUsername,
-        initialUsername: auth.user.name,
+        initialUsername: user.name,
         profile,
         setProfile,
-        initialProfile: auth.user.profile as Profile,
+        initialProfile,
         refetch
       }}
     >

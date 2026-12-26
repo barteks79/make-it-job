@@ -2,13 +2,14 @@ import { Suspense } from 'react';
 import { getPostsWithCompany } from '@/lib/post/get-posts';
 import { getAppliedFilters, type FilterSearchParams } from '@/lib/filter';
 
+import { Skeleton } from '@/components/ui/skeleton';
 import { SortingSelect } from './_components/sorting-select';
 import { PostsContainer, PostsContainerSkeleton } from './_components/job-card/posts-container';
 import { PostsCount } from './_components/job-card/posts-count';
 
-export default async function JobPosts({ searchParams }: { searchParams: FilterSearchParams }) {
-  const appliedFilters = await getAppliedFilters(searchParams);
-  const postsPromise = getPostsWithCompany(appliedFilters);
+export default function JobPosts({ searchParams }: { searchParams: FilterSearchParams }) {
+  // Not awaited here, so the page shell can be prerendered
+  const postsPromise = getAppliedFilters(searchParams).then(getPostsWithCompany);
 
   return (
     <section className="flex flex-col flex-1 pt-4 gap-3 md:gap-4">
@@ -23,7 +24,9 @@ export default async function JobPosts({ searchParams }: { searchParams: FilterS
           jobs in total
         </p>
 
-        <SortingSelect />
+        <Suspense fallback={<Skeleton className="w-45 h-8" />}>
+          <SortingSelect />
+        </Suspense>
       </div>
 
       <div className="overflow-y-scroll flex-1 pb-4 px-5 md:pb-5 md:px-7">

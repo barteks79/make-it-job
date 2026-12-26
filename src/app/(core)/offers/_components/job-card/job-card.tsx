@@ -1,4 +1,5 @@
 import { getIsBookmarked } from '@/lib/bookmark/get-is-bookmarked';
+import { io } from 'next/cache';
 
 import { createRelativeDate } from '@/lib/utils';
 import { type JobPost, type Company } from '@/db/schema';
@@ -30,6 +31,7 @@ type JobPostCardProps = {
 
 export async function JobPostCard({ userId, post, company }: JobPostCardProps) {
   const isBookmarked = await getIsBookmarked(post.id, userId);
+  await io(); // the relative date below has to be computed at request time
 
   return (
     <Card className="py-5 gap-4 h-full relative">

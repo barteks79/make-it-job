@@ -1,10 +1,12 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // config options here
+  // enables "use cache" and partial prerendering
+  cacheComponents: true,
+  // links prefetch only the static shell of a route
+  partialPrefetching: true,
   experimental: {
     serverActions: { bodySizeLimit: '5mb' },
-    useCache: true,
     authInterrupts: true
   },
   images: {

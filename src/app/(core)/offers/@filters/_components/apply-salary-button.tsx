@@ -1,33 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useSalaryInputs } from '@/store/salary-inputs';
 import { Button } from '@/components/ui/button';
 
 export function ApplySalaryButton() {
   const { salaryMin, salaryMax } = useSalaryInputs();
-  const [isEnabled, setIsEnabled] = useState<boolean>(false);
   const searchParams = useSearchParams();
 
-  useEffect(() => {
-    const minParam = searchParams.get('salary-min');
-    const maxParam = searchParams.get('salary-max');
+  const minParam = searchParams.get('salary-min') ?? '';
+  const maxParam = searchParams.get('salary-max') ?? '';
 
-    const minDiffers = (salaryMin?.toString() ?? '') !== (minParam ?? '');
-    const maxDiffers = (salaryMax?.toString() ?? '') !== (maxParam ?? '');
+  const minDiffers = (salaryMin?.toString() ?? '') !== minParam;
+  const maxDiffers = (salaryMax?.toString() ?? '') !== maxParam;
+  const isRangeValid =
+    salaryMin === undefined || salaryMax === undefined || salaryMin < salaryMax;
 
-    const minValid = 
-			salaryMin === undefined ||
-			salaryMax === undefined ||
-			salaryMin < salaryMax;
-
-    if ((minDiffers || maxDiffers) && minValid) {
-      setIsEnabled(true);
-    } else {
-      setIsEnabled(false);
-    }
-  }, [searchParams, salaryMin, salaryMax]);
+  const isEnabled = (minDiffers || maxDiffers) && isRangeValid;
 
   const pathname = usePathname();
   const router = useRouter();

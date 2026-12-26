@@ -12,7 +12,19 @@ import { OptionTabs } from './_components/order-tabs';
 
 type BookmarksProps = { searchParams: Promise<{ order?: 'recent' | 'latest'; q?: string }> };
 
-export default async function BookmarksPage({ searchParams }: BookmarksProps) {
+export default function BookmarksPage({ searchParams }: BookmarksProps) {
+  return (
+    <main className="mx-auto w-full max-w-5xl h-full pt-10 px-3">
+      <div className="flex flex-col gap-3 h-full">
+        <Suspense fallback={<BookmarksFallback />}>
+          <Bookmarks searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </main>
+  );
+}
+
+async function Bookmarks({ searchParams }: BookmarksProps) {
   const data = await auth.api.getSession({ headers: await headers() });
   if (!data) unauthorized();
 
@@ -27,17 +39,15 @@ export default async function BookmarksPage({ searchParams }: BookmarksProps) {
   const bookmarks = getUserBookmarks({ userId: data.user.id, order });
 
   return (
-    <main className="mx-auto w-full max-w-5xl h-full pt-10 px-3">
-      <div className="flex flex-col gap-3 h-full">
-        <div className="flex flex-col lg:flex-row items-center gap-1 lg:gap-3">
-          <OptionTabs />
-          <Searchbar placeholder="Search bookmarks..." className="flex-1 py-1" delay={500} />
-        </div>
-
-        <Suspense fallback={<BookmarksFallback />}>
-          <BookmarksContainer query={search.q} bookmarks={bookmarks} />
-        </Suspense>
+    <>
+      <div className="flex flex-col lg:flex-row items-center gap-1 lg:gap-3">
+        <OptionTabs />
+        <Searchbar placeholder="Search bookmarks..." className="flex-1 py-1" delay={500} />
       </div>
-    </main>
+
+      <Suspense fallback={<BookmarksFallback />}>
+        <BookmarksContainer query={search.q} bookmarks={bookmarks} />
+      </Suspense>
+    </>
   );
 }

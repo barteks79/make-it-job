@@ -1,4 +1,5 @@
 import { posts } from '@/db/schema';
+import { io } from 'next/cache';
 import { inArray, gte, sql, lte, and, eq, or, desc, asc, type SQL } from 'drizzle-orm';
 import type { JobType, Experience, WorkType } from '@/types/job-post';
 
@@ -98,6 +99,8 @@ export const getAppliedFilters = async (searchParams: FilterSearchParams): Promi
 
   let postDate: Date | null = null;
   if (params['date']) {
+    await io(); // the current time has to be read at request time
+
     if (params['date'] === '3days') {
       postDate = new Date(Date.now() - 3 * ONE_DAY);
     }

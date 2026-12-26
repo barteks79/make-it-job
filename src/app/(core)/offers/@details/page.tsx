@@ -6,7 +6,15 @@ import { PostNotSelected } from './_components/post-not-selected';
 
 type SearchParams = Promise<{ job?: string }>;
 
-export default async function DetailsView({ searchParams }: { searchParams: SearchParams }) {
+export default function DetailsView({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <Suspense fallback={null}>
+      <SelectedPost searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function SelectedPost({ searchParams }: { searchParams: SearchParams }) {
   const { job: postId } = await searchParams;
 
   return postId ? (
