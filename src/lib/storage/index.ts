@@ -74,10 +74,16 @@ export async function deleteFile(kind: UploadKind, key: string, userId: string) 
 }
 
 export async function getDownloadUrl(kind: UploadKind, key: string, fileName: string) {
+  // encodeURIComponent leaves these characters, but the header does not allow them
+  const encodedName = encodeURIComponent(fileName).replace(
+    /['()*]/g,
+    char => `%${char.charCodeAt(0).toString(16).toUpperCase()}`
+  );
+
   const command = new GetObjectCommand({
     Bucket: UPLOAD_RULES[kind].bucket,
     Key: key,
-    ResponseContentDisposition: `inline; filename*=UTF-8''${encodeURIComponent(fileName)}`
+    ResponseContentDisposition: `inline; filename*=UTF-8''${encodedName}`
   });
 
   return getSignedUrl(client, command, { expiresIn: DOWNLOAD_URL_LIFETIME });

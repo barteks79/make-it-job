@@ -94,7 +94,13 @@ export function FileUploader({
   const messages = error ? [error] : errors;
 
   return (
-    <div className="w-full max-w-full space-y-3">
+    <div
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}
+      onDragOver={handleDragOver}
+      onDrop={upload ? event => event.preventDefault() : handleDrop}
+      className="w-full max-w-full space-y-3"
+    >
       <input {...getInputProps()} aria-label={`Choose your ${label}`} className="sr-only" />
 
       {upload || savedFile ? (
@@ -150,14 +156,7 @@ export function FileUploader({
           </CardContent>
         </Card>
       ) : (
-        <Empty
-          onDragEnter={handleDragEnter}
-          onDragLeave={handleDragLeave}
-          onDragOver={handleDragOver}
-          onDrop={handleDrop}
-          onClick={openFileDialog}
-          className="border h-20 cursor-pointer"
-        >
+        <Empty onClick={openFileDialog} className="border h-20 cursor-pointer">
           <EmptyContent className="text-center gap-1">
             <EmptyTitle className="font-normal text-sm text-muted-foreground">
               Drop your {label} here or{' '}
