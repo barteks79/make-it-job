@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
-import { getPostsWithCompany } from '@/lib/post/get-posts';
+import { getPostsWithCompany, type PostsWithCompanyT } from '@/lib/post/get-posts';
+import { getOffersView } from '@/lib/offers-view/get-offers-view';
 import { getAppliedFilters, type FilterSearchParams } from '@/lib/filter';
 
-import { OffersListHeader } from './_components/job-card/offers-list-header';
 import { PostsContainer, PostsContainerSkeleton } from './_components/job-card/posts-container';
 import { PostsSummary, PostsSummarySkeleton } from './_components/job-card/posts-summary';
 
@@ -13,10 +13,8 @@ export default function JobPosts({ searchParams }: { searchParams: FilterSearchP
   return (
     <section aria-label="Job offers" className="@container flex flex-col flex-1 min-w-0">
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin">
-        <OffersListHeader />
-
-        <Suspense fallback={<PostsContainerSkeleton />}>
-          <PostsContainer postsPromise={postsPromise} />
+        <Suspense>
+          <OffersList postsPromise={postsPromise} />
         </Suspense>
       </div>
 
@@ -24,5 +22,16 @@ export default function JobPosts({ searchParams }: { searchParams: FilterSearchP
         <PostsSummary postsPromise={postsPromise} />
       </Suspense>
     </section>
+  );
+}
+
+// Reads the saved layout first, so the skeleton already has the right shape
+async function OffersList({ postsPromise }: { postsPromise: PostsWithCompanyT }) {
+  const savedView = await getOffersView();
+
+  return (
+    <Suspense fallback={<PostsContainerSkeleton savedView={savedView} />}>
+      <PostsContainer postsPromise={postsPromise} savedView={savedView} />
+    </Suspense>
   );
 }
