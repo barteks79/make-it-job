@@ -14,6 +14,7 @@ export type ProfileFormT = {
   profile: Profile;
   setProfile: React.Dispatch<SetStateAction<Profile>>;
   initialProfile: Profile;
+  hasChanges: boolean;
   refetch: (query: { query?: { disableCookieCache?: boolean } }) => Promise<void>;
 };
 
@@ -26,6 +27,7 @@ export const ProfileFormContext = createContext<ProfileFormT>({
   profile: { biography: '', skills: [] },
   setProfile: () => {},
   initialProfile: { biography: '', skills: [] },
+  hasChanges: false,
   refetch: async () => {}
 });
 
@@ -46,11 +48,16 @@ function isSameList(a: string[] = [], b: string[] = []) {
   return a.length === b.length && a.every((item, idx) => item === b[idx]);
 }
 
-export default function ProfileFormProvider({ children }: { children: React.ReactNode }) {
+type ProfileFormProviderProps = {
+  children: React.ReactNode;
+  fallback: React.ReactNode; // Shown until the session is loaded
+};
+
+export default function ProfileFormProvider({ children, fallback }: ProfileFormProviderProps) {
   const { data: auth, isPending, refetch } = authClient.useSession();
 
   if (isPending || !auth) {
-    return <p>Loading...</p>;
+    return fallback;
   }
 
   // Keyed by user, so the form state starts over when the account changes
@@ -92,6 +99,11 @@ function ProfileFormState({
     });
   }
 
+  const hasChanges =
+    username !== user.name ||
+    (profile.biography ?? '') !== (initialProfile.biography ?? '') ||
+    !isSameList(profile.skills, initialProfile.skills);
+
   return (
     <ProfileFormContext.Provider
       value={{
@@ -103,6 +115,7 @@ function ProfileFormState({
         profile,
         setProfile,
         initialProfile,
+        hasChanges,
         refetch
       }}
     >
