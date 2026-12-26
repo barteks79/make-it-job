@@ -7,7 +7,7 @@ import { authClient } from '@/lib/auth/client';
 
 type UseOAuthToggleProps = {
   provider: 'github' | 'google' | 'credential';
-  accountId: string | undefined;
+  accountId: string | undefined; // local account id (account.id), not the provider's one
   onSuccess?: () => unknown;
   onError?: () => unknown;
 };
@@ -36,8 +36,9 @@ export function useOAuthToggle({ provider, accountId, onSuccess, onError }: UseO
   }
 
   async function handleDisconnect() {
+    if (!accountId) return;
+
     await authClient.unlinkAccount({
-      providerId: provider,
       accountId,
       fetchOptions: {
         onRequest: () => setIsLoading(true),

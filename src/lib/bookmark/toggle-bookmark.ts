@@ -6,7 +6,7 @@ import { unauthorized } from 'next/navigation';
 
 import { deleteBookmark } from '@/lib/bookmark/delete-bookmark';
 import { createBookmark } from '@/lib/bookmark/create-bookmark';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 
 export const toggleBookmark = async ({
   postId,
@@ -27,6 +27,6 @@ export const toggleBookmark = async ({
   }
 
   // Revalidates bookmark in JobCard & Revalidates bookmarks page
-  revalidateTag(`bookmark:${postId}:${userId}`);
-  revalidateTag(`bookmarks:${userId}`);
+  updateTag(`bookmark:${postId}:${userId}`);
+  updateTag(`bookmarks:${userId}`);
 };

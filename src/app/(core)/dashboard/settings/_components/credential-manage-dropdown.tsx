@@ -43,7 +43,7 @@ export function CredentialManageDropdown({ children }: React.PropsWithChildren) 
 
         {account ? (
           <RemoveMethodAlertDialog
-            accountId={account.accountId}
+            accountId={account.id}
             onRemoveComplete={() => setIsOpen(false)}
           >
             <DropdownMenuItem

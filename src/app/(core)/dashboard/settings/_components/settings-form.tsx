@@ -88,8 +88,8 @@ export async function SettingsForm() {
         <section className="border rounded-md">
           <AccountsContextProvider accounts={accounts}>
             <EmailPasswordMethodCard hasPassword={!!passwordAccount} email={data.user.email} />
-            <GithubMethodCard accountId={githubAccount?.accountId} />
-            <GoogleMethodCard accountId={googleAccount?.accountId} />
+            <GithubMethodCard accountId={githubAccount?.id} />
+            <GoogleMethodCard accountId={googleAccount?.id} />
           </AccountsContextProvider>
         </section>
       </div>
