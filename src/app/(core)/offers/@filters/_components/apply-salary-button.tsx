@@ -43,9 +43,11 @@ export function ApplySalaryButton() {
     <Button
       disabled={!isEnabled}
       onClick={handleApplySalaryFilters}
-      className="w-full not-disabled:cursor-pointer mt-2"
+      className="w-full mt-2 cursor-pointer"
+      variant="outline"
+      size="sm"
     >
-      Apply
+      Apply range
     </Button>
   );
 }

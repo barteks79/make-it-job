@@ -50,7 +50,7 @@ export function AppearanceForm() {
             className={cn(
               'flex size-full items-center justify-center py-10 cursor-auto hover:bg-accent/50',
               {
-                'text-primary border-primary': theme === t.name
+                'text-primary ring-2 ring-primary': theme === t.name
               }
             )}
           >

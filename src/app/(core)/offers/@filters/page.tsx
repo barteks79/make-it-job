@@ -19,16 +19,16 @@ export default function SidebarView({ searchParams }: { searchParams: FilterSear
   const categories = getAppliedFilters(searchParams).then(getFilterCategories);
 
   return (
-    <div className="hidden lg:block overflow-y-scroll bg-secondary border-r horizontal-scrollbar">
-      <aside className="flex flex-col w-64 h-full">
+    <div className="hidden lg:block shrink-0 overflow-y-auto bg-sidebar border-r scrollbar-thin">
+      <aside className="flex flex-col w-62">
         <Suspense fallback={<SidebarSkeleton />}>
           <SalaryInputsProvider>
-            <section className="flex justify-between items-center px-7 py-4 border-b">
-              <h3 className="text-foreground font-semibold tracking-tight">Filters</h3>
+            <section className="flex justify-between items-center h-14 pl-5 pr-3 border-b">
+              <h2 className="text-sm font-semibold">Filters</h2>
               <ClearFiltersButton />
             </section>
 
-            <section className="flex flex-col px-7 pb-6">
+            <section className="flex flex-col">
               <FilterGroup label="Post Date">
                 <DateSelect />
               </FilterGroup>
@@ -37,9 +37,8 @@ export default function SidebarView({ searchParams }: { searchParams: FilterSear
                 <FilterGroupContainer categoriesPromise={categories} />
               </Suspense>
 
-              <FilterGroup label="Annual Salary">
+              <FilterGroup label="Annual Salary (USD)">
                 <SalaryInputs />
-                <p className="text-muted-foreground text-sm">In thousands of USD.</p>
                 <ApplySalaryButton />
               </FilterGroup>
             </section>

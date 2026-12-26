@@ -3,12 +3,11 @@
 import { useOptimistic } from 'react';
 import { type GetUserBookmarks } from '@/lib/bookmark/get-user-bookmarks';
 
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardAction } from '@/components/ui/card';
-import { Send } from 'lucide-react';
+import { CompanyMark } from '@/components/custom/company-mark';
 import { BookmarkButton } from '../../offers/_components/job-card/bookmark-button';
-import { createRelativeDate } from '@/lib/utils';
+import { JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
+import { createRelativeDate, formatSalary } from '@/lib/utils';
 
 type BookmarkListItemProps = {
   bookmark: Awaited<GetUserBookmarks>[number];
@@ -16,46 +15,44 @@ type BookmarkListItemProps = {
 };
 
 function BookmarkListItem({ bookmark, onRemove }: BookmarkListItemProps) {
+  const { post, company } = bookmark;
+
   return (
-    <li>
-      <Card className="py-3">
-        <CardContent className="flex justify-between px-3">
-          <div className="flex items-center gap-3.5">
-            <div className="relative size-12 min-w-12 lg:size-16 lg:min-w-16">
-              <Image className="rounded" src="/images/user-default1.jpg" alt="User" fill />
-            </div>
+    <li className="flex flex-col md:flex-row md:items-center gap-3.5 md:gap-5 px-4 md:px-5 py-3.5">
+      <div className="flex flex-1 items-center gap-3 min-w-0">
+        <CompanyMark name={company.name} />
 
-            <div className="flex flex-col">
-              <h3 className="font-semibold text-base lg:text-lg tracking-tight line-clamp-1">
-                {bookmark.post.experience} {bookmark.post.position}, Netflix
-              </h3>
-              <p className="text-muted-foreground tracking-tight line-clamp-1 text-sm lg:text-base">
-                {bookmark.post.description}
-              </p>
-            </div>
-          </div>
+        <div className="flex flex-col min-w-0">
+          <h2 className="text-sm font-medium truncate">{post.position}</h2>
+          <p className="text-sm text-muted-foreground truncate">
+            {company.name} · {post.description}
+          </p>
+        </div>
+      </div>
 
-          <CardAction className="flex flex-col justify-between ">
-            <div className="text-muted-foreground tracking-tight line-clamp-1">
-              {createRelativeDate(new Date(bookmark.post.createdAt))}
-            </div>
+      <ul className="flex gap-1.5">
+        <JobTypeBadge type={post.workType} />
+        <JobTypeBadge type={post.jobType} />
+      </ul>
 
-            <div className="flex gap-1">
-              <Button className="w-8 md:w-auto h-8 px-2 md:px-8">
-                <Send className="size-4 md:hidden" />
-                <span className="hidden md:inline">Apply</span>
-              </Button>
+      <p className="hidden w-20 text-sm text-muted-foreground lg:block">
+        {createRelativeDate(new Date(post.createdAt))}
+      </p>
 
-              <BookmarkButton
-                updatedParentUI={() => onRemove(bookmark.post.id)}
-                postId={bookmark.post.id}
-                isBookmarked={true}
-                className="size-8"
-              />
-            </div>
-          </CardAction>
-        </CardContent>
-      </Card>
+      <div className="flex justify-between items-center gap-5">
+        <p className="text-sm font-medium tabular-nums md:w-18 md:text-right">
+          {formatSalary(post.salary)}
+        </p>
+
+        <div className="flex items-center gap-2">
+          <BookmarkButton
+            updatedParentUI={() => onRemove(post.id)}
+            postId={post.id}
+            isBookmarked={true}
+          />
+          <Button size="sm">Apply</Button>
+        </div>
+      </div>
     </li>
   );
 }
@@ -69,12 +66,14 @@ export function BookmarksList({ bookmarks }: { bookmarks: Awaited<GetUserBookmar
   };
 
   return optimisticBookmarks.length > 0 ? (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col mt-1 rounded-xl bg-card shadow-raised divide-y divide-border">
       {optimisticBookmarks.map(row => (
         <BookmarkListItem key={row.post.id} bookmark={row} onRemove={handleRemoveUIBookmark} />
       ))}
     </ul>
   ) : (
-    <p className="mt-4 text-center text-xl tracking-tight">Nothing here yet.</p>
+    <p className="mt-10 text-center text-sm text-muted-foreground">
+      Nothing here yet. Save an offer to find it here later.
+    </p>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useSalaryInputs } from '@/store/salary-inputs';
 import { useSearchParams, usePathname, useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 export function ClearFiltersButton() {
   const { setSalaryMin, setSalaryMax } = useSalaryInputs();
@@ -25,12 +26,14 @@ export function ClearFiltersButton() {
   }
 
   return (
-    <button
+    <Button
       disabled={!isEnabled}
       onClick={handleClearFilters}
-      className="text-sm text-secondary-foreground not-disabled:hover:text-foreground/75 transition-colors not-disabled:cursor-pointer tracking-tight"
+      className="cursor-pointer"
+      variant="ghost"
+      size="sm"
     >
       Clear
-    </button>
+    </Button>
   );
 }

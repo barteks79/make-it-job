@@ -3,9 +3,9 @@ import { SidebarLink } from './sidebar-link';
 
 export function DashboardSidebar() {
   return (
-    <aside className="sticky left-0 top-0 flex flex-col gap-6 p-4 w-65 bg-secondary border-r h-full">
+    <aside className="sticky left-0 top-0 flex flex-col gap-6 p-4 w-65 bg-sidebar border-r h-full">
       <section className="flex flex-col gap-2">
-        <h3 className="pl-2 text-sm uppercase text-muted-foreground">Dashboard</h3>
+        <h3 className="pl-2 text-xs font-medium text-muted-foreground">Dashboard</h3>
 
         <ul className="flex flex-col gap-1">
           <SidebarLink href="/dashboard/applications">
@@ -21,7 +21,7 @@ export function DashboardSidebar() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <h3 className="pl-2 text-sm uppercase text-muted-foreground">Account</h3>
+        <h3 className="pl-2 text-xs font-medium text-muted-foreground">Account</h3>
 
         <ul className="flex flex-col gap-1 h-full">
           <SidebarLink href="/dashboard/profile">

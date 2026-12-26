@@ -1,27 +1,19 @@
 import { getIsBookmarked } from '@/lib/bookmark/get-is-bookmarked';
 import { io } from 'next/cache';
 
-import { createRelativeDate } from '@/lib/utils';
+import { cn, createRelativeDate, formatSalary } from '@/lib/utils';
 import { type JobPost, type Company } from '@/db/schema';
 
-import { DollarSignIcon, MonitorIcon, UserIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { CompanyMark } from '@/components/custom/company-mark';
 import { BookmarkButton } from './bookmark-button';
-
-import CompanyLogo from '@/components/custom/company-logo';
-import { JobTagBadge } from './job-tag-badge';
 import { DetailsButton } from './details-button';
+import { ExperienceLevel } from './experience-level';
+import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
+import { OFFER_ROW_GRID } from './offers-list-header';
 
-import {
-  Card,
-  CardContent,
-  CardAction,
-  CardTitle,
-  CardDescription,
-  CardHeader,
-  CardFooter
-} from '@/components/ui/card';
+const VISIBLE_TAGS = 2;
 
 type JobPostCardProps = {
   userId: string | undefined;
@@ -33,122 +25,118 @@ export async function JobPostCard({ userId, post, company }: JobPostCardProps) {
   const isBookmarked = await getIsBookmarked(post.id, userId);
   await io(); // the relative date below has to be computed at request time
 
-  return (
-    <Card className="py-5 gap-4 h-full relative">
-      <CardHeader className="flex flex-col gap-2">
-        <div className="flex justify-between items-center w-full">
-          <p className="text-sm text-muted-foreground">
-            {createRelativeDate(new Date(post.createdAt))}
-          </p>
+  const hiddenTags = post.tags.slice(VISIBLE_TAGS);
 
-          {userId ? (
-            <CardAction>
-              <BookmarkButton postId={post.id} isBookmarked={isBookmarked} />
-            </CardAction>
-          ) : undefined}
+  return (
+    <article
+      className={cn(
+        'relative flex flex-col gap-3.5 px-5 md:px-6 py-4 @min-[40rem]:py-3.5 transition-colors xl:not-has-[[aria-current=true]]:hover:bg-accent/50 has-[[aria-current=true]]:bg-accent',
+        OFFER_ROW_GRID
+      )}
+    >
+      <header className="flex items-center gap-3 min-w-0">
+        <CompanyMark name={company.name} />
+
+        <div className="flex flex-col flex-1 min-w-0">
+          <h2 className="text-sm font-medium truncate">{post.position}</h2>
+          <p className="text-sm text-muted-foreground truncate">
+            {company.name}
+            <span className="hidden @min-[40rem]:inline"> · {post.description}</span>
+          </p>
         </div>
 
-        <figure className="flex items-center gap-3 border-b w-full pb-4">
-          <CompanyLogo image={company.image} alt={`${company.name} Logo`} />
+        <span className="text-xs text-muted-foreground @min-[40rem]:hidden">
+          {createRelativeDate(new Date(post.createdAt))}
+        </span>
+      </header>
 
-          <figcaption className="flex flex-col justify-between">
-            <CardTitle>{post.position}</CardTitle>
-            <CardDescription>{company.name}</CardDescription>
-          </figcaption>
-        </figure>
-      </CardHeader>
+      <p className="text-sm text-muted-foreground @min-[40rem]:hidden">{post.description}</p>
 
-      <CardContent className="flex flex-col gap-4 flex-1">
-        <ul className="flex justify-between items-center">
-          <li className="flex items-center gap-1">
-            <UserIcon className="size-4 text-secondary-foreground" />
-            <p className="text-sm">{post.experience}</p>
-          </li>
+      <ul className="flex flex-wrap gap-1.5">
+        <JobTypeBadge type={post.workType} />
+        <JobTypeBadge
+          type={post.jobType}
+          className="@min-[40rem]:hidden @min-[48rem]:flex"
+        />
+      </ul>
 
-          <li className="flex items-center gap-1">
-            <DollarSignIcon className="size-4 text-secondary-foreground" />
-            <p className="text-sm">
-              {new Intl.NumberFormat('us-US', {
-                style: 'decimal',
-                maximumFractionDigits: 0
-              }).format(post.salary)}
-            </p>
-          </li>
+      <div className="flex justify-between items-center @min-[40rem]:contents">
+        <ExperienceLevel
+          experience={post.experience}
+          className="@min-[40rem]:hidden @min-[48rem]:inline-flex"
+        />
 
-          <li className="flex items-center gap-1">
-            <MonitorIcon className="size-4 text-secondary-foreground" />
-            <p className="text-sm">{post.jobType}</p>
-          </li>
-        </ul>
-
-        <p className="text-muted-foreground text-sm border-b pb-4">{post.description}</p>
-
-        <ul className="flex gap-2 flex-wrap">
-          {post.tags.map((tag, idx) => (
-            <JobTagBadge key={idx}>{tag}</JobTagBadge>
+        <ul className="hidden items-center gap-1.5 min-w-0 @min-[60rem]:flex">
+          {post.tags.slice(0, VISIBLE_TAGS).map(tag => (
+            <JobTagBadge key={tag}>{tag}</JobTagBadge>
           ))}
-        </ul>
-      </CardContent>
 
-      <CardFooter className="grid grid-cols-2 gap-2">
+          {hiddenTags.length > 0 ? (
+            <li
+              title={hiddenTags.join(', ')}
+              className="relative z-10 text-xs text-muted-foreground tabular-nums"
+            >
+              +{hiddenTags.length}
+            </li>
+          ) : undefined}
+        </ul>
+
+        <p className="text-sm font-medium text-right tabular-nums">{formatSalary(post.salary)}</p>
+      </div>
+
+      <p className="hidden text-sm text-muted-foreground whitespace-nowrap @min-[60rem]:block">
+        {createRelativeDate(new Date(post.createdAt))}
+      </p>
+
+      <footer className="flex justify-end items-center gap-2 @min-[40rem]:w-41">
+        {userId ? (
+          <BookmarkButton
+            postId={post.id}
+            isBookmarked={isBookmarked}
+            className="relative z-10 order-last @min-[40rem]:order-first"
+          />
+        ) : undefined}
+
         <DetailsButton postId={post.id} />
-        <Button className="cursor-pointer">Apply</Button>
-      </CardFooter>
-    </Card>
+
+        <Button size="sm" className="relative z-10 flex-1 cursor-pointer @min-[40rem]:flex-none">
+          Apply
+        </Button>
+      </footer>
+    </article>
   );
 }
 
 export function JobPostCardSkeleton() {
   return (
-    <Card className="py-5 gap-4 h-full relative animate-pulse bg-muted border-border/50 shadow-xs">
-      <CardHeader className="flex flex-col gap-2">
-        <div className="flex justify-between items-center w-full">
-          <Skeleton className="w-36 h-4 rounded-md bg-muted-foreground/20" /> {/* date text */}
-          <Skeleton className="size-7 rounded-md bg-muted-foreground/20" /> {/* bookmark button */}
+    <div
+      className={cn(
+        'flex flex-col gap-3.5 px-5 md:px-6 py-4 @min-[40rem]:py-3.5',
+        OFFER_ROW_GRID
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <Skeleton className="size-9 rounded-lg" /> {/* company mark */}
+        <div className="flex flex-col gap-1.5">
+          <Skeleton className="w-36 h-3.5" /> {/* job title */}
+          <Skeleton className="w-20 h-3.5" /> {/* company name */}
         </div>
+      </div>
 
-        <figure className="flex items-center gap-3 border-b border-border/50 w-full pb-4">
-          <Skeleton className="size-9 rounded-md bg-muted-foreground/20" /> {/* company logo */}
-          <figcaption className="flex flex-col justify-between h-full">
-            <Skeleton className="w-36 h-4 rounded-md bg-muted-foreground/20" /> {/* job title */}
-            <Skeleton className="w-24 h-4 rounded-md bg-muted-foreground/20" /> {/* company name */}
-          </figcaption>
-        </figure>
-      </CardHeader>
+      <div className="flex gap-1.5">
+        <Skeleton className="w-16 h-5 rounded-full" /> {/* work type */}
+        <Skeleton className="w-18 h-5 rounded-full @min-[40rem]:hidden @min-[48rem]:block" /> {/* job type */}
+      </div>
 
-      <CardContent className="flex flex-col gap-4 flex-1">
-        <ul className="flex justify-between items-center">
-          <li className="flex items-center gap-1">
-            <Skeleton className="size-5 rounded-md bg-muted-foreground/20" /> {/* user icon */}
-            <Skeleton className="w-16 h-5 rounded-md bg-muted-foreground/20" />{' '}
-          </li>
+      <Skeleton className="w-16 h-3.5 @min-[40rem]:hidden @min-[48rem]:block" /> {/* experience */}
+      <Skeleton className="hidden w-32 h-5 rounded-full @min-[60rem]:block" /> {/* stack */}
+      <Skeleton className="w-14 h-3.5 @min-[40rem]:justify-self-end" /> {/* salary */}
+      <Skeleton className="hidden w-16 h-3.5 @min-[60rem]:block" /> {/* post date */}
 
-          <li className="flex items-center gap-1">
-            <Skeleton className="size-5 rounded-md bg-muted-foreground/20" /> {/* user icon */}
-            <Skeleton className="w-16 h-5 rounded-md bg-muted-foreground/20" />{' '}
-          </li>
-
-          <li className="flex items-center gap-1">
-            <Skeleton className="size-5 rounded-md bg-muted-foreground/20" /> {/* user icon */}
-            <Skeleton className="w-16 h-5 rounded-md bg-muted-foreground/20" />{' '}
-          </li>
-        </ul>
-        <Skeleton className="h-14 rounded-md bg-muted-foreground/20" /> {/* job description */}
-        <ul className="flex gap-2 flex-wrap">
-          <Skeleton className="h-4 w-16 rounded-md bg-muted-foreground/20" /> {/* job tags */}
-          <Skeleton className="h-4 w-12 rounded-md bg-muted-foreground/20" />
-          <Skeleton className="h-4 w-24 rounded-md bg-muted-foreground/20" />
-          <Skeleton className="h-4 w-16 rounded-md bg-muted-foreground/20" />
-          <Skeleton className="h-4 w-12.5 rounded-md bg-muted-foreground/20" />
-          <Skeleton className="h-4 w-20 rounded-md bg-muted-foreground/20" />
-          <Skeleton className="h-4 w-16 rounded-md bg-muted-foreground/20" />
-        </ul>
-      </CardContent>
-
-      <CardFooter className="grid grid-cols-2 gap-2">
-        <Skeleton className="flex-1 h-9 rounded-md bg-muted-foreground/20" />
-        <Skeleton className="flex-1 h-9 rounded-md bg-muted-foreground/20" />
-      </CardFooter>
-    </Card>
+      <div className="flex justify-end gap-2 @min-[40rem]:w-41">
+        <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-16" />
+        <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-14" />
+      </div>
+    </div>
   );
 }

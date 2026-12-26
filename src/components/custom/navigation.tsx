@@ -9,14 +9,13 @@ import { Plus } from 'lucide-react';
 import MainNavigation from './main-navigation';
 import NavProfileDropdown from './nav-profile-dropdown';
 import MobileNav from './mobile-nav';
-import NavItem from './nav-item';
 
 export default function Navigation() {
   const { data: auth } = authClient.useSession();
 
   return (
-    <nav className="flex justify-between items-center border-b px-3 md:px-8 h-14">
-      <div className="flex items-center gap-4 md:gap-8">
+    <nav className="flex justify-between items-center shrink-0 border-b bg-sidebar px-3 md:px-5 h-14">
+      <div className="flex items-center gap-3 md:gap-5">
         <div className="md:hidden">
           <MobileNav />
         </div>
@@ -28,7 +27,7 @@ export default function Navigation() {
         <MainNavigation />
       </div>
 
-      <ul className="flex items-center gap-2 md:gap-3">
+      <div className="flex items-center gap-2 md:gap-3">
         {auth ? (
           <>
             <Button className="size-8" variant="outline" size="icon">
@@ -38,9 +37,11 @@ export default function Navigation() {
             <NavProfileDropdown />
           </>
         ) : (
-          <NavItem href="/sign-in">Sign In</NavItem>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/sign-in">Sign In</Link>
+          </Button>
         )}
-      </ul>
+      </div>
     </nav>
   );
 }

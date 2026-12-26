@@ -10,9 +10,9 @@ export default function OffersLayout({
   filters: React.ReactNode;
 }) {
   return (
-    <main className="flex flex-1 overflow-hidden">
+    <main className="flex flex-1 min-h-0 overflow-hidden">
       {filters}
-      <div className="flex flex-col flex-1 overflow-hidden">
+      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         <FiltersHeader />
         <div className="@container flex flex-1 min-h-0">
           {children}

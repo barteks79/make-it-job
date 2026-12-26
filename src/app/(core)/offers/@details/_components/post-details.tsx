@@ -1,8 +1,18 @@
 import { createDateString } from '@/lib/date';
-import CompanyLogo from '@/components/custom/company-logo';
-import { MapPin, DollarSignIcon, MonitorIcon, UserIcon, HouseIcon, Calendar } from 'lucide-react';
+import { formatSalary } from '@/lib/utils';
+import {
+  BriefcaseIcon,
+  CalendarIcon,
+  ChartNoAxesColumnIncreasingIcon,
+  DollarSignIcon,
+  HouseIcon,
+  MapPinIcon
+} from 'lucide-react';
 
 import { getPostById } from '@/lib/post/get-post-by-id';
+import { CompanyMark } from '@/components/custom/company-mark';
+import { ExperienceLevel } from '../../_components/job-card/experience-level';
+import { JobTagBadge, JobTypeBadge } from '../../_components/job-card/job-tag-badge';
 import { PostNotFound } from './post-not-found';
 
 export async function PostDetails({ postId }: { postId: string }) {
@@ -13,92 +23,105 @@ export async function PostDetails({ postId }: { postId: string }) {
 
   return (
     <>
-      <header className="flex items-center gap-5 py-5 border-b">
-        <CompanyLogo
-          className="size-12"
-          image={job.company.image}
-          alt={`${job.company.name} Logo`}
-        />
+      <header className="flex flex-col gap-4 py-5">
+        <div className="flex items-center gap-3.5">
+          <CompanyMark name={job.company.name} className="size-12 text-lg rounded-xl" />
 
-        <div className="flex flex-col">
-          <h2 className="tracking-tight font-medium">
-            {job.post.position}, {job.company.name}
-          </h2>
-          <p className="text-sm text-muted-foreground">{job.post.description}</p>
+          <div className="flex flex-col min-w-0">
+            <h3 className="text-lg font-semibold tracking-tight text-balance">
+              {job.post.position}
+            </h3>
+            <p className="text-sm text-muted-foreground">{job.company.name}</p>
+          </div>
         </div>
+
+        <p className="text-sm text-muted-foreground text-pretty">{job.post.description}</p>
       </header>
 
-      <section className="grid grid-cols-2 gap-y-4 place-content-between py-5 px-3 border-b">
-        <QuickInfoItem icon={MonitorIcon} label="Job Type" info={job.post.jobType} />
-        <QuickInfoItem icon={HouseIcon} label="Work Type" info={job.post.workType} />
+      <dl className="flex flex-col py-2 -mx-5 px-5 border-y">
+        <Property icon={DollarSignIcon} label="Annual salary">
+          <span className="font-medium tabular-nums">{formatSalary(job.post.salary)}</span>
+        </Property>
+        <Property icon={HouseIcon} label="Work type">
+          <ul>
+            <JobTypeBadge type={job.post.workType} />
+          </ul>
+        </Property>
+        <Property icon={BriefcaseIcon} label="Job type">
+          <ul>
+            <JobTypeBadge type={job.post.jobType} />
+          </ul>
+        </Property>
+        <Property icon={ChartNoAxesColumnIncreasingIcon} label="Experience">
+          <ExperienceLevel experience={job.post.experience} />
+        </Property>
+        <Property icon={MapPinIcon} label="Location">
+          Toronto, Canada
+        </Property>
+        <Property icon={CalendarIcon} label="Posted">
+          <span className="tabular-nums">{createDateString(job.post.createdAt)}</span>
+        </Property>
+      </dl>
 
-        <QuickInfoItem
-          icon={DollarSignIcon}
-          label="Annual Salary"
-          info={new Intl.NumberFormat('us-US', {
-            style: 'currency',
-            currency: 'USD',
-            maximumFractionDigits: 0
-          }).format(job.post.salary)}
-        />
-
-        <QuickInfoItem icon={UserIcon} label="Experience" info={job.post.experience} />
-        <QuickInfoItem icon={MapPin} label="Location" info="Toronto, Canada" />
-        <QuickInfoItem
-          icon={Calendar}
-          label="Post date"
-          info={createDateString(job.post.createdAt)}
-        />
-      </section>
-
-      <section className="flex flex-col gap-1 py-5 border-b">
-        <h3 className="text-lg font-medium">About the Company</h3>
-        <p className="text-sm text-muted-foreground">{job.company.description}</p>
-      </section>
-
-      <section className="flex flex-col gap-1 py-5 border-b">
-        <h3 className="text-lg font-medium">About the Job</h3>
-        <ul className="flex flex-col gap-1 list-disc pl-4">
-          {job.post.information.map((item, idx) => (
-            <AboutJobItem key={idx}>{item}</AboutJobItem>
+      <DetailsSection title="Stack">
+        <ul className="flex flex-wrap gap-1.5">
+          {job.post.tags.map(tag => (
+            <JobTagBadge key={tag}>{tag}</JobTagBadge>
           ))}
         </ul>
-      </section>
+      </DetailsSection>
 
-      <section className="flex flex-col gap-1 py-5">
-        <h3 className="text-lg font-medium">Requirements</h3>
-        <ul className="flex flex-col gap-1 list-disc pl-4">
-          {job.post.requirements.map((item, idx) => (
-            <AboutJobItem key={idx}>{item}</AboutJobItem>
-          ))}
-        </ul>
-      </section>
+      <DetailsSection title="About the job">
+        <DetailsList items={job.post.information} />
+      </DetailsSection>
+
+      <DetailsSection title="Requirements">
+        <DetailsList items={job.post.requirements} />
+      </DetailsSection>
+
+      <DetailsSection title={`About ${job.company.name}`}>
+        <p className="text-sm text-muted-foreground text-pretty">{job.company.description}</p>
+      </DetailsSection>
     </>
   );
 }
 
-function QuickInfoItem({
-  icon,
+function Property({
+  icon: Icon,
   label,
-  info
-}: {
+  children
+}: React.PropsWithChildren<{
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   label: string;
-  info: string;
-}) {
-  const Icon = icon;
-
+}>) {
   return (
-    <div className="flex items-center gap-2">
-      <Icon strokeWidth={1.2} className="size-8 text-secondary-foreground" />
-      <div className="flex flex-col">
-        <label className="text-sm text-muted-foreground">{label}</label>
-        <p className="tracking-tight -mt-1 font-medium">{info}</p>
-      </div>
+    <div className="flex justify-between items-center gap-4 h-9 text-sm">
+      <dt className="flex items-center gap-2.5 text-muted-foreground">
+        <Icon aria-hidden="true" className="size-4" />
+        {label}
+      </dt>
+      <dd>{children}</dd>
     </div>
   );
 }
 
-function AboutJobItem({ children }: { children: React.ReactNode }) {
-  return <li className="text-sm text-muted-foreground">{children}</li>;
+function DetailsSection({ title, children }: React.PropsWithChildren<{ title: string }>) {
+  return (
+    <section className="flex flex-col gap-2.5 py-5 -mx-5 px-5 border-b last:border-none">
+      <h4 className="text-sm font-medium">{title}</h4>
+      {children}
+    </section>
+  );
+}
+
+function DetailsList({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-1.5 pl-4 list-disc marker:text-input">
+      {items.map(item => (
+        <li key={item} className="text-sm text-muted-foreground text-pretty">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
 }

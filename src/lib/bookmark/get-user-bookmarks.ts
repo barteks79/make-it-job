@@ -1,7 +1,7 @@
 'use server';
 
 import { db } from '@/db';
-import { posts, bookmarks } from '@/db/schema';
+import { posts, bookmarks, companies } from '@/db/schema';
 import { eq, asc } from 'drizzle-orm';
 import { cacheTag, cacheLife } from 'next/cache';
 
@@ -20,6 +20,7 @@ export const getUserBookmarks = async ({
     .select()
     .from(posts)
     .innerJoin(bookmarks, eq(posts.id, bookmarks.postId))
+    .innerJoin(companies, eq(posts.companyId, companies.id))
     .where(eq(bookmarks.userId, userId))
     .orderBy(asc(order === 'latest' ? posts.createdAt : bookmarks.createdAt));
 };
