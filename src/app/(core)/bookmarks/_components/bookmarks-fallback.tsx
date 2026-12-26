@@ -13,7 +13,7 @@ export function BookmarksFallback() {
             </div>
           </div>
 
-          <Skeleton className="w-14 h-7.5 rounded-full" />
+          <Skeleton className="w-21 h-7.5 rounded-full" />
         </li>
       ))}
     </ul>

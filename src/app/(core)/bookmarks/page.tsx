@@ -3,8 +3,10 @@ import { unauthorized } from 'next/navigation';
 import { headers } from 'next/headers';
 
 import { Suspense } from 'react';
+import { getAppliedPostIds } from '@/lib/application/get-applied-post-ids';
 import { getUserBookmarks } from '@/lib/bookmark/get-user-bookmarks';
 
+import { Toaster } from '@/components/ui/sonner';
 import { BookmarksFallback } from './_components/bookmarks-fallback';
 import { BookmarksContainer } from './_components/bookmarks-container';
 import { Searchbar } from './_components/searchbar';
@@ -20,6 +22,7 @@ export default function BookmarksPage({ searchParams }: BookmarksProps) {
           <Bookmarks searchParams={searchParams} />
         </Suspense>
       </div>
+      <Toaster position="top-center" />
     </main>
   );
 }
@@ -37,6 +40,7 @@ async function Bookmarks({ searchParams }: BookmarksProps) {
   }
 
   const bookmarks = getUserBookmarks({ userId: data.user.id, order });
+  const appliedPostIds = getAppliedPostIds(data.user.id);
 
   return (
     <>
@@ -46,7 +50,11 @@ async function Bookmarks({ searchParams }: BookmarksProps) {
       </div>
 
       <Suspense fallback={<BookmarksFallback />}>
-        <BookmarksContainer query={search.q} bookmarks={bookmarks} />
+        <BookmarksContainer
+          query={search.q}
+          bookmarks={bookmarks}
+          appliedPostIds={appliedPostIds}
+        />
       </Suspense>
     </>
   );

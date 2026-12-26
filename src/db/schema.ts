@@ -6,7 +6,8 @@ import {
   boolean,
   jsonb,
   doublePrecision,
-  pgEnum
+  pgEnum,
+  unique
 } from 'drizzle-orm/pg-core';
 
 import type { InferSelectModel, InferInsertModel } from 'drizzle-orm';
@@ -22,6 +23,11 @@ const timestamps = {
 export const experienceEnum = pgEnum('experience', ['Junior', 'Mid', 'Senior']);
 export const jobTypeEnum = pgEnum('jobType', ['Full time', 'Part-time', 'Freelance', 'Internship']);
 export const workTypeEnum = pgEnum('workType', ['Remote', 'On-site', 'Hybrid']);
+export const applicationStatusEnum = pgEnum('applicationStatus', [
+  'Pending',
+  'Accepted',
+  'Rejected'
+]);
 export const resumeExtensionEnum = pgEnum('resumeExtension', ['.pdf', '.doc', '.docx']);
 
 export type Profile = { biography?: string; skills?: string[] };
@@ -111,6 +117,22 @@ export const bookmarks = pgTable('bookmark', {
   ...timestamps
 });
 
+export const applications = pgTable(
+  'application',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: uuid('userId')
+      .references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' })
+      .notNull(),
+    postId: uuid('postId')
+      .references(() => posts.id, { onDelete: 'cascade', onUpdate: 'cascade' })
+      .notNull(),
+    status: applicationStatusEnum('status').default('Pending').notNull(),
+    ...timestamps
+  },
+  table => [unique().on(table.userId, table.postId)] // one application per offer
+);
+
 export const resumes = pgTable('resume', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('userId')
@@ -134,6 +156,9 @@ export type NewJobPost = InferInsertModel<typeof posts>;
 
 export type Bookmark = InferSelectModel<typeof bookmarks>;
 export type NewBookmark = InferInsertModel<typeof bookmarks>;
+
+export type Application = InferSelectModel<typeof applications>;
+export type NewApplication = InferInsertModel<typeof applications>;
 
 export type Resume = InferSelectModel<typeof resumes>;
 export type NewResume = InferInsertModel<typeof resumes>;

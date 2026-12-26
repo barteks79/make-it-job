@@ -1,8 +1,8 @@
 import { cn, createRelativeDate, formatSalary } from '@/lib/utils';
 
-import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { ApplyButton } from './apply-button';
 import { BookmarkButton } from './bookmark-button';
 import { DetailsButton } from './details-button';
 import { ExperienceLevel } from './experience-level';
@@ -12,7 +12,7 @@ import { type OfferItemProps } from './offer-item';
 
 const VISIBLE_TAGS = 2;
 
-export function JobPostRow({ post, company, isSignedIn, isBookmarked }: OfferItemProps) {
+export function JobPostRow({ post, company, isSignedIn, isBookmarked, isApplied }: OfferItemProps) {
   const hiddenTags = post.tags.slice(VISIBLE_TAGS);
 
   return (
@@ -76,7 +76,7 @@ export function JobPostRow({ post, company, isSignedIn, isBookmarked }: OfferIte
         {createRelativeDate(new Date(post.createdAt))}
       </p>
 
-      <footer className="flex justify-end items-center gap-2 @min-[40rem]:w-41">
+      <footer className="flex justify-end items-center gap-2 @min-[40rem]:w-45">
         {isSignedIn ? (
           <BookmarkButton
             postId={post.id}
@@ -87,9 +87,14 @@ export function JobPostRow({ post, company, isSignedIn, isBookmarked }: OfferIte
 
         <DetailsButton postId={post.id} className="@min-[40rem]:flex-none" />
 
-        <Button size="sm" className="relative z-10 flex-1 cursor-pointer @min-[40rem]:flex-none">
-          Apply
-        </Button>
+        <ApplyButton
+          size="sm"
+          className="relative z-10 flex-1 @min-[40rem]:flex-none @min-[40rem]:w-17 @min-[40rem]:[&_svg]:hidden"
+          post={post}
+          company={company}
+          isApplied={isApplied}
+          isSignedIn={isSignedIn}
+        />
       </footer>
     </article>
   );
@@ -121,9 +126,9 @@ export function JobPostRowSkeleton() {
       <Skeleton className="w-14 h-3.5 @min-[40rem]:justify-self-end" /> {/* salary */}
       <Skeleton className="hidden w-16 h-3.5 @min-[60rem]:block" /> {/* post date */}
 
-      <div className="flex justify-end gap-2 @min-[40rem]:w-41">
+      <div className="flex justify-end gap-2 @min-[40rem]:w-45">
         <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-16" />
-        <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-14" />
+        <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-17" />
       </div>
     </div>
   );

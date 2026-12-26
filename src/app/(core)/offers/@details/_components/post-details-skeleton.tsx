@@ -14,6 +14,7 @@ export function PostDetailsSkeleton() {
           </div>
         </div>
         <Skeleton className="w-full h-10" />
+        <Skeleton className="w-full h-9 rounded-full" /> {/* apply button */}
       </header>
 
       <section className="flex flex-col py-2 -mx-5 px-5 border-y">

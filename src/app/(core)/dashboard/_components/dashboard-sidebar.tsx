@@ -3,7 +3,7 @@ import { SidebarLink } from './sidebar-link';
 
 export function DashboardSidebar() {
   return (
-    <aside className="sticky left-0 top-0 flex flex-col gap-6 p-4 w-65 bg-sidebar border-r h-full">
+    <aside className="sticky left-0 top-0 hidden flex-col gap-6 p-4 w-65 shrink-0 bg-sidebar border-r h-full md:flex">
       <section className="flex flex-col gap-2">
         <h3 className="pl-2 text-xs font-medium text-muted-foreground">Dashboard</h3>
 
