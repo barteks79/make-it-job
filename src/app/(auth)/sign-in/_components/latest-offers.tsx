@@ -27,16 +27,16 @@ export async function LatestOffers() {
     <>
       <Strands
         paths={getPaths(offers.length)}
+        area={{ x: 0, y: 0, width: offers.length > 0 ? OFFERS_LEFT : 100, height: 100 }}
         direction="right"
-        className="motion-safe:animate-reveal-right"
       />
 
       <ul className="absolute inset-y-0 right-8 left-[40%] grid auto-rows-fr">
         {offers.map((offer, index) => (
           <li
             key={offer.id}
-            className="flex items-center min-h-0 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-4 motion-safe:duration-500 motion-safe:fill-mode-backwards"
-            style={{ animationDelay: `${650 + index * 90}ms` }}
+            className="flex items-center min-h-0 [--card-from-x:1.25rem] motion-safe:animate-strands-card"
+            style={{ animationDelay: `${900 + index * 80}ms` }}
           >
             <OfferLink offer={offer} />
           </li>

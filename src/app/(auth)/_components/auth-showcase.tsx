@@ -6,13 +6,15 @@ export function AuthShowcase({ title, description, children }: AuthShowcaseProps
   return (
     <aside className="hidden flex-1 p-3 pl-0 min-w-0 lg:block">
       <div className="relative isolate flex flex-col h-full rounded-2xl bg-sidebar shadow-raised overflow-hidden">
+        {/* Gradients and not blurred shapes, because a blur is computed again in every frame of
+            the animation above it */}
         <div
           aria-hidden
-          className="absolute top-1/3 -left-1/4 -z-10 size-3/4 rounded-full bg-primary opacity-15 blur-[7rem] dark:opacity-35"
+          className="absolute inset-0 -z-10 opacity-15 bg-[radial-gradient(60%_65%_at_12%_72%,var(--color-primary),--alpha(var(--color-primary)/55%)_35%,--alpha(var(--color-primary)/15%)_70%,transparent)] dark:opacity-50"
         />
         <div
           aria-hidden
-          className="absolute -right-1/4 -bottom-1/4 -z-10 size-3/5 rounded-full bg-cyan-400 opacity-20 blur-[7rem] dark:opacity-15"
+          className="absolute inset-0 -z-10 opacity-25 bg-[radial-gradient(55%_50%_at_95%_100%,var(--color-cyan-400),--alpha(var(--color-cyan-400)/50%)_35%,--alpha(var(--color-cyan-400)/12%)_70%,transparent)] dark:opacity-15"
         />
 
         <header className="flex flex-col gap-1.5 px-10 pt-10">

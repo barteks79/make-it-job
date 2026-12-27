@@ -32,6 +32,7 @@ const STATUS_LINES: Readonly<Record<Application['status'], string>> = {
 // Positions in percent of the panel height. Have to match `bottom-[62%]` and `top-[70%]` below
 const PROFILE_BOTTOM = 38;
 const APPLICATIONS_TOP = 70;
+const PROFILE_CENTER = 50;
 
 export function ApplicationPath() {
   return (
@@ -42,16 +43,22 @@ export function ApplicationPath() {
     >
       <Strands
         paths={getIncomingPaths()}
+        area={{ x: 0, y: 0, width: PROFILE_CENTER, height: 100 }}
         direction="right"
-        className="motion-safe:animate-reveal-right"
       />
 
       {SAMPLE_APPLICATIONS.map(({ status }, index) => (
         <Strands
           key={status}
           paths={getApplicationPaths(index)}
+          area={{
+            x: 0,
+            y: PROFILE_BOTTOM,
+            width: 100,
+            height: APPLICATIONS_TOP - PROFILE_BOTTOM
+          }}
           direction="down"
-          className={cn('motion-safe:animate-reveal-down', STATUS_LINES[status])}
+          className={STATUS_LINES[status]}
         />
       ))}
 
@@ -106,8 +113,8 @@ function SampleApplicationCard({
 
   return (
     <li
-      className="flex flex-col items-start gap-3 p-3 rounded-xl bg-card shadow-raised motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-500 motion-safe:fill-mode-backwards"
-      style={{ animationDelay: `${900 + index * 90}ms` }}
+      className="flex flex-col items-start gap-3 p-3 rounded-xl bg-card shadow-raised [--card-from-y:1rem] motion-safe:animate-strands-card"
+      style={{ animationDelay: `${1450 + index * 80}ms` }}
     >
       <span className="flex flex-col w-full">
         <span className="text-sm font-medium truncate">{position}</span>
@@ -131,7 +138,7 @@ function getIncomingPaths() {
     const twistY = 38 - 40 * Math.cos(Math.PI * position + 0.4);
     const endY = PROFILE_BOTTOM - 7 + 2.5 * Math.cos(Math.PI * position);
 
-    return `M0 ${startY.toFixed(2)}C12 ${twistY.toFixed(2)} 14 ${endY.toFixed(2)} 30 ${endY.toFixed(2)}H50`;
+    return `M0 ${startY.toFixed(2)}C12 ${twistY.toFixed(2)} 14 ${endY.toFixed(2)} 30 ${endY.toFixed(2)}H${PROFILE_CENTER}`;
   });
 }
 
@@ -143,7 +150,7 @@ function getApplicationPaths(applicationIndex: number) {
 
   return Array.from({ length: LINES_PER_APPLICATION }, (_, index) => {
     const position = (applicationIndex * LINES_PER_APPLICATION + index) / (linesCount - 1);
-    const startX = 50 + 16 * Math.cos(Math.PI * position);
+    const startX = PROFILE_CENTER + 16 * Math.cos(Math.PI * position);
     const middle = (PROFILE_BOTTOM + APPLICATIONS_TOP) / 2;
 
     return `M${startX.toFixed(2)} ${PROFILE_BOTTOM}C${startX.toFixed(2)} ${middle} ${endX.toFixed(2)} ${middle} ${endX.toFixed(2)} ${APPLICATIONS_TOP}`;
