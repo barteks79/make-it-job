@@ -6,14 +6,16 @@ const STAGED_QUERY = '(prefers-reduced-motion: no-preference) and (min-height: 4
 const GESTURE_GAP = 160; // ms without a wheel event that end a gesture
 const SETTLE_TIME = 300; // ms the page can still move after the last wheel event
 const STAGE_TIME = 800; // ms a stage gets before the next one can start
+const LAST_STAGE_TIME = 1700; // ms the last stage gets before the page can move on
 const STEP_DISTANCE = 24; // pixels of scrolling that are enough for the next stage
 const LINE_HEIGHT = 40; // pixels, for browsers that count the wheel in lines
 
 // Stages of a section that is taller than the screen and has `sticky` content. Returns 0 before
 // the section comes, then the number of the current stage. One movement of the wheel or two
 // fingers changes the stage by one, however strong it is, and the page rests only at the
-// checkpoints. Other ways of scrolling (a scrollbar, keys) choose the nearest stage
-export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number) {
+// checkpoints. Other ways of scrolling (a scrollbar, keys) choose the nearest stage.
+// `hold` is how much longer the section stays on the last stage, in distances between checkpoints
+export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number, hold = 0) {
   const [stage, setStage] = useState(0);
 
   useEffect(() => {
@@ -27,11 +29,13 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
     let distance = 0;
     let lastWheel = -Infinity;
     let readyAt = 0;
+    let leaveAt = 0;
     let isArmed = false; // the gesture can still change the stage
     let isComing = false; // the gesture began outside the section
     let isLeaving = false; // the gesture scrolls the page away from the section
     let held: number | undefined; // the checkpoint the page is kept at
     let lastTop = scroller.scrollTop;
+    let release: ReturnType<typeof setTimeout> | undefined;
 
     function measure() {
       const start =
@@ -40,7 +44,12 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
         scroller!.scrollTop;
       const end = start + section!.offsetHeight - scroller!.clientHeight;
 
-      return { start, end, step: (end - start) / (count - 1) };
+      return { start, end, step: (end - start) / (count - 1 + hold) };
+    }
+
+    function getIndex({ start, step }: { start: number; step: number }) {
+      const index = Math.round((scroller!.scrollTop - start) / step);
+      return Math.min(Math.max(index, 0), count - 1);
     }
 
     function goTo(index: number) {
@@ -58,6 +67,23 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
       isArmed = false;
       readyAt = performance.now() + STAGE_TIME;
       goTo(index);
+    }
+
+    // On touch screens CSS snapping keeps the page at the checkpoints. After a while on the last
+    // stage it is turned off, or it would pull back a page that is slowly moved on
+    function updateSnapping({ start, end, step }: ReturnType<typeof measure>) {
+      const { scrollTop, clientHeight, style } = scroller!;
+      const isFree = style.scrollSnapType === 'none';
+      const isLastStage = scrollTop > start + (count - 1.5) * step;
+
+      if (isLastStage && scrollTop < end + (isFree ? clientHeight * 0.75 : 1)) {
+        release ??= setTimeout(() => (style.scrollSnapType = 'none'), LAST_STAGE_TIME);
+        return;
+      }
+
+      clearTimeout(release);
+      release = undefined;
+      style.scrollSnapType = '';
     }
 
     function handleWheel(event: WheelEvent) {
@@ -91,7 +117,7 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
 
       if (isComing) stopAtEntrance(delta > 0 ? 0 : count - 1);
 
-      const index = held ?? Math.round((scrollTop - start) / step);
+      const index = held ?? getIndex({ start, step });
       const next = index + Math.sign(delta);
 
       if (now >= readyAt && !isArmed && isSpeedingUp(speeds)) {
@@ -99,7 +125,7 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
         distance = 0;
       }
 
-      const canMove = isArmed && now >= readyAt;
+      const canMove = isArmed && now >= (next < count ? readyAt : leaveAt);
 
       if (canMove && (next < 0 || next >= count)) {
         isLeaving = true;
@@ -118,14 +144,18 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
       isArmed = false;
       distance = 0;
       readyAt = now + STAGE_TIME;
+      leaveAt = now + LAST_STAGE_TIME;
       goTo(next);
     }
 
     function handleScroll() {
       if (!query.matches) return;
 
-      const { start, end, step } = measure();
+      const position = measure();
+      const { start, end, step } = position;
       const top = scroller!.scrollTop;
+      updateSnapping(position);
+
       const isWheel = performance.now() - lastWheel < SETTLE_TIME;
 
       if (isWheel && isComing) {
@@ -141,9 +171,8 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
         return;
       }
 
-      const index = Math.round((top - start) / step);
       const isBefore = top < start - scroller!.clientHeight * 0.4;
-      setStage(isBefore ? 0 : Math.min(Math.max(index, 0), count - 1) + 1);
+      setStage(isBefore ? 0 : getIndex({ start, step }) + 1);
     }
 
     handleScroll();
@@ -152,11 +181,13 @@ export function useCheckpoints(ref: RefObject<HTMLElement | null>, count: number
     window.addEventListener('resize', handleScroll);
 
     return () => {
+      clearTimeout(release);
+      scroller.style.scrollSnapType = '';
       scroller.removeEventListener('wheel', handleWheel);
       scroller.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [ref, count]);
+  }, [ref, count, hold]);
 
   return stage;
 }
