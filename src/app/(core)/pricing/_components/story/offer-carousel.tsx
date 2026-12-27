@@ -33,9 +33,11 @@ export function OfferCarousel() {
   );
 }
 
+// Has a real border instead of `shadow-raised`: browsers lose thin lines that lie on the very
+// edge of a card turned in 3D. The soft shadow reaches further out, so the border is not there
 function CarouselCard({ offer }: { offer: DemoOffer }) {
   return (
-    <div className="flex flex-col gap-4 p-3.5 md:p-5 rounded-2xl bg-card shadow-raised">
+    <div className="flex flex-col gap-4 p-3.5 md:p-5 border-[1.5px] border-foreground/15 rounded-2xl bg-card shadow-[0_2px_8px_var(--raised-shade)]">
       <CompanyMark name={offer.company} className="size-10" />
 
       <div className="flex flex-col">
