@@ -25,7 +25,11 @@ export function SpotlightWordmark() {
         className="group/word reveal relative [--delay:250ms] [--duration:1.2s]"
       >
         <Word className="fill-foreground/8" />
-        <Word className="spotlight-mask absolute inset-0 fill-ribbon-end/55 opacity-0 transition-opacity duration-500 group-data-lit/word:opacity-100 motion-reduce:hidden" />
+        {/* Cyan next to the cursor, then blue */}
+        <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-data-lit/word:opacity-100 motion-reduce:hidden">
+          <Word className="spotlight-mask absolute inset-0 fill-primary [--core:45%]" />
+          <Word className="spotlight-mask absolute inset-0 fill-ribbon-end [--reach:45%]" />
+        </div>
       </div>
     </div>
   );
