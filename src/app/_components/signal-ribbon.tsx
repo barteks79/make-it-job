@@ -97,10 +97,10 @@ export function SignalRibbon({ shape, className }: { shape: RibbonShape; classNa
       draw();
     });
 
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
+    const visibilityObserver = new IntersectionObserver(entries => {
       cancelAnimationFrame(frame);
       lastTimestamp = undefined;
-      if (entry.isIntersecting && !isStill) frame = requestAnimationFrame(animate);
+      if (entries.at(-1)?.isIntersecting && !isStill) frame = requestAnimationFrame(animate);
     });
 
     resizeObserver.observe(canvas);

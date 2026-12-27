@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Reveal } from '@/components/custom/reveal';
 
-import { cn, formatSalary } from '@/lib/utils';
+import { formatSalary } from '@/lib/utils';
 import type { OfferSummary } from '@/lib/post/get-offer-summaries';
 
 const MAX_COLUMNS = 8;
 const MAX_OFFERS_IN_COLUMN = 4;
+const COLUMN_DELAY = 90; // milliseconds between the entrances of two columns
 const COLUMN_WIDTHS: Readonly<number[]> = [5_000, 10_000, 20_000, 25_000, 50_000, 100_000];
 
 // Each column is a range of salaries and holds the offers that pay that much
@@ -19,24 +21,28 @@ export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
   const columns = getSalaryColumns(offers);
 
   return (
-    <ol
+    <Reveal>
+      <ol
         className="grid items-stretch min-h-56 md:min-h-80"
         style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
       >
-        {columns.map(({ from, offers: columnOffers }) => (
+        {columns.map(({ from, offers: columnOffers }, index) => (
           <li
             key={from}
             aria-label={`From ${formatSalary(from)}`}
-            className={cn(
-              'flex flex-col justify-between border-l last:border-r',
-              columnOffers.length > 0
-                ? 'bg-linear-to-t from-primary/20 to-60% to-transparent'
-                : undefined
-            )}
+            className="relative isolate flex flex-col justify-between border-l last:border-r"
+            style={{ '--delay': `${index * COLUMN_DELAY}ms` } as React.CSSProperties}
           >
+            {columnOffers.length > 0 ? (
+              <span
+                aria-hidden
+                className="reveal-[grow] absolute inset-0 -z-10 origin-bottom bg-linear-to-t from-primary/20 to-60% to-transparent"
+              />
+            ) : undefined}
+
             <ul className="flex flex-col flex-1 justify-end gap-2 p-1 md:p-2">
               {columnOffers.length > MAX_OFFERS_IN_COLUMN ? (
-                <li className="text-sm text-center text-muted-foreground tabular-nums">
+                <li className="reveal text-sm text-center text-muted-foreground tabular-nums">
                   +{columnOffers.length - MAX_OFFERS_IN_COLUMN}
                 </li>
               ) : undefined}
@@ -54,7 +60,8 @@ export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
             </p>
           </li>
         ))}
-    </ol>
+      </ol>
+    </Reveal>
   );
 }
 
@@ -62,7 +69,7 @@ function SalaryOffer({ offer }: { offer: OfferSummary }) {
   const salary = formatSalary(offer.salary);
 
   return (
-    <li className="scroll-rise">
+    <li className="reveal-[drop]">
       <Tooltip>
         <TooltipTrigger asChild>
           <Link

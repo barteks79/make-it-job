@@ -5,6 +5,7 @@ import { getOfferSummaries } from '@/lib/post/get-offer-summaries';
 import { GeistMono } from 'geist/font/mono';
 import { GeistPixelSquare } from 'geist/font/pixel';
 
+import { Reveal } from '@/components/custom/reveal';
 import { ApplyingSection } from './_components/applying-section';
 import { ClosingSection } from './_components/closing-section';
 import { CompaniesSection } from './_components/companies-section';
@@ -25,24 +26,32 @@ export default function HomePage() {
 
       <main>
         <section className="relative isolate -mt-20 pt-36 pb-24 md:pt-40 md:pb-32">
-          <SignalRibbon shape="hero" className="absolute inset-x-0 top-0 -z-10 h-240" />
+          <Reveal className="absolute inset-x-0 top-0 -z-10 h-240">
+            <SignalRibbon
+              shape="hero"
+              className="reveal-[unroll] absolute inset-0 [--clip:inset(0_0_100%_0)] [--duration:2.2s]"
+            />
+          </Reveal>
 
           <div className="flex flex-col gap-10 max-w-7xl mx-auto px-4 md:gap-14 md:px-8">
             <header className="flex flex-col gap-6">
               <h1 className="text-[clamp(3.75rem,10vw,8.75rem)] leading-[0.92] font-semibold tracking-[-0.055em]">
-                Make <PixelWord />
-                <br />
-                your job.
+                <span className="arrive block">
+                  Make <PixelWord />
+                </span>{' '}
+                <span className="arrive block [--delay:100ms]">your job.</span>
               </h1>
-              <p className="max-w-md text-lg text-muted-foreground text-pretty">
+              <p className="arrive max-w-md text-lg text-muted-foreground text-pretty [--delay:220ms]">
                 Offers for developers, designers and engineers. Say what you want in one sentence
                 and see who is hiring.
               </p>
             </header>
 
-            <Suspense fallback={<JobFinderSkeleton />}>
-              <Finder />
-            </Suspense>
+            <div className="arrive [--delay:340ms]">
+              <Suspense fallback={<JobFinderSkeleton />}>
+                <Finder />
+              </Suspense>
+            </div>
           </div>
         </section>
 
@@ -50,15 +59,15 @@ export default function HomePage() {
           id="salaries"
           className="flex flex-col gap-12 max-w-7xl mx-auto px-4 py-20 scroll-mt-16 md:gap-16 md:px-8 md:py-24"
         >
-          <header className="grid gap-5 lg:grid-cols-2 lg:items-end">
-            <h2 className="text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
+          <Reveal className="grid gap-5 lg:grid-cols-2 lg:items-end">
+            <h2 className="reveal text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
               Every offer shows the salary.
             </h2>
-            <p className="max-w-md text-lg text-muted-foreground text-pretty lg:justify-self-end">
+            <p className="reveal max-w-md text-lg text-muted-foreground text-pretty [--delay:120ms] lg:justify-self-end">
               A company can’t post a job without a number. These are the offers open now, placed by
               what they pay a year.
             </p>
-          </header>
+          </Reveal>
 
           <Suspense fallback={<SalaryScaleSkeleton />}>
             <Salaries />

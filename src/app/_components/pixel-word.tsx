@@ -22,7 +22,7 @@ export function PixelWord() {
             width={PIXEL_SIZE}
             height={PIXEL_SIZE}
             className="animate-in fade-in fill-mode-backwards duration-300 motion-reduce:animate-none"
-            style={{ animationDelay: `${((x * 7 + y * 11) % 17) * 40}ms` }}
+            style={{ animationDelay: `${((x * 7 + y * 11) % 17) * 40 + 250}ms` }}
           />
         ))}
       </svg>
