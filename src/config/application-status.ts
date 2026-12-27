@@ -1,6 +1,6 @@
 import type { Application } from '@/db/schema';
 
-type ApplicationStatus = Application['status'];
+export type ApplicationStatus = Application['status'];
 
 export const APPLICATION_STATUSES: Readonly<ApplicationStatus[]> = [
   'Pending',
