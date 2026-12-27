@@ -5,10 +5,12 @@ import { useProfileForm } from '@/store/profile-form';
 import { FileText } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { ProfilePicture } from './profile-picture';
+import type { Profile } from '@/db/schema';
 
 export function ProfilePreview({ resumeName }: { resumeName: string | null }) {
   const { image, username, profile } = useProfileForm();
 
+  const fullName = getFullName(profile);
   const biography = profile.biography?.trim();
   const skills = profile.skills ?? [];
 
@@ -23,9 +25,14 @@ export function ProfilePreview({ resumeName }: { resumeName: string | null }) {
         <ProfilePicture src={image} className="size-20" />
 
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-lg font-semibold tracking-tight wrap-anywhere">
-            {username.trim() || 'Your username'}
-          </h2>
+          <div className="flex flex-col">
+            <h2 className="text-lg font-semibold tracking-tight wrap-anywhere">
+              {fullName || username.trim() || 'Your username'}
+            </h2>
+            {fullName ? (
+              <p className="text-sm text-muted-foreground wrap-anywhere">{username.trim()}</p>
+            ) : undefined}
+          </div>
           <p className="text-sm text-muted-foreground text-pretty whitespace-pre-line wrap-anywhere">
             {biography || 'Your biography will show up here.'}
           </p>
@@ -72,4 +79,8 @@ function PreviewSection({ title, children }: React.PropsWithChildren<{ title: st
       {children}
     </section>
   );
+}
+
+function getFullName({ firstName, lastName }: Profile) {
+  return [firstName?.trim(), lastName?.trim()].filter(Boolean).join(' ');
 }
