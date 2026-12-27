@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { funnelDisplay } from "@/config/fonts";
 import { PLANS } from "@/config/pricing";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FloatingNavigation } from "@/components/custom/floating-navigation";
@@ -16,7 +17,9 @@ import { PricingHero } from "./_components/story/pricing-hero";
 export default function PricingPage() {
   return (
     // The body does not scroll, so this element does
-    <div className="flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth">
+    <div
+      className={`flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth ${funnelDisplay.variable}`}
+    >
       <FloatingNavigation />
 
       <main>
@@ -47,7 +50,7 @@ export default function PricingPage() {
 
             <section className="grid gap-4 md:grid-cols-3 lg:grid-cols-[31%_23%_23%_23%] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-0">
               <header className="flex flex-col gap-3 pb-4 md:col-span-3 lg:col-span-1 lg:row-span-4 lg:py-6 lg:pr-10 lg:pl-8">
-                <h2 className="text-3xl font-bold tracking-tight text-balance">
+                <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-balance">
                   Plans for job seekers and companies
                 </h2>
                 <p className="text-muted-foreground text-pretty">

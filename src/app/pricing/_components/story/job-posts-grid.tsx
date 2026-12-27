@@ -24,7 +24,7 @@ export function JobPostsGrid() {
     <section className="scene grid items-center gap-10 max-w-6xl mx-auto px-4 md:px-10 py-16 md:py-28 lg:grid-cols-2 lg:gap-20 [--phase:cover]">
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-3 scroll-rise">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-balance">
+          <h2 className="font-display text-3xl md:text-5xl font-medium tracking-[-0.035em] text-balance">
             Hiring? Your first post is free
           </h2>
           <p className="max-w-md text-lg text-muted-foreground text-pretty">

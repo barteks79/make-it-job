@@ -12,7 +12,7 @@ export function PricingHero() {
       <PricingBackdrop />
 
       <header className="flex flex-col items-center gap-5 max-w-3xl text-center">
-        <h1 className="arrive text-5xl md:text-7xl font-bold tracking-tighter text-balance">
+        <h1 className="arrive font-display text-5xl md:text-7xl font-medium tracking-[-0.045em] text-balance">
           Your next IT job starts for free
         </h1>
         <p className="arrive [--delay:120ms] max-w-lg text-lg text-muted-foreground text-pretty">
