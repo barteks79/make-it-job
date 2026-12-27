@@ -17,7 +17,7 @@ export function Message({ message, companyName, userImage }: MessageProps) {
       {isFromCompany ? (
         <CompanyMark name={companyName} />
       ) : (
-        <UserAvatar src={userImage} alt="" className="shrink-0 rounded-lg" />
+        <UserAvatar src={userImage} alt="" className="size-9" />
       )}
 
       <div className="flex flex-col flex-1 gap-1.5 min-w-0 text-sm">

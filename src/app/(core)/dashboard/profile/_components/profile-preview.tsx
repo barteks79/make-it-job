@@ -4,7 +4,7 @@ import { useProfileForm } from '@/store/profile-form';
 
 import { FileText } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { ProfilePicture } from './profile-picture';
+import { UserAvatar } from '@/components/custom/user-avatar';
 import type { Profile } from '@/db/schema';
 
 export function ProfilePreview({ resumeName }: { resumeName: string | null }) {
@@ -22,7 +22,7 @@ export function ProfilePreview({ resumeName }: { resumeName: string | null }) {
       <p className="px-5 py-3 border-b text-sm text-muted-foreground">Preview for employers</p>
 
       <div className="flex flex-col gap-4 p-5">
-        <ProfilePicture src={image} className="size-20" />
+        <UserAvatar src={image} alt="Profile picture" className="size-20" />
 
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-col">

@@ -3,8 +3,8 @@
 import { useProfileForm } from '@/store/profile-form';
 import { removeImage, saveImage } from '../_actions/save-image';
 
+import { UserAvatar } from '@/components/custom/user-avatar';
 import { FileUploader } from './file-uploader';
-import { ProfilePicture } from './profile-picture';
 
 export function ImageUploader() {
   const { image, isCustomImage, refetch } = useProfileForm();
@@ -18,7 +18,9 @@ export function ImageUploader() {
       label="profile picture"
       hint="PNG, JPG or WebP, up to 5 MB"
       savedFile={{ name: 'Profile picture', isRemovable: isCustomImage }}
-      renderThumbnail={preview => <ProfilePicture src={preview ?? image} className="size-12" />}
+      renderThumbnail={preview => (
+        <UserAvatar src={preview ?? image} alt="Profile picture" className="size-12" />
+      )}
       onSave={async key => {
         await saveImage(key);
         await refreshSession();
