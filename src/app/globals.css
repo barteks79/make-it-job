@@ -18,25 +18,43 @@
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
 
-  /* Lines on the sign-in and sign-up pages, drawn from one side to the other */
-  --animate-reveal-right: reveal-right 1.1s cubic-bezier(0.65, 0, 0.35, 1) backwards;
-  --animate-reveal-down: reveal-down 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.5s backwards;
+  /* Lines on the sign-in and sign-up pages (strands.tsx). The window and the drawing in it
+     need the same time and easing, otherwise the lines would move */
+  --ease-strands: cubic-bezier(0.37, 0, 0.35, 1);
+  --animate-strands-window-right: strands-window-right 1.6s var(--ease-strands) backwards;
+  --animate-strands-drawing-right: strands-drawing-right 1.6s var(--ease-strands) backwards;
+  --animate-strands-window-down: strands-window-down 1.5s var(--ease-strands) 0.6s backwards;
+  --animate-strands-drawing-down: strands-drawing-down 1.5s var(--ease-strands) 0.6s backwards;
+  --animate-strands-card: strands-card 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 
-  @keyframes reveal-right {
+  @keyframes strands-window-right {
     from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
+      transform: translateX(-100%);
     }
   }
 
-  @keyframes reveal-down {
+  @keyframes strands-drawing-right {
     from {
-      clip-path: inset(0 0 60% 0);
+      transform: translateX(125%);
     }
-    to {
-      clip-path: inset(0);
+  }
+
+  @keyframes strands-window-down {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes strands-drawing-down {
+    from {
+      transform: translateY(125%);
+    }
+  }
+
+  @keyframes strands-card {
+    from {
+      opacity: 0;
+      transform: translate(var(--card-from-x, 0), var(--card-from-y, 0));
     }
   }
 }
