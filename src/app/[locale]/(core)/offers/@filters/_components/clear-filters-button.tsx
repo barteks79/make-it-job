@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
+import { PAGE_PARAM } from '@/config/pagination';
 
 export function ClearFiltersButton() {
   const t = useTranslations('Offers');
@@ -14,8 +15,7 @@ export function ClearFiltersButton() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const isJobSelected = searchParams.get('job') !== null;
-  const isEnabled = isJobSelected ? searchParams.size > 1 : searchParams.size > 0;
+  const isEnabled = [...searchParams.keys()].some(param => param !== 'job' && param !== PAGE_PARAM);
 
   function handleClearFilters() {
     const selectedJobPost = searchParams.get('job');

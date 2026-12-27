@@ -1,30 +1,29 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
-import { type PostsWithCompanyT } from '@/lib/post/get-posts';
+import { type PostsPage } from '@/lib/post/get-posts';
 import { SummaryBar, SummaryItem } from './summary-bar';
 
-export async function PostsSummary({ postsPromise }: { postsPromise: PostsWithCompanyT }) {
+export async function PostsSummary({ postsPromise }: { postsPromise: Promise<PostsPage> }) {
   const t = await getTranslations('Offers');
   const format = await getFormatter();
-  const posts = await postsPromise;
-  const salaries = posts.map(({ post }) => post.salary);
-  const average = salaries.reduce((sum, salary) => sum + salary, 0) / salaries.length;
-  const remoteCount = posts.filter(({ post }) => post.workType === 'Remote').length;
+  const { summary } = await postsPromise;
 
   return (
     <SummaryBar>
-      <SummaryItem label={t('summary.inView', { count: posts.length })}>{posts.length}</SummaryItem>
+      <SummaryItem label={t('summary.inView', { count: summary.total })}>
+        {summary.total}
+      </SummaryItem>
 
-      {posts.length > 0 ? (
+      {summary.total > 0 ? (
         <>
           <SummaryItem label={t('summary.averageSalary')}>
-            {format.number(average, 'salary')}
+            {format.number(summary.averageSalary, 'salary')}
           </SummaryItem>
           <SummaryItem label={t('summary.salaryRange')} className="hidden @min-[40rem]:flex">
-            {format.number(Math.min(...salaries), 'salary')} –{' '}
-            {format.number(Math.max(...salaries), 'salary')}
+            {format.number(summary.minSalary, 'salary')} –{' '}
+            {format.number(summary.maxSalary, 'salary')}
           </SummaryItem>
           <SummaryItem label={t('summary.remote')} className="hidden @min-[60rem]:flex">
-            {remoteCount}
+            {summary.remote}
           </SummaryItem>
         </>
       ) : undefined}

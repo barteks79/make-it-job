@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { usePathname, useRouter } from '@/i18n/navigation';
+import { PAGE_PARAM } from '@/config/pagination';
 import { createFilterQuery } from '@/lib/utils';
 
 type AddressOptions = { replace?: boolean; scroll?: boolean };
@@ -28,7 +29,10 @@ export function useFilterAddress() {
     { replace = false, scroll = true }: AddressOptions = {}
   ) {
     const query = pendingChange?.from === currentAddress ? pendingChange.to : currentQuery;
-    const newQuery = createFilterQuery(new URLSearchParams(query), name, value);
+    const params = new URLSearchParams(query);
+    // Other filters give another list, so it starts from the first page. Selecting an offer does not
+    if (name !== 'job') params.delete(PAGE_PARAM);
+    const newQuery = createFilterQuery(params, name, value);
 
     pendingChange = { from: currentAddress, to: newQuery };
     router[replace ? 'replace' : 'push'](`${pathname}?${newQuery}`, { scroll });
