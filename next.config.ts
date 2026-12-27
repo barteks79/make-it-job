@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     optimisticRouting: false
   },
   images: {
+    // Each uploaded picture has its own address, so a smaller version made from it never gets old.
+    // Making it again would download the original from the storage
+    minimumCacheTTL: 31 * 24 * 60 * 60, // in seconds
     remotePatterns: [
       // profile pictures
       ...(storageUrl ? [new URL(`${storageUrl}/avatars/**`)] : []),

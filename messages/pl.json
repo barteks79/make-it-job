@@ -392,7 +392,8 @@
     "unknown": "Coś poszło nie tak. Spróbuj ponownie później.",
     "fileTooLarge": "Plik może mieć najwyżej {limit} MB.",
     "fileTypeNotAccepted": "Ten rodzaj pliku nie jest obsługiwany.",
-    "tooManyFiles": "Możesz przesłać najwyżej {limit, plural, one {# plik} few {# pliki} other {# plików}}."
+    "tooManyFiles": "Możesz przesłać najwyżej {limit, plural, one {# plik} few {# pliki} other {# plików}}.",
+    "tooManyUploads": "Za dużo plików w krótkim czasie. Spróbuj ponownie za 15 minut."
   },
   "Bookmarks": {
     "title": "Zapisane oferty",
@@ -980,7 +981,7 @@
       "averageSalary": "średnia pensja",
       "salaryRange": "zakres pensji",
       "remote": "w pełni zdalnie",
-      "inView": "{count, plural, one {oferta na liście} few {oferty na liście} other {ofert na liście}}"
+      "inView": "{count, plural, one {oferta} few {oferty} other {ofert}}"
     },
     "sort": {
       "label": "Sortuj oferty",
@@ -998,6 +999,12 @@
     "onlyIn": {
       "en": "Ta oferta jest tylko po angielsku",
       "pl": "Ta oferta jest tylko po polsku"
+    },
+    "pagination": {
+      "label": "Strony z ofertami",
+      "previous": "Poprzednia",
+      "next": "Następna",
+      "position": "Strona {page} z {pageCount}"
     }
   },
   "Footer": {

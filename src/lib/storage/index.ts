@@ -31,7 +31,7 @@ export async function createFileUpload(
   userId: string,
   fileName: string
 ): Promise<FileUpload | null> {
-  const { bucket, contentTypes, maxSize } = UPLOAD_RULES[kind];
+  const { bucket, contentTypes, maxStoredSize } = UPLOAD_RULES[kind];
 
   const extension = path.extname(fileName).toLowerCase();
   if (!Object.hasOwn(contentTypes, extension)) return null;
@@ -41,7 +41,7 @@ export async function createFileUpload(
     Bucket: bucket,
     Key: key,
     Fields: { 'Content-Type': contentTypes[extension] },
-    Conditions: [['content-length-range', 1, maxSize]],
+    Conditions: [['content-length-range', 1, maxStoredSize]],
     Expires: UPLOAD_URL_LIFETIME
   });
 
@@ -74,6 +74,16 @@ export async function deleteFile(kind: UploadKind, key: string, userId: string) 
   }
 }
 
+export async function getUserFiles(kind: UploadKind, userId: string) {
+  const { Contents = [] } = await client.send(
+    new ListObjectsV2Command({ Bucket: UPLOAD_RULES[kind].bucket, Prefix: `${userId}/` })
+  );
+
+  return Contents.flatMap(({ Key, LastModified }) =>
+    Key && LastModified ? [{ key: Key, uploadedAt: LastModified }] : []
+  );
+}
+
 // Deletes everything the user has uploaded, also files that were never saved in the profile
 export async function deleteUserFiles(userId: string) {
   const kinds = Object.keys(UPLOAD_RULES) as UploadKind[];
@@ -81,10 +91,8 @@ export async function deleteUserFiles(userId: string) {
   await Promise.all(
     kinds.map(async kind => {
       try {
-        const { Contents = [] } = await client.send(
-          new ListObjectsV2Command({ Bucket: UPLOAD_RULES[kind].bucket, Prefix: `${userId}/` })
-        );
-        await Promise.all(Contents.map(({ Key }) => (Key ? deleteFile(kind, Key, userId) : null)));
+        const files = await getUserFiles(kind, userId);
+        await Promise.all(files.map(({ key }) => deleteFile(kind, key, userId)));
       } catch (error) {
         console.error(`Failed to list ${kind} files of a deleted user: ${userId}`, error);
       }
