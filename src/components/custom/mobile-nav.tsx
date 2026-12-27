@@ -51,6 +51,10 @@ export default function MobileNav() {
                 Inbox
               </NavItem>
 
+              <NavItem className="text-xl" href="/dashboard/my-offers">
+                My offers
+              </NavItem>
+
               <NavItem className="text-xl" href="/dashboard/new-offer">
                 New offer
               </NavItem>

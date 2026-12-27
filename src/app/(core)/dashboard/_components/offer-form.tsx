@@ -3,7 +3,6 @@
 import { useTransition } from 'react';
 import { useForm, type Control, type FieldPath } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { postOffer } from '../_actions/post-offer';
 
 import {
   Form,
@@ -29,8 +28,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { TagsInput, addTag } from '@/components/custom/tags-input';
-import { FormSection, FormSections } from '../../_components/form-section';
-import { PreviewLayout } from '../../_components/preview-layout';
+import { FormSection, FormSections } from './form-section';
+import { PreviewLayout } from './preview-layout';
 import { OfferPreview } from './offer-preview';
 
 import {
@@ -40,16 +39,26 @@ import {
   SUGGESTED_TAGS,
   WORK_TYPES
 } from '@/config/offer-form';
-import { pluralizeJobPosts } from '@/lib/plan/format-usage';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
+
+export type SaveOfferError = { message: string; field?: keyof TOfferInput };
 
 type OfferFormProps = {
   companyName: string | undefined; // without a company the form also asks about it
-  remaining: number;
-  limit: number;
+  savedOffer?: TOfferInput;
+  // Opens another page when the offer is saved, so only errors come back
+  saveOffer: (values: TOfferInput) => Promise<{ error: SaveOfferError }>;
+  labels: { submit: string; pending: string; error: string };
+  footer: React.ReactNode;
 };
 
-export function OfferForm({ companyName, remaining, limit }: OfferFormProps) {
+export function OfferForm({
+  companyName,
+  savedOffer,
+  saveOffer,
+  labels,
+  footer
+}: OfferFormProps) {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<TOfferInput>({
@@ -57,7 +66,7 @@ export function OfferForm({ companyName, remaining, limit }: OfferFormProps) {
     resolver: zodResolver(createOfferSchema({ needsCompany: !companyName }), undefined, {
       raw: true
     }),
-    defaultValues: {
+    defaultValues: savedOffer ?? {
       position: '',
       location: '',
       salary: '',
@@ -83,8 +92,7 @@ export function OfferForm({ companyName, remaining, limit }: OfferFormProps) {
 
   function onSubmit(values: TOfferInput) {
     startTransition(async () => {
-      // Opens the offer when it is saved, so only errors come back
-      const { error } = await postOffer(values);
+      const { error } = await saveOffer(values);
       form.setError(error.field ?? 'root', { message: error.message }, { shouldFocus: true });
     });
   }
@@ -214,18 +222,16 @@ export function OfferForm({ companyName, remaining, limit }: OfferFormProps) {
               {formState.errors.root ? (
                 <Alert variant="destructive">
                   <AlertCircleIcon />
-                  <AlertTitle>Offer not posted</AlertTitle>
+                  <AlertTitle>{labels.error}</AlertTitle>
                   <AlertDescription>{formState.errors.root.message}</AlertDescription>
                 </Alert>
               ) : undefined}
 
               <div className="flex justify-between items-center gap-4">
-                <p className="text-sm text-muted-foreground text-pretty">
-                  {remaining} of {pluralizeJobPosts(limit)} left
-                </p>
+                {footer}
 
                 <Button type="submit" disabled={isPending}>
-                  {isPending ? 'Posting...' : 'Post offer'}
+                  {isPending ? labels.pending : labels.submit}
                 </Button>
               </div>
             </footer>

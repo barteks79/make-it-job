@@ -1,6 +1,8 @@
 'use client';
 
+import { Fragment } from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { SlashIcon } from 'lucide-react';
 
 import {
@@ -12,13 +14,10 @@ import {
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb';
 
-export function DashboardBreadcrumb() {
-  const pathname = usePathname();
-  const dashboardPage = (pathname.split('/').at(-1) as string).replaceAll('-', ' ');
+const ID_PATTERN = /^[0-9a-f]{8}-/;
 
-  function capitalize(string: string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
+export function DashboardBreadcrumb() {
+  const segments = usePathname().split('/').slice(2); // without the "/dashboard" part
 
   return (
     <Breadcrumb>
@@ -35,14 +34,33 @@ export function DashboardBreadcrumb() {
           <BreadcrumbPage className="text-muted-foreground">Dashboard</BreadcrumbPage>
         </BreadcrumbItem>
 
-        <BreadcrumbSeparator>
-          <SlashIcon />
-        </BreadcrumbSeparator>
+        {segments.map((segment, idx) => (
+          <Fragment key={segment}>
+            <BreadcrumbSeparator>
+              <SlashIcon />
+            </BreadcrumbSeparator>
 
-        <BreadcrumbItem>
-          <BreadcrumbPage>{capitalize(dashboardPage)}</BreadcrumbPage>
-        </BreadcrumbItem>
+            <BreadcrumbItem>
+              {idx === segments.length - 1 ? (
+                <BreadcrumbPage>{createLabel(segment)}</BreadcrumbPage>
+              ) : (
+                <BreadcrumbLink asChild>
+                  <Link href={`/dashboard/${segments.slice(0, idx + 1).join('/')}`}>
+                    {createLabel(segment)}
+                  </Link>
+                </BreadcrumbLink>
+              )}
+            </BreadcrumbItem>
+          </Fragment>
+        ))}
       </BreadcrumbList>
     </Breadcrumb>
   );
+}
+
+function createLabel(segment: string) {
+  if (ID_PATTERN.test(segment)) return 'Offer';
+
+  const label = segment.replaceAll('-', ' ');
+  return label.charAt(0).toUpperCase() + label.slice(1);
 }

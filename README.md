@@ -14,6 +14,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
 - **Bookmarks** for offers to come back to.
 - **Public profile** with a picture, skills and a resume, next to a live preview of what employers see.
 - **Posting offers** with a live preview, plan limits and a page that shows how much of the plan is used.
+- **Managing own offers**: views and applications on a chart, applicants with their profile and resume, accepting or rejecting them, messages, editing and closing an offer.
 - **Accounts** with email and password, Google or GitHub, and a short profile setup after signing up.
 - Dark and light theme, and a layout that works on phones.
 
@@ -154,8 +155,10 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
     Set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
   - Local development uses Postgres from Docker and files from the `dev` branch in Neon, so they never mix with the online version.
   - Both branches have two buckets: `avatars` (public) and `resumes` (private).
-  - Companies can't write messages from the app yet. To try out the inbox, apply to a few offers and run `npm run db:seed:messages`,
+  - The sample offers have no owner who could answer. To try out the inbox, apply to a few of them and run `npm run db:seed:messages`,
     which adds a sample answer to every application without one. Use it only on the local database.
+  - To try out managing offers with a single account, post an offer and run `npm run db:seed:applicants`, which adds
+    sample candidates and views to offers posted by users. Use it only on the local database.
   - Every account is on the Free plan until payments are built. To try out the limits of another plan on the local database, run
     `UPDATE "user" SET "plan" = 'premium' WHERE "email" = '...';` (`free`, `premium` or `business`).
   - After changing `src/db/schema.ts`, run `npm run db:generate` to create a migration and `npm run db:migrate` to apply it.

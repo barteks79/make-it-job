@@ -13,7 +13,7 @@ export async function getUserApplications({
   status: Application['status'] | undefined;
 }) {
   'use cache';
-  cacheTag(`applications:${userId}`);
+  cacheTag(`applications:${userId}`, 'posts'); // offers can be edited
   cacheLife('hours');
 
   return db

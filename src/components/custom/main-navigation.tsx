@@ -14,7 +14,15 @@ import {
   navigationMenuTriggerStyle
 } from '@/components/ui/navigation-menu';
 
-import { Settings, User, Inbox, BriefcaseBusiness, ChartNoAxesColumn, Plus } from 'lucide-react';
+import {
+  Settings,
+  User,
+  Inbox,
+  BriefcaseBusiness,
+  ChartNoAxesColumn,
+  ClipboardList,
+  Plus
+} from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
 
 export default function MainNavigation() {
@@ -51,6 +59,10 @@ export default function MainNavigation() {
                   icon={BriefcaseBusiness}
                 >
                   Track your job applications and their status.
+                </ListItem>
+
+                <ListItem title="My offers" href="/dashboard/my-offers" icon={ClipboardList}>
+                  See statistics of your offers and who applied.
                 </ListItem>
 
                 <ListItem title="New offer" href="/dashboard/new-offer" icon={Plus}>

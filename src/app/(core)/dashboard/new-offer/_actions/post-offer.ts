@@ -8,10 +8,9 @@ import { updateTag } from 'next/cache';
 import { getOwnedCompanies } from '@/lib/company/get-owned-companies';
 import { createPost, type CreatePostError } from '@/lib/post/create-post';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
+import type { SaveOfferError } from '../../_components/offer-form';
 
-type PostOfferError = { message: string; field?: keyof TOfferInput };
-
-const CREATE_POST_ERRORS: Readonly<Record<CreatePostError, PostOfferError>> = {
+const CREATE_POST_ERRORS: Readonly<Record<CreatePostError, SaveOfferError>> = {
   LIMIT_REACHED: { message: 'You have already used all job posts of your plan.' },
   COMPANY_NAME_TAKEN: {
     message: 'A company with this name already exists.',
@@ -20,7 +19,7 @@ const CREATE_POST_ERRORS: Readonly<Record<CreatePostError, PostOfferError>> = {
 };
 
 // Opens the new offer when it is saved, otherwise says what went wrong
-export async function postOffer(values: TOfferInput): Promise<{ error: PostOfferError }> {
+export async function postOffer(values: TOfferInput): Promise<{ error: SaveOfferError }> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) unauthorized();
 

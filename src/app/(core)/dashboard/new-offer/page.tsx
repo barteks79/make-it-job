@@ -7,8 +7,10 @@ import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
 
 import { LimitReached } from './_components/limit-reached';
-import { OfferForm } from './_components/offer-form';
-import { OfferFormSkeleton } from './_components/offer-form-skeleton';
+import { OfferForm } from '../_components/offer-form';
+import { OfferFormSkeleton } from '../_components/offer-form-skeleton';
+import { postOffer } from './_actions/post-offer';
+import { pluralizeJobPosts } from '@/lib/plan/format-usage';
 
 export default function NewOfferPage() {
   return (
@@ -42,8 +44,13 @@ async function NewOffer() {
     <OfferForm
       key={jobPosts.offers[0]?.id}
       companyName={company?.name}
-      remaining={jobPosts.remaining}
-      limit={jobPosts.limit}
+      saveOffer={postOffer}
+      labels={{ submit: 'Post offer', pending: 'Posting...', error: 'Offer not posted' }}
+      footer={
+        <p className="text-sm text-muted-foreground text-pretty">
+          {jobPosts.remaining} of {pluralizeJobPosts(jobPosts.limit)} left
+        </p>
+      }
     />
   );
 }
