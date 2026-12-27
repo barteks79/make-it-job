@@ -7,7 +7,8 @@ import {
   jsonb,
   doublePrecision,
   pgEnum,
-  unique
+  unique,
+  index
 } from 'drizzle-orm/pg-core';
 
 import type { InferSelectModel, InferInsertModel } from 'drizzle-orm';
@@ -28,6 +29,7 @@ export const applicationStatusEnum = pgEnum('applicationStatus', [
   'Accepted',
   'Rejected'
 ]);
+export const messageSenderEnum = pgEnum('messageSender', ['Company', 'Candidate']);
 export const resumeExtensionEnum = pgEnum('resumeExtension', ['.pdf', '.doc', '.docx']);
 
 export type Profile = {
@@ -138,6 +140,35 @@ export const applications = pgTable(
   table => [unique().on(table.userId, table.postId)] // one application per offer
 );
 
+// The candidate and the company of a conversation come from the application it is about
+export const conversations = pgTable(
+  'conversation',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    applicationId: uuid('applicationId')
+      .references(() => applications.id, { onDelete: 'cascade', onUpdate: 'cascade' })
+      .notNull(),
+    subject: text('subject').notNull(),
+    ...timestamps
+  },
+  table => [index().on(table.applicationId)]
+);
+
+export const messages = pgTable(
+  'message',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    conversationId: uuid('conversationId')
+      .references(() => conversations.id, { onDelete: 'cascade', onUpdate: 'cascade' })
+      .notNull(),
+    sender: messageSenderEnum('sender').notNull(),
+    body: text('body').notNull(),
+    readAt: timestamp('readAt', { withTimezone: true }), // when the other side opened it
+    ...timestamps
+  },
+  table => [index().on(table.conversationId, table.createdAt)]
+);
+
 export const resumes = pgTable('resume', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('userId')
@@ -164,6 +195,12 @@ export type NewBookmark = InferInsertModel<typeof bookmarks>;
 
 export type Application = InferSelectModel<typeof applications>;
 export type NewApplication = InferInsertModel<typeof applications>;
+
+export type Conversation = InferSelectModel<typeof conversations>;
+export type NewConversation = InferInsertModel<typeof conversations>;
+
+export type Message = InferSelectModel<typeof messages>;
+export type NewMessage = InferInsertModel<typeof messages>;
 
 export type Resume = InferSelectModel<typeof resumes>;
 export type NewResume = InferInsertModel<typeof resumes>;

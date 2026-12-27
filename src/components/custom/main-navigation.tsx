@@ -42,7 +42,7 @@ export default function MainNavigation() {
                 </ListItem>
 
                 <ListItem title="Inbox" href="/dashboard/inbox" icon={Inbox}>
-                  View your messages and notifications.
+                  Read and answer messages from companies.
                 </ListItem>
 
                 <ListItem
