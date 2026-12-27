@@ -17,6 +17,7 @@ import { ExperienceLevel } from '../../_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../_components/job-card/job-tag-badge';
 import { DetailsApplyButton } from './details-apply-button';
 import { PostNotFound } from './post-not-found';
+import { RecordView } from './record-view';
 
 export async function PostDetails({ postId }: { postId: string }) {
   const job = await getPostById(postId);
@@ -26,6 +27,8 @@ export async function PostDetails({ postId }: { postId: string }) {
 
   return (
     <>
+      <RecordView postId={postId} />
+
       <header className="flex flex-col gap-4 py-5">
         <div className="flex items-center gap-3.5">
           <CompanyMark name={job.company.name} className="size-12 text-lg rounded-xl" />

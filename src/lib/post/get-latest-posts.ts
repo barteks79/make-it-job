@@ -2,7 +2,7 @@ import 'server-only';
 
 import { db } from '@/db';
 import { companies, posts } from '@/db/schema';
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, isNull } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 
 export async function getLatestPosts(limit: number) {
@@ -20,6 +20,7 @@ export async function getLatestPosts(limit: number) {
     })
     .from(posts)
     .innerJoin(companies, eq(posts.companyId, companies.id))
+    .where(isNull(posts.closedAt))
     .orderBy(desc(posts.createdAt))
     .limit(limit);
 }

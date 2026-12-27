@@ -3,7 +3,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { sendReply } from '../_actions/send-reply';
 import { unstable_rethrow } from 'next/navigation';
 
 import { SendHorizontalIcon } from 'lucide-react';
@@ -13,9 +12,12 @@ import { Textarea } from '@/components/ui/textarea';
 
 import { replySchema, type TReply } from '@/types/reply-schema';
 
-type ReplyFormProps = { conversationId: string; companyName: string };
+type ReplyFormProps = {
+  recipient: string;
+  sendReply: (values: TReply) => Promise<{ error?: string }>;
+};
 
-export function ReplyForm({ conversationId, companyName }: ReplyFormProps) {
+export function ReplyForm({ recipient, sendReply }: ReplyFormProps) {
   const form = useForm<TReply>({
     resolver: zodResolver(replySchema),
     defaultValues: { body: '' }
@@ -23,11 +25,11 @@ export function ReplyForm({ conversationId, companyName }: ReplyFormProps) {
 
   const { errors, isSubmitting } = form.formState;
   const errorMessage = errors.body?.message ?? errors.root?.message;
-  const label = `Reply to ${companyName}`;
+  const label = `Reply to ${recipient}`;
 
   async function onSubmit(values: TReply) {
     try {
-      const { error } = await sendReply(conversationId, values);
+      const { error } = await sendReply(values);
       if (error) return form.setError('root', { message: error });
 
       form.reset();

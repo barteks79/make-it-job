@@ -1,4 +1,12 @@
-import { BriefcaseBusiness, ChartNoAxesColumn, Inbox, Plus, User, Settings } from 'lucide-react';
+import {
+  BriefcaseBusiness,
+  ChartNoAxesColumn,
+  ClipboardList,
+  Inbox,
+  Plus,
+  User,
+  Settings
+} from 'lucide-react';
 import { SidebarLink } from './sidebar-link';
 
 export function DashboardSidebar() {
@@ -16,6 +24,11 @@ export function DashboardSidebar() {
           <SidebarLink href="/dashboard/inbox">
             <Inbox className="size-3.5" />
             Inbox
+          </SidebarLink>
+
+          <SidebarLink href="/dashboard/my-offers">
+            <ClipboardList className="size-3.5" />
+            My offers
           </SidebarLink>
 
           <SidebarLink href="/dashboard/new-offer">

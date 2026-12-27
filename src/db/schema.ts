@@ -8,7 +8,9 @@ import {
   doublePrecision,
   pgEnum,
   unique,
-  index
+  index,
+  date,
+  primaryKey
 } from 'drizzle-orm/pg-core';
 
 import type { InferSelectModel, InferInsertModel } from 'drizzle-orm';
@@ -113,8 +115,23 @@ export const posts = pgTable('post', {
   tags: text('tags').array().notNull(),
   information: text('information').array().notNull(),
   requirements: text('requirements').array().notNull(),
+  // Closed offers are hidden from candidates. The row stays, so it still counts towards the plan limit
+  closedAt: timestamp('closedAt', { withTimezone: true }),
   ...timestamps
 });
+
+// One row for each visitor and day. The visitor is a random id from a cookie, not the user
+export const postViews = pgTable(
+  'post_view',
+  {
+    postId: uuid('postId')
+      .references(() => posts.id, { onDelete: 'cascade', onUpdate: 'cascade' })
+      .notNull(),
+    viewedOn: date('viewedOn').notNull(), // in UTC
+    visitorId: uuid('visitorId').notNull()
+  },
+  table => [primaryKey({ columns: [table.postId, table.viewedOn, table.visitorId] })]
+);
 
 export const bookmarks = pgTable('bookmark', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -140,7 +157,10 @@ export const applications = pgTable(
     status: applicationStatusEnum('status').default('Pending').notNull(),
     ...timestamps
   },
-  table => [unique().on(table.userId, table.postId)] // one application per offer
+  table => [
+    unique().on(table.userId, table.postId), // one application per offer
+    index().on(table.postId)
+  ]
 );
 
 // The candidate and the company of a conversation come from the application it is about

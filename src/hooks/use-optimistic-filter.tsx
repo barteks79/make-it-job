@@ -6,7 +6,8 @@ import { createFilterQuery } from '@/lib/utils';
 
 export default function useOptimisticFilter<T extends string | boolean>(
 	paramName: string,
-	defaultValue: T
+	defaultValue: T,
+	{ scroll = true }: { scroll?: boolean } = {} // false keeps the scroll position
 ) {
 	const router = useRouter();
 	const pathname = usePathname();
@@ -30,7 +31,7 @@ export default function useOptimisticFilter<T extends string | boolean>(
 				: newValue
 		);
 
-		router.push(`${pathname}?${newUrl}`);
+		router.push(`${pathname}?${newUrl}`, { scroll });
 	}
 
 	return [optimisticValue, setValue] as const;

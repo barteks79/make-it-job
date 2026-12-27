@@ -21,6 +21,7 @@ import { getProfileImage } from '@/lib/storage/get-profile-image';
 import {
   BriefcaseBusinessIcon,
   ChartNoAxesColumnIcon,
+  ClipboardListIcon,
   InboxIcon,
   PlusIcon,
   UserIcon,
@@ -67,6 +68,11 @@ export default function NavProfileDropdown() {
           <DropdownLink href="/dashboard/inbox">
             <InboxIcon />
             Inbox
+          </DropdownLink>
+
+          <DropdownLink href="/dashboard/my-offers">
+            <ClipboardListIcon />
+            My offers
           </DropdownLink>
 
           <DropdownLink href="/dashboard/new-offer">

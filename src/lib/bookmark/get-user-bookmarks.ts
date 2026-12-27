@@ -16,7 +16,7 @@ export const getUserBookmarks = async ({
   order: BookmarksOrder;
 }) => {
   'use cache';
-  cacheTag(`bookmarks:${userId}`);
+  cacheTag(`bookmarks:${userId}`, 'posts'); // offers can be edited or closed
   cacheLife('hours');
 
   return db

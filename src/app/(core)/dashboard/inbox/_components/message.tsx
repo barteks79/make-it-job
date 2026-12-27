@@ -1,28 +1,20 @@
 import type { ConversationMessage } from '@/lib/inbox/get-conversation';
-import { CompanyMark } from '@/components/custom/company-mark';
 import { LocalTime } from '@/components/custom/local-time';
-import { UserAvatar } from '@/components/custom/user-avatar';
 
 type MessageProps = {
-  message: ConversationMessage;
-  companyName: string;
-  userImage: string;
+  message: Pick<ConversationMessage, 'body' | 'createdAt'>;
+  author: string;
+  picture: React.ReactNode;
 };
 
-export function Message({ message, companyName, userImage }: MessageProps) {
-  const isFromCompany = message.sender === 'Company';
-
+export function Message({ message, author, picture }: MessageProps) {
   return (
     <li className="flex gap-3 px-4 @2xl:px-6 py-5">
-      {isFromCompany ? (
-        <CompanyMark name={companyName} />
-      ) : (
-        <UserAvatar src={userImage} alt="" className="size-9" />
-      )}
+      {picture}
 
       <div className="flex flex-col flex-1 gap-1.5 min-w-0 text-sm">
         <div className="flex flex-wrap justify-between items-baseline gap-x-3">
-          <span className="font-medium">{isFromCompany ? companyName : 'You'}</span>
+          <span className="font-medium">{author}</span>
           <LocalTime
             date={message.createdAt}
             className="text-xs text-muted-foreground tabular-nums"

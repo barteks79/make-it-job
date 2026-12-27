@@ -3,14 +3,20 @@ import { cn } from '@/lib/utils';
 type InboxFrameProps = React.PropsWithChildren<{
   list: React.ReactNode;
   isConversationOpen: boolean;
+  labels?: { list: string; content: string };
 }>;
 
 // Shows the list next to the conversation, or only one of them when there is no room for both
-export function InboxFrame({ list, isConversationOpen, children }: InboxFrameProps) {
+export function InboxFrame({
+  list,
+  isConversationOpen,
+  labels = { list: 'Messages', content: 'Conversation' },
+  children
+}: InboxFrameProps) {
   return (
     <div className="flex flex-1 min-h-0 rounded-xl bg-card shadow-raised overflow-hidden">
       <section
-        aria-label="Messages"
+        aria-label={labels.list}
         className={cn(
           'flex-col w-full @2xl:w-72 @4xl:w-80 @5xl:w-90 shrink-0 min-h-0 @2xl:flex @2xl:border-r',
           isConversationOpen ? 'hidden' : 'flex'
@@ -20,7 +26,7 @@ export function InboxFrame({ list, isConversationOpen, children }: InboxFramePro
       </section>
 
       <section
-        aria-label="Conversation"
+        aria-label={labels.content}
         className={cn(
           'flex-col flex-1 min-w-0 min-h-0 @2xl:flex',
           isConversationOpen ? 'flex' : 'hidden'

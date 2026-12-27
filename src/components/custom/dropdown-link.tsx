@@ -6,15 +6,17 @@ import { type ReactNode } from 'react';
 
 export default function DropdownLink({
 	children,
-	href
+	href,
+	className
 }: {
 	children: ReactNode;
 	href: string;
+	className?: string;
 }) {
 	const router = useRouter();
 
 	return (
-		<DropdownMenuItem onSelect={() => router.push(href)}>
+		<DropdownMenuItem className={className} onSelect={() => router.push(href)}>
 			{children}
 		</DropdownMenuItem>
 	);

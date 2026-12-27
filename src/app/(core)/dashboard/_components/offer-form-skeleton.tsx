@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
-import { FormSection, FormSections } from '../../_components/form-section';
-import { PreviewLayout } from '../../_components/preview-layout';
+import { FormSection, FormSections } from './form-section';
+import { PreviewLayout } from './preview-layout';
 
 export function OfferFormSkeleton() {
   return (

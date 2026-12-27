@@ -3,8 +3,8 @@
 import { useWatch, type Control } from 'react-hook-form';
 
 import { CompanyMark } from '@/components/custom/company-mark';
-import { ExperienceLevel } from '../../../offers/_components/job-card/experience-level';
-import { JobTagBadge, JobTypeBadge } from '../../../offers/_components/job-card/job-tag-badge';
+import { ExperienceLevel } from '../../offers/_components/job-card/experience-level';
+import { JobTagBadge, JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
 
 import { formatSalary } from '@/lib/utils';
 import { parseSalary, splitLines, type TOfferInput } from '@/types/offer-schema';

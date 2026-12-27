@@ -1,6 +1,6 @@
 import { posts } from '@/db/schema';
 import { io } from 'next/cache';
-import { inArray, gte, sql, lte, and, eq, or, desc, asc, type SQL } from 'drizzle-orm';
+import { inArray, isNull, gte, sql, lte, and, eq, or, desc, asc, type SQL } from 'drizzle-orm';
 import type { JobType, Experience, WorkType } from '@/types/job-post';
 
 export type Filters = {
@@ -59,7 +59,7 @@ export const buildWhereClause = (
   filters: Filters,
   options?: { exclude?: 'jobType' | 'workType' | 'experience' }
 ): SQL | undefined => {
-  const conditions: SQL[] = [];
+  const conditions: SQL[] = [isNull(posts.closedAt)];
 
   // Apply jobType filter if it's not excluded and has values
   if (options?.exclude !== 'jobType' && filters.jobType.length > 0) {
@@ -89,7 +89,7 @@ export const buildWhereClause = (
   }
 
   // Combine all conditions with AND
-  return conditions.length > 0 ? and(...conditions) : undefined;
+  return and(...conditions);
 };
 
 // Get currently applied filters from searchParams and returns it as a Filters object

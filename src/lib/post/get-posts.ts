@@ -2,7 +2,7 @@
 
 import { db } from '@/db';
 import { posts, companies } from '@/db/schema';
-import { eq, sql, and, gte, lte } from 'drizzle-orm';
+import { eq, sql, and, gte, isNull, lte } from 'drizzle-orm';
 
 import { cacheLife, cacheTag } from 'next/cache';
 import { arrayToClause, getSortClause, type Filters } from '@/lib/filter';
@@ -37,6 +37,7 @@ export async function getPostsWithCompany(filters: Filters) {
     .innerJoin(companies, eq(posts.companyId, companies.id))
     .where(
       and(
+        isNull(posts.closedAt),
         jobTypeClause,
         workTypeClause,
         experienceClause,

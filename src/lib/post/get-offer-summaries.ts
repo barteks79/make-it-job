@@ -2,7 +2,7 @@ import 'server-only';
 
 import { db } from '@/db';
 import { posts, companies } from '@/db/schema';
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, isNull } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 
 // Only what the landing page shows, so all offers can be sent to the browser and filtered there
@@ -23,6 +23,7 @@ export async function getOfferSummaries() {
     })
     .from(posts)
     .innerJoin(companies, eq(posts.companyId, companies.id))
+    .where(isNull(posts.closedAt))
     .orderBy(desc(posts.createdAt));
 }
 

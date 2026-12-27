@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { applyForJob } from '@/lib/application/apply-for-job';
+import { recordPostView } from '@/lib/post/record-post-view';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -62,6 +63,19 @@ export function ApplyButton({
     });
   }
 
+  // The dialog shows the offer too, and on small screens it is the only place that does
+  function handleOpenChange(open: boolean) {
+    if (open) recordPostView(post.id).catch(() => {});
+    setIsOpen(open);
+  }
+
+  if (post.closedAt && !isApplied)
+    return (
+      <Button disabled variant="outline" size={size} className={className}>
+        Closed
+      </Button>
+    );
+
   if (!isSignedIn)
     return (
       <Button asChild size={size} className={className}>
@@ -70,7 +84,7 @@ export function ApplyButton({
     );
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
           size={size}

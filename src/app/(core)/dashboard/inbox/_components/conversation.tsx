@@ -5,12 +5,16 @@ import { ArrowLeftIcon, MailQuestionMarkIcon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { CompanyMark } from '@/components/custom/company-mark';
+import { UserAvatar } from '@/components/custom/user-avatar';
 import { InboxNotice } from './inbox-notice';
 import { MarkAsRead } from './mark-as-read';
 import { Message } from './message';
 import { MessageScroller } from './message-scroller';
 import { ReplyForm } from './reply-form';
 import { createInboxUrl } from './inbox-url';
+import { markAsRead } from '../_actions/mark-as-read';
+import { sendReply } from '../_actions/send-reply';
 import { APPLICATION_STATUS_TONES } from '@/config/application-status';
 import type { SessionUser } from '@/lib/auth';
 
@@ -42,7 +46,7 @@ export async function Conversation({ conversationId, filter, user }: Conversatio
 
   return (
     <article className="flex flex-col flex-1 min-h-0">
-      {hasUnread ? <MarkAsRead conversationId={conversationId} /> : undefined}
+      {hasUnread ? <MarkAsRead id={conversationId} markAsRead={markAsRead} /> : undefined}
 
       <ConversationHeader conversation={conversation} listUrl={listUrl} />
 
@@ -51,13 +55,19 @@ export async function Conversation({ conversationId, filter, user }: Conversatio
           <Message
             key={message.id}
             message={message}
-            companyName={companyName}
-            userImage={getProfileImage(user)}
+            author={message.sender === 'Company' ? companyName : 'You'}
+            picture={
+              message.sender === 'Company' ? (
+                <CompanyMark name={companyName} />
+              ) : (
+                <UserAvatar src={getProfileImage(user)} alt="" className="size-9" />
+              )
+            }
           />
         ))}
       </MessageScroller>
 
-      <ReplyForm conversationId={conversationId} companyName={companyName} />
+      <ReplyForm recipient={companyName} sendReply={sendReply.bind(null, conversationId)} />
     </article>
   );
 }
