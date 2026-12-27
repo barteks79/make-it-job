@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { SlidingTabsList } from '@/components/custom/sliding-tabs-list';
+import { Spotlight } from '@/components/custom/spotlight';
 
 import { APPLICATION_STATUSES, APPLICATION_STATUS_TONES } from '@/config/application-status';
 import { SAMPLE_APPLICATIONS, type SampleApplication } from '@/config/landing';
@@ -30,8 +31,10 @@ export function SampleApplications() {
       <Tabs
         value={tab}
         onValueChange={setTab}
-        className="gap-0 overflow-clip rounded-3xl bg-card shadow-raised"
+        className="relative isolate gap-0 overflow-clip rounded-3xl bg-card shadow-raised"
       >
+        <Spotlight hasPixels />
+
         <div className="flex flex-wrap justify-between items-center gap-3 p-4 md:px-6 md:py-5">
           <figcaption className="text-sm text-muted-foreground">Example applications</figcaption>
           <SlidingTabsList tabs={TABS} selected={tab} className="w-full sm:w-fit" />

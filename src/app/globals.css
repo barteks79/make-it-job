@@ -3,6 +3,7 @@
 @import './scroll-motion.css';
 @import './carousel.css';
 @import './reveal.css';
+@import './spotlight.css';
 
 @custom-variant dark (&:is(.dark *));
 

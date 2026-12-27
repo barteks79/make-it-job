@@ -4,6 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { Reveal } from '@/components/custom/reveal';
+import { Spotlight } from '@/components/custom/spotlight';
 
 import { formatSalary } from '@/lib/utils';
 import type { OfferSummary } from '@/lib/post/get-offer-summaries';
@@ -75,8 +76,9 @@ function SalaryOffer({ offer }: { offer: OfferSummary }) {
           <Link
             href={`/offers?job=${offer.id}`}
             aria-label={`${offer.position} at ${offer.company}, ${salary}`}
-            className="flex flex-col gap-6 items-center rounded-xl bg-card shadow-raised outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none lg:items-stretch lg:p-3"
+            className="relative isolate flex flex-col gap-6 items-center rounded-xl bg-card shadow-raised outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none lg:items-stretch lg:p-3"
           >
+            <Spotlight />
             <CompanyMark name={offer.company} className="w-full lg:w-9" />
             <span className="hidden flex-col gap-0.5 text-sm lg:flex">
               <span className="leading-tight text-muted-foreground">{offer.position}</span>
