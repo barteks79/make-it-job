@@ -11,7 +11,7 @@ import { FormSection, FormSections } from '../../_components/form-section';
 import { BiographyInput } from './biography-input';
 import { ImageUploader } from './image-uploader';
 import { NameFields } from './name-fields';
-import { ProfileLayout } from './profile-layout';
+import { PreviewLayout } from '../../_components/preview-layout';
 import { ProfilePreview } from './profile-preview';
 import { ResumeUploader } from './resume-uploader';
 import { SkillsInput } from './skills-input';
@@ -30,7 +30,7 @@ export function ProfileForm({ initialResumeName }: { initialResumeName: string |
   }, undefined);
 
   return (
-    <ProfileLayout>
+    <PreviewLayout>
       <form action={formAction}>
         <FormSections>
           <FormSection title="Basics" description="Your picture and the name employers see.">
@@ -65,6 +65,6 @@ export function ProfileForm({ initialResumeName }: { initialResumeName: string |
       </form>
 
       <ProfilePreview resumeName={resumeName} />
-    </ProfileLayout>
+    </PreviewLayout>
   );
 }

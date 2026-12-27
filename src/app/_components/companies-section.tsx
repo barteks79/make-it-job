@@ -20,11 +20,14 @@ export function CompaniesSection() {
             Hiring for an IT team?
           </h2>
           <p className="reveal max-w-md text-lg text-white/85 text-pretty [--delay:120ms]">
-            Candidates apply with a profile: who they are, what they work with and a resume. Job
-            posting for companies is coming soon.
+            Candidates apply with a profile: who they are, what they work with and a resume.
+            Your first job post is free.
           </p>
-          <div className="reveal [--delay:240ms]">
+          <div className="reveal flex flex-wrap gap-3 [--delay:240ms]">
             <Button asChild size="lg" className="text-neutral-900 bg-white shadow-none hover:bg-white/90">
+              <Link href="/dashboard/new-offer">Post an offer</Link>
+            </Button>
+            <Button asChild size="lg" variant="ghost" className="hover:text-white hover:bg-white/15">
               <Link href="/pricing">See company plans</Link>
             </Button>
           </div>

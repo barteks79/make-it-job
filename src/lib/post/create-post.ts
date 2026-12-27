@@ -1,0 +1,55 @@
+import 'server-only';
+
+import { db } from '@/db';
+import { companies, posts, users } from '@/db/schema';
+import { eq } from 'drizzle-orm';
+import { countJobPosts } from '@/lib/plan/count-job-posts';
+import { JOB_POST_LIMITS } from '@/config/pricing';
+import type { TOffer } from '@/types/offer-schema';
+
+export type CreatePostError = 'LIMIT_REACHED' | 'COMPANY_NAME_TAKEN';
+
+type CreatePostResult =
+  | { postId: string; error?: undefined }
+  | { postId?: undefined; error: CreatePostError };
+
+// Saves the offer, and the company when it is the first offer of the user
+export async function createPost(userId: string, offer: TOffer): Promise<CreatePostResult> {
+  const { companyName, companyDescription, location, ...post } = offer;
+
+  return db.transaction(async tx => {
+    // The lock makes offers sent at the same time wait for each other, so they can't pass the limit
+    const [user] = await tx
+      .select({ planId: users.plan })
+      .from(users)
+      .where(eq(users.id, userId))
+      .for('update');
+    if (!user) throw new Error('The user does not exist');
+
+    const used = await countJobPosts(userId, user.planId, tx);
+    if (used >= JOB_POST_LIMITS[user.planId]) return { error: 'LIMIT_REACHED' };
+
+    const [ownedCompany] = await tx
+      .select({ id: companies.id })
+      .from(companies)
+      .where(eq(companies.ownerId, userId))
+      .orderBy(companies.createdAt)
+      .limit(1);
+
+    const [company] = ownedCompany
+      ? [ownedCompany]
+      : await tx
+          .insert(companies)
+          .values({ name: companyName, description: companyDescription, ownerId: userId })
+          .onConflictDoNothing({ target: companies.name })
+          .returning({ id: companies.id });
+    if (!company) return { error: 'COMPANY_NAME_TAKEN' };
+
+    const [{ postId }] = await tx
+      .insert(posts)
+      .values({ ...post, location: location || null, companyId: company.id })
+      .returning({ postId: posts.id });
+
+    return { postId };
+  });
+}

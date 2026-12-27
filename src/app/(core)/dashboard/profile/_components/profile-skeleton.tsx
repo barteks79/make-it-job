@@ -1,10 +1,10 @@
 import { Skeleton } from '@/components/ui/skeleton';
 import { FormSection, FormSections } from '../../_components/form-section';
-import { ProfileLayout } from './profile-layout';
+import { PreviewLayout } from '../../_components/preview-layout';
 
 export function ProfileSkeleton() {
   return (
-    <ProfileLayout>
+    <PreviewLayout>
       <FormSections>
         <FormSection title="Basics" description="Your picture and the name employers see.">
           <Skeleton className="h-18 rounded-xl" />
@@ -28,6 +28,6 @@ export function ProfileSkeleton() {
       </FormSections>
 
       <Skeleton className="h-96 rounded-xl" />
-    </ProfileLayout>
+    </PreviewLayout>
   );
 }

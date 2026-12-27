@@ -62,9 +62,11 @@ export async function PostDetails({ postId }: { postId: string }) {
         <Property icon={ChartNoAxesColumnIncreasingIcon} label="Experience">
           <ExperienceLevel experience={job.post.experience} />
         </Property>
-        <Property icon={MapPinIcon} label="Location">
-          Toronto, Canada
-        </Property>
+        {job.post.location ? (
+          <Property icon={MapPinIcon} label="Location">
+            {job.post.location}
+          </Property>
+        ) : undefined}
         <Property icon={CalendarIcon} label="Posted">
           <span className="tabular-nums">{createDateString(job.post.createdAt)}</span>
         </Property>
