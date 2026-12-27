@@ -3,10 +3,11 @@ import { Suspense } from 'react';
 import { funnelDisplay } from '@/config/fonts';
 import { PLANS } from '@/config/pricing';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Toaster } from '@/components/ui/sonner';
 import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { SiteFooter } from '@/components/custom/site-footer';
 import { Spotlight } from '@/components/custom/spotlight';
-import { FreePlanAction } from './_components/free-plan-action';
+import { PlanAction } from './_components/plan-action';
 import { PlanComparison } from './_components/plan-comparison';
 import { PlanSummary } from './_components/plan-summary';
 import { FreeStatement } from './_components/story/free-statement';
@@ -61,11 +62,9 @@ export default function PricingPage() {
 
               {PLANS.map((plan, index) => (
                 <PlanSummary key={plan.id} plan={plan} previousPlan={PLANS[index - 1]}>
-                  {plan.id === 'free' ? (
-                    <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
-                      <FreePlanAction />
-                    </Suspense>
-                  ) : undefined}
+                  <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
+                    <PlanAction plan={plan} />
+                  </Suspense>
                 </PlanSummary>
               ))}
             </section>
@@ -73,11 +72,12 @@ export default function PricingPage() {
             <PlanComparison />
           </div>
 
-          <p className="pt-6 text-sm text-muted-foreground">Prices are in US dollars.</p>
+          <p className="pt-6 text-sm text-muted-foreground">Prices are in US dollars. This is a demo, so no payment is taken.</p>
         </div>
       </main>
 
       <SiteFooter />
+      <Toaster position="top-center" />
     </div>
   );
 }

@@ -159,6 +159,6 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
     which adds a sample answer to every application without one. Use it only on the local database.
   - To try out managing offers with a single account, post an offer and run `npm run db:seed:applicants`, which adds
     sample candidates and views to offers posted by users. Use it only on the local database.
-  - Every account is on the Free plan until payments are built. To try out the limits of another plan on the local database, run
-    `UPDATE "user" SET "plan" = 'premium' WHERE "email" = '...';` (`free`, `premium` or `business`).
+  - Every account starts on the Free plan. Payments are not built, so changing the plan on the Usage or Pricing page works right away
+    and costs nothing.
   - After changing `src/db/schema.ts`, run `npm run db:generate` to create a migration and `npm run db:migrate` to apply it.

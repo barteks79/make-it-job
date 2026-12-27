@@ -5,7 +5,9 @@ import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
 
+import { Toaster } from '@/components/ui/sonner';
 import { FormSections } from '../_components/form-section';
+import { UpgradePanel } from '../_components/upgrade-panel';
 import { UsageSections } from './_components/usage-sections';
 import { UsageSkeleton } from './_components/usage-skeleton';
 
@@ -17,11 +19,17 @@ export default function UsagePage() {
         <p className="text-muted-foreground">Your plan and how much of it you have used.</p>
       </header>
 
-      <FormSections>
-        <Suspense fallback={<UsageSkeleton />}>
-          <Usage />
-        </Suspense>
-      </FormSections>
+      <Suspense
+        fallback={
+          <FormSections>
+            <UsageSkeleton />
+          </FormSections>
+        }
+      >
+        <Usage />
+      </Suspense>
+
+      <Toaster position="top-center" />
     </div>
   );
 }
@@ -31,5 +39,14 @@ async function Usage() {
   const data = await auth.api.getSession({ headers: await headers() });
   if (!data) unauthorized();
 
-  return <UsageSections usage={await getPlanUsage(data.user.id)} />;
+  const usage = await getPlanUsage(data.user.id);
+
+  return (
+    <>
+      <UpgradePanel plan={usage.plan} jobPosts={usage.jobPosts} />
+      <FormSections>
+        <UsageSections usage={usage} />
+      </FormSections>
+    </>
+  );
 }

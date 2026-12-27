@@ -11,10 +11,14 @@ import {
   EmptyMedia,
   EmptyTitle
 } from '@/components/ui/empty';
+import { UpgradePanel } from '../../_components/upgrade-panel';
+import { getNextPlan } from '@/config/pricing';
 import { formatResetDate, pluralizeJobPosts } from '@/lib/plan/format-usage';
 
 export function LimitReached({ plan, jobPosts }: Pick<PlanUsage, 'plan' | 'jobPosts'>) {
   const { limit, resetsAt } = jobPosts;
+
+  if (getNextPlan(plan.id)) return <UpgradePanel plan={plan} jobPosts={jobPosts} />;
 
   return (
     <Empty className="py-20">
@@ -33,9 +37,6 @@ export function LimitReached({ plan, jobPosts }: Pick<PlanUsage, 'plan' | 'jobPo
       <EmptyContent className="flex-row justify-center">
         <Button asChild>
           <Link href="/dashboard/usage">See your usage</Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link href="/pricing#plans">Compare plans</Link>
         </Button>
       </EmptyContent>
     </Empty>

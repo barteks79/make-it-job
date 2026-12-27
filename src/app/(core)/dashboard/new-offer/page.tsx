@@ -6,6 +6,7 @@ import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
 
+import { Toaster } from '@/components/ui/sonner';
 import { LimitReached } from './_components/limit-reached';
 import { OfferForm } from '../_components/offer-form';
 import { OfferFormSkeleton } from '../_components/offer-form-skeleton';
@@ -23,6 +24,8 @@ export default function NewOfferPage() {
       <Suspense fallback={<OfferFormSkeleton />}>
         <NewOffer />
       </Suspense>
+
+      <Toaster position="top-center" />
     </div>
   );
 }
