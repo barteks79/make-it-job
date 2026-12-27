@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import './scroll-motion.css';
 @import './carousel.css';
+@import './reveal.css';
 
 @custom-variant dark (&:is(.dark *));
 

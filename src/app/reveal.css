@@ -1,0 +1,93 @@
+/* Entrances that play once, when a part of a page is on the screen for the first time.
+
+   Wrap the part in <Reveal> and give its descendants `reveal`, or `reveal-[name]` with one of
+   the keyframes below. `--delay` puts them one after another. <Reveal> starts the animations
+   with data-reveal="playing", and "done" switches them off, so elements added later (such as
+   the content of another tab) appear at once.
+
+   With reduced motion or without JavaScript nothing is animated or hidden. */
+
+@custom-variant reveal-motion {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @slot;
+  }
+}
+
+/* Paused at the first frame until <Reveal> starts it */
+@utility reveal {
+  @variant reveal-motion {
+    animation: arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) backwards paused;
+
+    [data-reveal='playing'] & {
+      animation-play-state: running;
+    }
+
+    [data-reveal='done'] & {
+      animation: none;
+    }
+  }
+}
+
+@utility reveal-* {
+  @variant reveal-motion {
+    animation: --value([*]) var(--duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s)
+      backwards paused;
+
+    [data-reveal='playing'] & {
+      animation-play-state: running;
+    }
+
+    [data-reveal='done'] & {
+      animation: none;
+    }
+  }
+}
+
+/* Falls and settles with a small bounce */
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -9rem;
+  }
+  45% {
+    opacity: 1;
+    translate: 0 0.5rem;
+  }
+  70% {
+    translate: 0 -0.2rem;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: 4rem 0;
+  }
+}
+
+/* The parent has to clip it */
+@keyframes slide-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  60% {
+    scale: 1.15;
+  }
+}
+
+/* `--clip` is the starting shape, for example inset(0 100% 0 0) unrolls to the right */
+@keyframes unroll {
+  from {
+    clip-path: var(--clip);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

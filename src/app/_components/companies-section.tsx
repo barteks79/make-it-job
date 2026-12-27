@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Reveal } from '@/components/custom/reveal';
 import { FileTextIcon } from 'lucide-react';
 
 import { SAMPLE_CANDIDATE } from '@/config/landing';
@@ -10,22 +11,28 @@ export function CompaniesSection() {
   return (
     <section id="companies" className="px-3 py-12 scroll-mt-12 md:px-6">
       <div className="relative isolate grid gap-12 max-w-7xl mx-auto px-5 pt-14 overflow-clip rounded-3xl text-white bg-primary md:px-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pt-20">
-        <PixelField />
+        <Reveal className="absolute inset-x-0 bottom-0 -z-10 h-1/2 lg:h-full">
+          <PixelField />
+        </Reveal>
 
-        <div className="flex flex-col items-start gap-6 lg:pb-20">
-          <h2 className="text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
+        <Reveal className="flex flex-col items-start gap-6 lg:pb-20">
+          <h2 className="reveal text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
             Hiring for an IT team?
           </h2>
-          <p className="max-w-md text-lg text-white/85 text-pretty">
+          <p className="reveal max-w-md text-lg text-white/85 text-pretty [--delay:120ms]">
             Candidates apply with a profile: who they are, what they work with and a resume. Job
             posting for companies is coming soon.
           </p>
-          <Button asChild size="lg" className="text-neutral-900 bg-white shadow-none hover:bg-white/90">
-            <Link href="/pricing">See company plans</Link>
-          </Button>
-        </div>
+          <div className="reveal [--delay:240ms]">
+            <Button asChild size="lg" className="text-neutral-900 bg-white shadow-none hover:bg-white/90">
+              <Link href="/pricing">See company plans</Link>
+            </Button>
+          </div>
+        </Reveal>
 
-        <CandidateCard />
+        <Reveal className="self-end">
+          <CandidateCard />
+        </Reveal>
       </div>
     </section>
   );
@@ -37,7 +44,7 @@ function CandidateCard() {
   return (
     <figure
       aria-label="Example of a candidate profile"
-      className="self-end flex flex-col rounded-t-2xl bg-card text-foreground shadow-2xl"
+      className="reveal-[slide-up] flex flex-col rounded-t-2xl bg-card text-foreground shadow-2xl [--delay:200ms] [--duration:1.1s]"
     >
       <figcaption className="px-5 py-3 border-b text-sm text-muted-foreground">
         Example profile
@@ -86,7 +93,7 @@ function PixelField() {
       aria-hidden
       viewBox={`0 0 ${FIELD_COLUMNS} ${FIELD_ROWS}`}
       preserveAspectRatio="xMaxYMax slice"
-      className="absolute inset-x-0 bottom-0 -z-10 w-full h-1/2 fill-ribbon-end lg:h-full"
+      className="size-full fill-ribbon-end"
     >
       {Array.from({ length: FIELD_COLUMNS * FIELD_ROWS }, (_, index) => {
         const column = index % FIELD_COLUMNS;
@@ -101,6 +108,8 @@ function PixelField() {
             y={(row + 0.5 - Math.min(size, 0.8) / 2).toFixed(3)}
             width={Math.min(size, 0.8).toFixed(3)}
             height={Math.min(size, 0.8).toFixed(3)}
+            className="reveal-[pop] origin-center transform-fill"
+            style={{ '--delay': `${(column + row) * 18}ms` } as React.CSSProperties}
           />
         ) : undefined;
       })}
