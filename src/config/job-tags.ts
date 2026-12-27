@@ -1,6 +1,4 @@
-import { type JobTag } from '@/store/quick-filters';
-
-export const jobTags = [
+export const JOB_TAGS = [
   'Backend Developer',
   'Frontend Developer',
   'Data Scientist',
@@ -8,4 +6,6 @@ export const jobTags = [
   'Software Engineer',
   'Cloud Engineer',
   'DevOps Engineer'
-] satisfies JobTag[];
+] as const;
+
+export type JobTag = (typeof JOB_TAGS)[number];

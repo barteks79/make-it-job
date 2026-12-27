@@ -1,9 +1,27 @@
-import { posts } from '@/db/schema';
+import { companies, posts } from '@/db/schema';
+import { JOB_TAGS, type JobTag } from '@/config/job-tags';
+import slugify from 'slugify';
 import { io } from 'next/cache';
-import { inArray, isNull, gte, sql, lte, and, eq, or, desc, asc, type SQL } from 'drizzle-orm';
+import {
+  inArray,
+  isNull,
+  gte,
+  like,
+  sql,
+  lte,
+  and,
+  or,
+  desc,
+  asc,
+  type SQL,
+  type SQLWrapper
+} from 'drizzle-orm';
 import type { JobType, Experience, WorkType } from '@/types/job-post';
 
 export type Filters = {
+  search: string[];
+  location: string[];
+  positions: JobTag[];
   jobType: JobType[];
   workType: WorkType[];
   experience: Experience[];
@@ -12,7 +30,12 @@ export type Filters = {
   sort: 'relevance' | 'latest' | 'high-low' | 'low-high';
 };
 
-export type FilterSearchParams = Promise<{
+// Chosen job roles are kept in the address the same way as the sidebar filters
+type PositionParams = { [param: string]: string | string[] | undefined };
+
+type FilterParams = {
+  q?: string | string[];
+  location?: string | string[];
   ['full-time']?: string;
   ['part-time']?: string;
   internship?: string;
@@ -27,13 +50,29 @@ export type FilterSearchParams = Promise<{
   ['salary-min']?: string;
   ['salary-max']?: string;
   sort?: 'relevance' | 'latest' | 'high-low' | 'low-high';
-}>;
+};
 
-// If the filter array is empty, return a clause that is true
-export const arrayToClause = (
-  array: JobType[] | WorkType[] | Experience[],
-  column: typeof posts.jobType | typeof posts.workType | typeof posts.experience
-) => (array.length ? or(...array.map(v => eq(column, v))) : sql`1 = 1`);
+export type FilterSearchParams = Promise<FilterParams & PositionParams>;
+
+const MAX_SEARCH_LENGTH = 100;
+
+// "Kraków" and "krakow" become the same text, "ł" is the letter that has no accent to remove
+const toPlainText = (text: string) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('ł', 'l');
+
+const toPlainColumns = (...columns: SQLWrapper[]) =>
+  sql`replace(lower(regexp_replace(normalize(concat_ws(' ', ${sql.join(columns, sql`, `)}), NFD), '[\u0300-\u036f]', '', 'g')), 'ł', 'l')`;
+
+// Splits the typed text into words. An address can repeat a param, only the first value counts
+const getSearchWords = (param?: string | string[]) =>
+  toPlainText([param].flat()[0] ?? '')
+    .slice(0, MAX_SEARCH_LENGTH)
+    .split(/[\s,]+/)
+    .filter(Boolean);
+
+// Every word has to appear somewhere in the text. "%" and "_" are not wildcards here
+const containsWords = (text: SQL, words: string[]) =>
+  words.map(word => like(text, `%${word.replace(/[\\%_]/g, '\\$&')}%`));
 
 // Merges database counts with all possible filter values, showing 0 for options with no results.
 export const mergeAndSort = <T extends string>(
@@ -88,6 +127,31 @@ export const buildWhereClause = (
     conditions.push(gte(posts.createdAt, filters.postDate));
   }
 
+  if (filters.positions.length > 0) {
+    const position = toPlainColumns(posts.position);
+    conditions.push(or(...filters.positions.map(tag => like(position, `%${toPlainText(tag)}%`)))!);
+  }
+
+  if (filters.search.length > 0) {
+    // A subquery, because the counts in the sidebar are taken from the offers alone
+    const companyName = sql`(select ${companies.name} from ${companies} where ${companies.id} = ${posts.companyId})`;
+    const text = toPlainColumns(
+      posts.position,
+      companyName,
+      sql`array_to_string(${posts.tags}, ' ')`,
+      posts.experience,
+      posts.jobType,
+      posts.workType
+    );
+    conditions.push(...containsWords(text, filters.search));
+  }
+
+  // The work type is included, because remote offers may have no location
+  if (filters.location.length > 0) {
+    const text = toPlainColumns(posts.location, posts.workType);
+    conditions.push(...containsWords(text, filters.location));
+  }
+
   // Combine all conditions with AND
   return and(...conditions);
 };
@@ -134,7 +198,11 @@ export const getAppliedFilters = async (searchParams: FilterSearchParams): Promi
   if (params['mid']) experience.push('Mid');
   if (params['senior']) experience.push('Senior');
 
-  return { annualSalary, jobType, workType, experience, postDate, sort };
+  const search = getSearchWords(params['q']);
+  const location = getSearchWords(params['location']);
+  const positions = JOB_TAGS.filter(tag => params[slugify(tag, { lower: true })]);
+
+  return { search, location, positions, annualSalary, jobType, workType, experience, postDate, sort };
 };
 
 export const getSortClause = (sort: Filters['sort']): SQL => {

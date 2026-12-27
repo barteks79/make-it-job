@@ -1,17 +1,14 @@
 'use client';
 
 import { useOptimistic, startTransition } from 'react';
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { createFilterQuery } from '@/lib/utils';
+import { useFilterAddress } from '@/hooks/use-filter-address';
 
 export default function useOptimisticFilter<T extends string | boolean>(
 	paramName: string,
 	defaultValue: T,
 	{ scroll = true }: { scroll?: boolean } = {} // false keeps the scroll position
 ) {
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const { searchParams, setFilter } = useFilterAddress();
 
 	const [optimisticValue, setOptimisticValue] = useOptimistic<T, T>(
 		(searchParams.get(paramName) as T) ?? defaultValue,
@@ -21,17 +18,8 @@ export default function useOptimisticFilter<T extends string | boolean>(
 	function setValue(newValue: T) {
 		startTransition(() => setOptimisticValue(newValue));
 
-		const newUrl = createFilterQuery(
-			searchParams,
-			paramName,
-			typeof newValue === 'boolean'
-				? newValue
-					? 'true'
-					: undefined
-				: newValue
-		);
-
-		router.push(`${pathname}?${newUrl}`, { scroll });
+		const param = typeof newValue === 'string' ? newValue : newValue ? 'true' : undefined;
+		setFilter(paramName, param, { scroll });
 	}
 
 	return [optimisticValue, setValue] as const;

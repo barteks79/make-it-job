@@ -6,7 +6,6 @@ import { count, desc, sql } from 'drizzle-orm';
 import { mergeAndSort, buildWhereClause, type Filters } from '@/lib/filter';
 
 import { cacheLife, cacheTag } from 'next/cache';
-import { delay } from '@/lib/utils';
 
 const EXPERIENCE_VALUES = ['Junior', 'Mid', 'Senior'] as const;
 const JOB_TYPE_VALUES = ['Full time', 'Part-time', 'Freelance', 'Internship'] as const;
@@ -41,8 +40,6 @@ export async function getFilterCategories(currentFilters: Filters) {
     .where(experienceWhere)
     .groupBy(posts.experience)
     .orderBy(desc(sql`count(*)`));
-
-  await delay(2000);
 
   return {
     jobType: mergeAndSort(JOB_TYPE_VALUES, jobTypes),
