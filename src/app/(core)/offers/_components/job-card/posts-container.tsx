@@ -49,7 +49,7 @@ export async function PostsContainer({
           <SearchXIcon />
         </EmptyMedia>
         <EmptyTitle>No offers match these filters</EmptyTitle>
-        <EmptyDescription>Clear a filter or widen the salary range to see more.</EmptyDescription>
+        <EmptyDescription>Change the search, clear a filter or widen the salary range to see more.</EmptyDescription>
       </EmptyHeader>
     </Empty>
   );
