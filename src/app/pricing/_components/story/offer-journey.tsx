@@ -16,7 +16,7 @@ export function OfferJourney() {
     <section className="scene overflow-x-clip scroll-motion:h-[340svh] scroll-motion:-mt-[12svh]">
       <div className="flex flex-col justify-center gap-8 max-w-6xl mx-auto px-4 py-20 md:px-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-20 scroll-motion:sticky scroll-motion:top-0 scroll-motion:h-svh scroll-motion:pt-20 scroll-motion:pb-6">
         <div className="contents lg:flex lg:flex-col lg:gap-10">
-          <h2 className="scene-enter text-3xl md:text-5xl font-bold tracking-tighter text-balance">
+          <h2 className="scene-enter font-display text-3xl md:text-5xl font-medium tracking-[-0.035em] text-balance">
             From an offer to an answer
           </h2>
           <JourneySteps />

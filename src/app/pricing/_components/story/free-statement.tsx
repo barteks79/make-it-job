@@ -7,7 +7,7 @@ const WORD_COUNT = FREE_STATEMENT.join(' ').split(' ').length;
 export function FreeStatement() {
   return (
     <section className="max-w-6xl mx-auto px-4 md:px-10 py-24 md:py-40">
-      <p className="scene text-4xl md:text-7xl font-bold tracking-tighter [--phase:cover]">
+      <p className="scene font-display text-4xl md:text-7xl font-medium tracking-[-0.045em] [--phase:cover]">
         {FREE_STATEMENT.map((sentence, index) => {
           const wordsBefore = FREE_STATEMENT.slice(0, index).join(' ').split(' ').filter(Boolean);
 

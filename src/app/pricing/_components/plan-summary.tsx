@@ -31,7 +31,7 @@ export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) 
       </header>
 
       <p className="flex items-baseline gap-1.5">
-        <span className="text-4xl font-semibold tracking-tight tabular-nums">${plan.price}</span>
+        <span className="font-display text-4xl font-medium tracking-tight tabular-nums">${plan.price}</span>
         <span className="text-sm text-muted-foreground">per month</span>
       </p>
 

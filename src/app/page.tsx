@@ -4,7 +4,6 @@ import { getOfferSummaries } from '@/lib/post/get-offer-summaries';
 
 import { GeistMono } from 'geist/font/mono';
 import { GeistPixelSquare } from 'geist/font/pixel';
-import { Funnel_Display } from 'next/font/google';
 
 import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { Reveal } from '@/components/custom/reveal';
@@ -17,10 +16,7 @@ import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
 import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
 import { SignalRibbon } from './_components/signal-ribbon';
 
-const funnelDisplay = Funnel_Display({
-  variable: '--font-funnel-display',
-  subsets: ['latin']
-});
+import { funnelDisplay } from '@/config/fonts';
 
 export default function HomePage() {
   return (
