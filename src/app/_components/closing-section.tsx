@@ -16,7 +16,7 @@ export function ClosingSection() {
       </Reveal>
 
       <Reveal className="flex flex-col items-center gap-8">
-        <h2 className="reveal max-w-4xl text-5xl font-semibold tracking-[-0.045em] text-balance md:text-7xl">
+        <h2 className="reveal max-w-4xl font-display text-5xl font-medium tracking-[-0.04em] text-balance md:text-7xl">
           One profile for every application.
         </h2>
         <p className="reveal max-w-md text-lg text-muted-foreground text-pretty [--delay:120ms]">

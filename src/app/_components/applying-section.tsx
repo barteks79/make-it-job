@@ -10,7 +10,7 @@ export function ApplyingSection() {
       className="grid grid-cols-[minmax(0,1fr)] gap-12 max-w-7xl mx-auto px-4 py-20 scroll-mt-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-20"
     >
       <Reveal className="flex flex-col gap-10">
-        <h2 className="reveal text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
+        <h2 className="reveal font-display text-4xl font-medium tracking-[-0.035em] text-balance md:text-6xl">
           All your applications in one list.
         </h2>
 
