@@ -5,6 +5,7 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   NotFound,
   S3Client
 } from '@aws-sdk/client-s3';
@@ -71,6 +72,24 @@ export async function deleteFile(kind: UploadKind, key: string, userId: string) 
   } catch (error) {
     console.error(`Failed to delete a file from the storage: ${key}`, error);
   }
+}
+
+// Deletes everything the user has uploaded, also files that were never saved in the profile
+export async function deleteUserFiles(userId: string) {
+  const kinds = Object.keys(UPLOAD_RULES) as UploadKind[];
+
+  await Promise.all(
+    kinds.map(async kind => {
+      try {
+        const { Contents = [] } = await client.send(
+          new ListObjectsV2Command({ Bucket: UPLOAD_RULES[kind].bucket, Prefix: `${userId}/` })
+        );
+        await Promise.all(Contents.map(({ Key }) => (Key ? deleteFile(kind, Key, userId) : null)));
+      } catch (error) {
+        console.error(`Failed to list ${kind} files of a deleted user: ${userId}`, error);
+      }
+    })
+  );
 }
 
 export async function getDownloadUrl(kind: UploadKind, key: string, fileName: string) {

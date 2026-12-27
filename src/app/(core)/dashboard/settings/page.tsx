@@ -3,7 +3,8 @@ import { Suspense } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { FormSection, FormSections } from '../_components/form-section';
 import { AccountSections } from './_components/account-sections';
-import { AccountSectionsSkeleton } from './_components/skeletons';
+import { DeleteAccount } from './_components/delete-account';
+import { AccountSectionsSkeleton, DeleteAccountSkeleton } from './_components/skeletons';
 import { ThemePicker } from './_components/theme-picker';
 
 type SettingsPageProps = { searchParams: Promise<{ error?: string | string[] }> };
@@ -23,6 +24,12 @@ export default function SettingsPage({ searchParams }: SettingsPageProps) {
 
         <FormSection title="Appearance" description="Saved in this browser.">
           <ThemePicker />
+        </FormSection>
+
+        <FormSection title="Delete account" description="This cannot be undone.">
+          <Suspense fallback={<DeleteAccountSkeleton />}>
+            <DeleteAccount />
+          </Suspense>
         </FormSection>
       </FormSections>
 
