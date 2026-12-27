@@ -1,7 +1,9 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const storageUrl = process.env.AWS_ENDPOINT_URL_S3;
+import { env } from './src/env';
+
+const storageUrl = env.AWS_ENDPOINT_URL_S3;
 
 const nextConfig: NextConfig = {
   // public address of the storage, used to display files from public buckets

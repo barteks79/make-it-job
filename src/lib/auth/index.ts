@@ -3,6 +3,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
 
+import { env } from '@/env';
 import { db } from '@/db';
 import { deleteUserFiles } from '@/lib/storage';
 import { users, accounts, verifications, sessions } from '@/db/schema';
@@ -16,8 +17,8 @@ const providerImageSchema = z
 
 export const auth = betterAuth({
   // secrets
-  secret: process.env.BETTER_AUTH_SECRET as string,
-  baseURL: process.env.BETTER_AUTH_URL as string,
+  secret: env.BETTER_AUTH_SECRET,
+  baseURL: env.BETTER_AUTH_URL,
   // db config
   database: drizzleAdapter(db, {
     provider: 'pg',
@@ -66,8 +67,8 @@ export const auth = betterAuth({
   // social providers config
   socialProviders: {
     google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      clientId: env.GOOGLE_CLIENT_ID ?? '',
+      clientSecret: env.GOOGLE_CLIENT_SECRET ?? '',
       prompt: 'select_account consent',
       accessType: 'offline',
       mapProfileToUser: profile => ({
@@ -79,8 +80,8 @@ export const auth = betterAuth({
       })
     },
     github: {
-      clientId: process.env.GITHUB_CLIENT_ID as string,
-      clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
+      clientId: env.GITHUB_CLIENT_ID ?? '',
+      clientSecret: env.GITHUB_CLIENT_SECRET ?? '',
       // Better Auth reads the name, the email and whether it is verified from the GitHub API
       mapProfileToUser: profile => ({
         image: undefined,

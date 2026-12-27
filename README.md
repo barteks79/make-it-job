@@ -96,7 +96,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
      
      ```
 
-  3. Set up variables in `.env` file
+  3. Copy `.env.example` to `.env.development.local` and fill it in
 
      ```env
 
@@ -105,7 +105,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
      POSTGRES_PASSWORD=password
      POSTGRES_DB=make-it-job
 
-     # Storage (Neon Console > "dev" branch > Connect > Storage)
+     # Storage, optional: needed to upload files (Neon Console > "dev" branch > Connect > Storage)
      AWS_ENDPOINT_URL_S3=
      AWS_REGION=
      AWS_ACCESS_KEY_ID=
@@ -115,7 +115,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
      BETTER_AUTH_SECRET=
      BETTER_AUTH_URL=http://localhost:3000
 
-     # OAuth
+     # OAuth, optional: needed to sign in with Google and GitHub
      GOOGLE_CLIENT_ID=
      GOOGLE_CLIENT_SECRET=
      GITHUB_CLIENT_ID=
@@ -152,8 +152,13 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
 
 #### Database and file storage
 
+  - Variables are described and checked in `src/env.ts`, so the app does not start when a required one is missing or wrong.
+    In server code use `env` from `@/env` instead of `process.env`.
+  - `npm run dev`, `npm run db:migrate`, `npm run db:seed` and Docker read `.env.development.local`.
+  - `npm run build` and `npm start` read `.env.production.local`, so on your computer they also use the production database.
+    To migrate that database, run `NODE_ENV=production npm run db:migrate`. Sample data never goes there.
   - The online version uses [Neon](https://neon.com): Postgres and Object Storage from the `production` branch.
-    Set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
+    In `.env.production.local` set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
   - Local development uses Postgres from Docker and files from the `dev` branch in Neon, so they never mix with the online version.
   - Both branches have two buckets: `avatars` (public) and `resumes` (private).
   - The sample offers have no owner who could answer. To try out the inbox, apply to a few of them and run `npm run db:seed:messages`,

@@ -12,13 +12,21 @@ import {
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
+import { env } from '@/env';
 import { UPLOAD_RULES, type UploadKind } from '@/config/uploads';
 
 const UPLOAD_URL_LIFETIME = 5 * 60; // in seconds
 const DOWNLOAD_URL_LIFETIME = 5 * 60; // in seconds
 
-// Endpoint, region and keys come from the AWS_* environment variables
+const { AWS_ENDPOINT_URL_S3, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } = env;
+
 const client = new S3Client({
+  endpoint: AWS_ENDPOINT_URL_S3,
+  region: AWS_REGION,
+  credentials:
+    AWS_ACCESS_KEY_ID && AWS_SECRET_ACCESS_KEY
+      ? { accessKeyId: AWS_ACCESS_KEY_ID, secretAccessKey: AWS_SECRET_ACCESS_KEY }
+      : undefined,
   forcePathStyle: true, // the only addressing style supported by Neon
   requestChecksumCalculation: 'WHEN_REQUIRED'
 });
