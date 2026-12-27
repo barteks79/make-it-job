@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 import { PlusIcon, XIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -22,6 +23,7 @@ export function TagsInput({
   suggestionsLabel,
   ...inputProps
 }: TagsInputProps) {
+  const t = useTranslations('Common');
   const [typedTag, setTypedTag] = useState('');
 
   const unusedSuggestions = suggestions.filter(name => !hasTag(tags, name));
@@ -56,7 +58,7 @@ export function TagsInput({
             size="sm"
             className="absolute right-1.5 top-1.5 h-6"
           >
-            Add
+            {t('add')}
           </Button>
         ) : undefined}
       </div>
@@ -72,7 +74,7 @@ export function TagsInput({
               <button
                 onClick={() => onTagsChange(tags.filter(item => item !== name))}
                 type="button"
-                aria-label={`Remove ${name}`}
+                aria-label={t('removeTag', { name })}
                 className="grid place-items-center size-5 shrink-0 rounded-full text-muted-foreground outline-none transition-colors cursor-pointer hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <XIcon aria-hidden="true" className="size-3" />
@@ -89,7 +91,7 @@ export function TagsInput({
               <button
                 onClick={() => onTagsChange(addTag(tags, name, maxTags))}
                 type="button"
-                aria-label={`Add ${name}`}
+                aria-label={t('addTag', { name })}
                 className="flex items-center gap-1 h-7 px-2.5 rounded-full border border-dashed border-input text-sm text-muted-foreground outline-none transition-colors cursor-pointer hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <PlusIcon aria-hidden="true" className="size-3" />

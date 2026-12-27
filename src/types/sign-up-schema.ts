@@ -1,16 +1,17 @@
 import { z } from 'zod';
-import { PASSWORD_LENGTH, PASSWORD_LENGTH_ERRORS } from '@/config/auth';
+import { PASSWORD_LENGTH } from '@/config/auth';
+import { errorMessage } from '@/lib/error-message';
 
 export const SignUpSchema = z
   .object({
-    email: z.email('Enter a valid email address.'),
+    email: z.email(errorMessage('invalidEmail')),
     password: z
       .string()
-      .min(PASSWORD_LENGTH.min, PASSWORD_LENGTH_ERRORS.min)
-      .max(PASSWORD_LENGTH.max, PASSWORD_LENGTH_ERRORS.max),
-    confirmPassword: z.string().min(1, 'Please confirm your password.')
+      .min(PASSWORD_LENGTH.min, errorMessage('passwordTooShort', PASSWORD_LENGTH.min))
+      .max(PASSWORD_LENGTH.max, errorMessage('passwordTooLong', PASSWORD_LENGTH.max)),
+    confirmPassword: z.string().min(1, errorMessage('confirmPasswordRequired'))
   })
   .refine(data => data.password === data.confirmPassword, {
-    message: 'Passwords do not match.',
+    message: errorMessage('passwordsDiffer'),
     path: ['confirmPassword']
   });

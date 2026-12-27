@@ -4,5 +4,5 @@ import { Funnel_Display } from 'next/font/google';
 // element, then `font-display` works inside
 export const funnelDisplay = Funnel_Display({
   variable: '--font-funnel-display',
-  subsets: ['latin']
+  subsets: ['latin', 'latin-ext'] // Polish letters are in the second one
 });

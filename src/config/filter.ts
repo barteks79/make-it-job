@@ -46,5 +46,15 @@ export const fallbackCategories = {
       type: 'Senior',
       count: 0
     }
+  ],
+  language: [
+    {
+      type: 'en',
+      count: 0
+    },
+    {
+      type: 'pl',
+      count: 0
+    }
   ]
 } satisfies Awaited<FilterCategoriesT>;

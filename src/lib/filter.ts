@@ -1,5 +1,7 @@
 import { companies, posts } from '@/db/schema';
 import { JOB_TAGS, type JobTag } from '@/config/job-tags';
+import { JOB_TYPE_WORDS, WORK_TYPE_WORDS } from '@/config/search-words';
+import { routing, type AppLocale } from '@/i18n/routing';
 import slugify from 'slugify';
 import { io } from 'next/cache';
 import {
@@ -25,6 +27,7 @@ export type Filters = {
   jobType: JobType[];
   workType: WorkType[];
   experience: Experience[];
+  languages: AppLocale[];
   annualSalary?: { min?: number; max?: number };
   postDate: Date | null;
   sort: 'relevance' | 'latest' | 'high-low' | 'low-high';
@@ -46,6 +49,8 @@ type FilterParams = {
   junior?: string;
   mid?: string;
   senior?: string;
+  ['lang-en']?: string;
+  ['lang-pl']?: string;
   date?: string;
   ['salary-min']?: string;
   ['salary-max']?: string;
@@ -74,6 +79,18 @@ const getSearchWords = (param?: string | string[]) =>
 const containsWords = (text: SQL, words: string[]) =>
   words.map(word => like(text, `%${word.replace(/[\\%_]/g, '\\$&')}%`));
 
+const translatedPosition = sql`${posts.translation}->>'position'`;
+
+// An offer in two languages belongs to both of them
+export const isWrittenIn = (language: AppLocale) =>
+  sql`(${posts.language} = ${language} or ${posts.translation}->>'language' = ${language})`;
+
+const toPolishWords = (column: SQLWrapper, words: Readonly<Partial<Record<string, string>>>) =>
+  sql`case ${column}::text ${sql.join(
+    Object.entries(words).map(([value, text]) => sql`when ${value} then ${text}`),
+    sql` `
+  )} end`;
+
 // Merges database counts with all possible filter values, showing 0 for options with no results.
 export const mergeAndSort = <T extends string>(
   allValues: readonly T[],
@@ -96,7 +113,7 @@ export const mergeAndSort = <T extends string>(
 // Dynamically constructs a SQL WHERE clause from active filters, optionally excluding a category.
 export const buildWhereClause = (
   filters: Filters,
-  options?: { exclude?: 'jobType' | 'workType' | 'experience' }
+  options?: { exclude?: 'jobType' | 'workType' | 'experience' | 'language' }
 ): SQL | undefined => {
   const conditions: SQL[] = [isNull(posts.closedAt)];
 
@@ -115,6 +132,10 @@ export const buildWhereClause = (
     conditions.push(inArray(posts.experience, filters.experience));
   }
 
+  if (options?.exclude !== 'language' && filters.languages.length > 0) {
+    conditions.push(or(...filters.languages.map(isWrittenIn))!);
+  }
+
   if (filters.annualSalary?.min) {
     conditions.push(gte(posts.salary, filters.annualSalary.min));
   }
@@ -128,7 +149,7 @@ export const buildWhereClause = (
   }
 
   if (filters.positions.length > 0) {
-    const position = toPlainColumns(posts.position);
+    const position = toPlainColumns(posts.position, translatedPosition);
     conditions.push(or(...filters.positions.map(tag => like(position, `%${toPlainText(tag)}%`)))!);
   }
 
@@ -137,18 +158,25 @@ export const buildWhereClause = (
     const companyName = sql`(select ${companies.name} from ${companies} where ${companies.id} = ${posts.companyId})`;
     const text = toPlainColumns(
       posts.position,
+      translatedPosition,
       companyName,
       sql`array_to_string(${posts.tags}, ' ')`,
       posts.experience,
       posts.jobType,
-      posts.workType
+      posts.workType,
+      toPolishWords(posts.jobType, JOB_TYPE_WORDS),
+      toPolishWords(posts.workType, WORK_TYPE_WORDS)
     );
     conditions.push(...containsWords(text, filters.search));
   }
 
   // The work type is included, because remote offers may have no location
   if (filters.location.length > 0) {
-    const text = toPlainColumns(posts.location, posts.workType);
+    const text = toPlainColumns(
+      posts.location,
+      posts.workType,
+      toPolishWords(posts.workType, WORK_TYPE_WORDS)
+    );
     conditions.push(...containsWords(text, filters.location));
   }
 
@@ -198,11 +226,24 @@ export const getAppliedFilters = async (searchParams: FilterSearchParams): Promi
   if (params['mid']) experience.push('Mid');
   if (params['senior']) experience.push('Senior');
 
+  const languages = routing.locales.filter(language => params[`lang-${language}`]);
+
   const search = getSearchWords(params['q']);
   const location = getSearchWords(params['location']);
   const positions = JOB_TAGS.filter(tag => params[slugify(tag, { lower: true })]);
 
-  return { search, location, positions, annualSalary, jobType, workType, experience, postDate, sort };
+  return {
+    search,
+    location,
+    positions,
+    annualSalary,
+    jobType,
+    workType,
+    experience,
+    languages,
+    postDate,
+    sort
+  };
 };
 
 export const getSortClause = (sort: Filters['sort']): SQL => {

@@ -12,15 +12,22 @@ import {
   users
 } from '@/db/schema';
 import { and, asc, eq } from 'drizzle-orm';
+import { selectPosition } from '@/lib/post/localize-post';
+import { routing, type AppLocale } from '@/i18n/routing';
 
 type ApplicantOptions = {
   applicationId: string;
   userId: string; // owner of the offer
+  locale?: AppLocale; // of the position
 };
 
 // Finds only people who applied to an offer of this user. Shows what the candidate sees in the
 // "Preview for employers" on the profile page, so without the e-mail address
-export async function getApplicant({ applicationId, userId }: ApplicantOptions) {
+export async function getApplicant({
+  applicationId,
+  userId,
+  locale = routing.defaultLocale
+}: ApplicantOptions) {
   if (!z.uuid().safeParse(applicationId).success) return undefined;
 
   const [applicant] = await db
@@ -28,7 +35,7 @@ export async function getApplicant({ applicationId, userId }: ApplicantOptions) 
       applicationId: applications.id,
       status: applications.status,
       appliedAt: applications.createdAt,
-      post: { id: posts.id, position: posts.position },
+      post: { id: posts.id, position: selectPosition(locale) },
       companyName: companies.name,
       candidate: {
         id: users.id,

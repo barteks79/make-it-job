@@ -112,23 +112,10 @@ export const CAROUSEL_OFFERS: Readonly<DemoOffer[]> = [
 ];
 
 // The stages of "From an offer to an answer"
-export const JOURNEY_STEPS = [
-  {
-    title: 'Find an offer that fits',
-    description: 'Filter by salary, experience and work type until only the right offers are left.'
-  },
-  {
-    title: 'Apply with one profile',
-    description: 'Add your bio, skills and resume once, then apply to as many offers as you like.'
-  },
-  {
-    title: 'Follow every answer',
-    description: 'See in one list which applications are pending, accepted or rejected.'
-  }
-] as const;
+export const JOURNEY_STEPS = ['find', 'apply', 'follow'] as const; // keys of the translations
 
 // Only the frontend offer from DEMO_OFFERS fits all of them
-export const DEMO_FILTERS: Readonly<string[]> = ['Frontend', 'Remote', '$90k+'];
+export const DEMO_FILTERS = ['frontend', 'remote', 'salary'] as const;
 
 export const DEMO_SKILLS: Readonly<string[]> = ['React', 'TypeScript', 'Next.js', 'CSS'];
 
@@ -154,11 +141,4 @@ export const DEMO_APPLICATIONS: Readonly<{ offer: DemoOffer; status: Application
     },
     status: 'Rejected'
   }
-];
-
-export const FREE_STATEMENT: Readonly<string[]> = [
-  'Applying is free.',
-  'Tracking is free.',
-  'Your profile is free.',
-  'Pay only when you want more.'
 ];

@@ -32,7 +32,12 @@ export function countDaysAgo(date: Date) {
   return i;
 }
 
-export const createDateString = (dateString: Date) => {
-  const date = new Date(dateString);
-  return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
-};
+// A key from "Dates" in the translations, with the number that goes into the text
+export function getRelativeDay(daysAgo: number) {
+  if (daysAgo < 0) return { key: 'upcoming', count: 0 } as const;
+  if (daysAgo === 0) return { key: 'today', count: 0 } as const;
+  if (daysAgo < 7) return { key: 'daysAgo', count: daysAgo } as const;
+  if (daysAgo <= 30) return { key: 'weeksAgo', count: Math.floor(daysAgo / 7) } as const;
+
+  return { key: 'monthAgo', count: 0 } as const;
+}

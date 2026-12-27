@@ -1,13 +1,16 @@
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 import { Reveal } from './reveal';
 import { Spotlight } from './spotlight';
 import { SpotlightWordmark } from './spotlight-wordmark';
 
-import { FOOTER_SECTIONS, LEGAL_LINKS } from '@/config/footer';
+import { FOOTER_SECTIONS, LEGAL_LINKS, type FooterLinkT } from '@/config/footer';
 
 // Closes the landing and the pricing page
 export function SiteFooter() {
+  const t = useTranslations('Footer');
+
   return (
     <footer className="px-3 pt-12 md:px-6">
       <Reveal className="relative isolate max-w-7xl mx-auto overflow-clip rounded-t-3xl bg-card shadow-raised">
@@ -18,19 +21,17 @@ export function SiteFooter() {
             <Link href="/" className="font-flavors text-2xl tracking-wider uppercase">
               MakeITJob
             </Link>
-            <p className="max-w-64 text-muted-foreground text-pretty">
-              Job offers for people who build software, with the salary on every one.
-            </p>
+            <p className="max-w-64 text-muted-foreground text-pretty">{t('about')}</p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-            {FOOTER_SECTIONS.map(({ title, links }, index) => (
+          <nav aria-label={t('label')} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+            {FOOTER_SECTIONS.map(({ id, links }, index) => (
               <section
-                key={title}
+                key={id}
                 className="reveal flex flex-col gap-4 text-sm"
                 style={{ '--delay': `${(index + 1) * 80}ms` } as React.CSSProperties}
               >
-                <h2 className="font-medium">{title}</h2>
+                <h2 className="font-medium">{t(`sections.${id}`)}</h2>
                 <ul className="flex flex-col gap-3">
                   {links.map(link => (
                     <li key={link.href}>
@@ -60,7 +61,9 @@ export function SiteFooter() {
   );
 }
 
-function FooterLink({ label, href }: { label: string; href: string }) {
+function FooterLink({ id, href }: FooterLinkT) {
+  const t = useTranslations('Footer');
+
   return (
     // Not loaded ahead, because some of the pages don't exist yet
     <Link
@@ -68,7 +71,7 @@ function FooterLink({ label, href }: { label: string; href: string }) {
       prefetch={false}
       className="rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-      {label}
+      {t(`links.${id}`)}
     </Link>
   );
 }

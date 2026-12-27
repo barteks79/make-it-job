@@ -1,16 +1,19 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { authClient } from '@/lib/auth/client';
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 
 import MainNavigation from './main-navigation';
 import NavProfileDropdown from './nav-profile-dropdown';
 import MobileNav from './mobile-nav';
+import { LanguageSwitch } from './language-switch';
 
 export default function Navigation() {
+  const t = useTranslations('Navigation');
   const { data: auth } = authClient.useSession();
 
   return (
@@ -28,10 +31,12 @@ export default function Navigation() {
       </div>
 
       <div className="flex items-center gap-2 md:gap-3">
+        <LanguageSwitch className="hidden md:flex" />
+
         {auth ? (
           <>
             <Button asChild className="size-8" variant="outline" size="icon">
-              <Link href="/dashboard/new-offer" aria-label="New offer">
+              <Link href="/dashboard/new-offer" aria-label={t('newOffer')}>
                 <Plus />
               </Link>
             </Button>
@@ -40,7 +45,7 @@ export default function Navigation() {
           </>
         ) : (
           <Button asChild variant="outline" size="sm">
-            <Link href="/sign-in">Sign In</Link>
+            <Link href="/sign-in">{t('signIn')}</Link>
           </Button>
         )}
       </div>

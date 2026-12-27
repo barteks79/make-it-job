@@ -1,8 +1,9 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { authClient } from '@/lib/auth/client';
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import {
   NavigationMenu,
@@ -26,6 +27,7 @@ import {
 import type { ComponentType, SVGProps } from 'react';
 
 export default function MainNavigation() {
+  const t = useTranslations('Navigation');
   const { data: auth, isPending } = authClient.useSession();
 
   return (
@@ -33,44 +35,44 @@ export default function MainNavigation() {
       <NavigationMenuList className="gap-1">
         {isPending ? (
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Dashboard</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t('dashboard')}</NavigationMenuTrigger>
           </NavigationMenuItem>
         ) : auth ? (
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Dashboard</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t('dashboard')}</NavigationMenuTrigger>
 
             <NavigationMenuContent>
               <ul className="grid grid-cols-2 gap-1 w-[450px]">
-                <ListItem title="Profile" href="/dashboard/profile" icon={User}>
-                  Customize your public profile visible to employers.
+                <ListItem title={t('profile')} href="/dashboard/profile" icon={User}>
+                  {t('menu.profile')}
                 </ListItem>
 
-                <ListItem title="Settings" href="/dashboard/settings" icon={Settings}>
-                  Update your account and appearance settings.
+                <ListItem title={t('settings')} href="/dashboard/settings" icon={Settings}>
+                  {t('menu.settings')}
                 </ListItem>
 
-                <ListItem title="Inbox" href="/dashboard/inbox" icon={Inbox}>
-                  Read and answer messages from companies.
+                <ListItem title={t('inbox')} href="/dashboard/inbox" icon={Inbox}>
+                  {t('menu.inbox')}
                 </ListItem>
 
                 <ListItem
-                  title="Applications"
+                  title={t('applications')}
                   href="/dashboard/applications"
                   icon={BriefcaseBusiness}
                 >
-                  Track your job applications and their status.
+                  {t('menu.applications')}
                 </ListItem>
 
-                <ListItem title="My offers" href="/dashboard/my-offers" icon={ClipboardList}>
-                  See statistics of your offers and who applied.
+                <ListItem title={t('myOffers')} href="/dashboard/my-offers" icon={ClipboardList}>
+                  {t('menu.myOffers')}
                 </ListItem>
 
-                <ListItem title="New offer" href="/dashboard/new-offer" icon={Plus}>
-                  Post a job offer of your company.
+                <ListItem title={t('newOffer')} href="/dashboard/new-offer" icon={Plus}>
+                  {t('menu.newOffer')}
                 </ListItem>
 
-                <ListItem title="Usage" href="/dashboard/usage" icon={ChartNoAxesColumn}>
-                  See your plan and how much of it you have used.
+                <ListItem title={t('usage')} href="/dashboard/usage" icon={ChartNoAxesColumn}>
+                  {t('menu.usage')}
                 </ListItem>
               </ul>
             </NavigationMenuContent>
@@ -78,31 +80,33 @@ export default function MainNavigation() {
         ) : undefined}
 
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Offers</NavigationMenuTrigger>
+          <NavigationMenuTrigger>{t('offers')}</NavigationMenuTrigger>
 
           <NavigationMenuContent>
             <ul className="grid grid-cols-2 gap-1 w-[450px]">
               <li className="row-span-3">
-                <NavigationMenuLink className="grid place-items-center h-full" href="/offers">
-                  <div className="flex flex-col gap-1 text-center">
-                    <span className="text-base leading-none font-medium">All Offers</span>
-                    <p className="text-muted-foreground text-sm leading-snug">
-                      Surf all available offers and adjust filters with your preferences.
-                    </p>
-                  </div>
+                <NavigationMenuLink asChild className="grid place-items-center h-full">
+                  <Link href="/offers">
+                    <div className="flex flex-col gap-1 text-center">
+                      <span className="text-base leading-none font-medium">{t('allOffers')}</span>
+                      <p className="text-muted-foreground text-sm leading-snug">
+                        {t('menu.allOffers')}
+                      </p>
+                    </div>
+                  </Link>
                 </NavigationMenuLink>
               </li>
 
-              <ListItem title="Web Development" href="/dashboard/profile">
-                Building and maintaining web applications.
+              <ListItem title={t('menu.webTitle')} href="/dashboard/profile">
+                {t('menu.web')}
               </ListItem>
 
-              <ListItem title="Graphics Design" href="/dashboard/settings">
-                Creating visual content and user experiences design.
+              <ListItem title={t('menu.designTitle')} href="/dashboard/settings">
+                {t('menu.design')}
               </ListItem>
 
-              <ListItem title="Cyber Security" href="/dashboard/inbox">
-                Protecting systems, networks, and data from cyber attacks.
+              <ListItem title={t('menu.securityTitle')} href="/dashboard/inbox">
+                {t('menu.security')}
               </ListItem>
             </ul>
           </NavigationMenuContent>
@@ -111,20 +115,20 @@ export default function MainNavigation() {
         {isPending ? (
           <NavigationMenuItem>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Bookmarks
+              {t('bookmarks')}
             </NavigationMenuLink>
           </NavigationMenuItem>
         ) : auth ? (
           <NavigationMenuItem>
             <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-              <Link href="/bookmarks">Bookmarks</Link>
+              <Link href="/bookmarks">{t('bookmarks')}</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
         ) : undefined}
 
         <NavigationMenuItem>
           <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link href="/pricing">Pricing</Link>
+            <Link href="/pricing">{t('pricing')}</Link>
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>

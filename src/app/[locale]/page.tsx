@@ -1,0 +1,95 @@
+import { Suspense } from 'react';
+import { io } from 'next/cache';
+import { useTranslations } from 'next-intl';
+import { getOfferSummaries } from '@/lib/post/get-offer-summaries';
+
+import { GeistMono } from 'geist/font/mono';
+import { GeistPixelSquare } from 'geist/font/pixel';
+
+import { FloatingNavigation } from '@/components/custom/floating-navigation';
+import { Reveal } from '@/components/custom/reveal';
+import { SiteFooter } from '@/components/custom/site-footer';
+import { ApplyingSection } from './_components/applying-section';
+import { ClosingSection } from './_components/closing-section';
+import { CompaniesSection } from './_components/companies-section';
+import { HeroHeading } from './_components/hero-heading';
+import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
+import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
+import { SignalRibbon } from './_components/signal-ribbon';
+
+import { funnelDisplay } from '@/config/fonts';
+import { getLocale } from 'next-intl/server';
+
+export default function HomePage() {
+  const t = useTranslations('Landing');
+
+  return (
+    // The body does not scroll, so this element does
+    <div
+      className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable} ${funnelDisplay.variable}`}
+    >
+      <FloatingNavigation />
+
+      <main>
+        <section className="relative isolate -mt-20 pt-36 pb-24 md:pt-40 md:pb-32">
+          <Reveal className="absolute inset-x-0 top-0 -z-10 h-240">
+            <SignalRibbon
+              shape="hero"
+              className="reveal-[unroll] absolute inset-0 [--clip:inset(0_0_100%_0)] [--duration:2.2s]"
+            />
+          </Reveal>
+
+          <div className="flex flex-col gap-10 max-w-7xl mx-auto px-4 md:gap-14 md:px-8">
+            <header className="flex flex-col gap-8">
+              <HeroHeading />
+              <p className="arrive max-w-md text-lg text-muted-foreground text-pretty [--delay:450ms]">
+                {t('hero.text')}
+              </p>
+            </header>
+
+            <div className="arrive [--delay:600ms]">
+              <Suspense fallback={<JobFinderSkeleton />}>
+                <Finder />
+              </Suspense>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="salaries"
+          className="flex flex-col gap-12 max-w-7xl mx-auto px-4 py-20 scroll-mt-16 md:gap-16 md:px-8 md:py-24"
+        >
+          <Reveal className="grid gap-5 lg:grid-cols-2 lg:items-end">
+            <h2 className="reveal font-display text-4xl font-medium tracking-[-0.035em] text-balance md:text-6xl">
+              {t('salaries.title')}
+            </h2>
+            <p className="reveal max-w-md text-lg text-muted-foreground text-pretty [--delay:120ms] lg:justify-self-end">
+              {t('salaries.text')}
+            </p>
+          </Reveal>
+
+          <Suspense fallback={<SalaryScaleSkeleton />}>
+            <Salaries />
+          </Suspense>
+        </section>
+
+        <ApplyingSection />
+        <CompaniesSection />
+        <ClosingSection />
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
+
+// The offers are read on request, so the app can be built without a database
+async function Finder() {
+  await io();
+  return <JobFinder offers={await getOfferSummaries(await getLocale())} />;
+}
+
+async function Salaries() {
+  await io();
+  return <SalaryScale offers={await getOfferSummaries(await getLocale())} />;
+}

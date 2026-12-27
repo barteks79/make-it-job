@@ -1,18 +1,24 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { authClient } from '@/lib/auth/client';
 
 import { Drawer, DrawerContent, DrawerTrigger, DrawerTitle } from '@/components/ui/drawer';
 import { MenuIcon } from 'lucide-react';
 import NavItem from './nav-item';
+import { LanguageSwitch } from './language-switch';
 
 export default function MobileNav() {
+  const t = useTranslations('Navigation');
   const { data: auth } = authClient.useSession();
 
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <button className="grid place-content-center size-8 cursor-pointer">
+        <button
+          aria-label={t('openMenu')}
+          className="grid place-content-center size-8 cursor-pointer"
+        >
           <MenuIcon />
         </button>
       </DrawerTrigger>
@@ -20,71 +26,73 @@ export default function MobileNav() {
       <DrawerContent className="flex flex-col gap-5 px-6 pb-4">
         <div className="flex flex-col gap-3">
           <NavItem className="text-xl" href="/">
-            Home
+            {t('home')}
           </NavItem>
 
           <NavItem className="text-xl" href="/offers">
-            Offers
+            {t('offers')}
           </NavItem>
 
           {auth ? (
             <NavItem className="text-xl" href="/bookmarks">
-              Bookmarks
+              {t('bookmarks')}
             </NavItem>
           ) : undefined}
 
           <NavItem className="text-xl" href="/pricing">
-            Pricing
+            {t('pricing')}
           </NavItem>
         </div>
 
         <div className="flex flex-col gap-3">
           {auth ? (
             <>
-              <DrawerTitle className="text-2xl">Dashboard</DrawerTitle>
+              <DrawerTitle className="text-2xl">{t('dashboard')}</DrawerTitle>
 
               <NavItem className="text-xl" href="/dashboard/applications">
-                Applications
+                {t('applications')}
               </NavItem>
 
               <NavItem className="text-xl" href="/dashboard/inbox">
-                Inbox
+                {t('inbox')}
               </NavItem>
 
               <NavItem className="text-xl" href="/dashboard/my-offers">
-                My offers
+                {t('myOffers')}
               </NavItem>
 
               <NavItem className="text-xl" href="/dashboard/new-offer">
-                New offer
+                {t('newOffer')}
               </NavItem>
 
               <NavItem className="text-xl" href="/dashboard/profile">
-                Profile
+                {t('profile')}
               </NavItem>
 
               <NavItem className="text-xl" href="/dashboard/usage">
-                Usage
+                {t('usage')}
               </NavItem>
 
               <NavItem className="text-xl" href="/dashboard/settings">
-                Settings
+                {t('settings')}
               </NavItem>
             </>
           ) : (
             <>
-              <DrawerTitle className="text-2xl">Authenticate</DrawerTitle>
+              <DrawerTitle className="text-2xl">{t('account')}</DrawerTitle>
 
               <NavItem className="text-xl" href="/sign-in">
-                Login
+                {t('signIn')}
               </NavItem>
 
               <NavItem className="text-xl" href="/sign-up">
-                Sign Up
+                {t('signUp')}
               </NavItem>
             </>
           )}
         </div>
+
+        <LanguageSwitch variant="full" />
       </DrawerContent>
     </Drawer>
   );

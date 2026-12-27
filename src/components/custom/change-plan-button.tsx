@@ -2,7 +2,9 @@
 
 import { useState, useTransition } from 'react';
 import { changePlan } from '@/lib/plan/change-plan';
-import { unstable_rethrow, usePathname, useRouter } from 'next/navigation';
+import { unstable_rethrow } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { toast } from 'sonner';
 
 import {
@@ -20,6 +22,8 @@ import { CheckIcon, MinusIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { getAddedFeatures, type Plan } from '@/config/pricing';
+import { errorMessage } from '@/lib/error-message';
+import { useErrorMessage } from '@/hooks/use-error-message';
 
 const NEW_OFFER_PAGE = '/dashboard/new-offer';
 
@@ -29,6 +33,8 @@ type ChangePlanButtonProps = { plan: Plan; currentPlan: Plan } & Pick<
 >;
 
 export function ChangePlanButton({ plan, currentPlan, children, ...props }: ChangePlanButtonProps) {
+  const t = useTranslations('Plans');
+  const getMessage = useErrorMessage();
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -44,19 +50,19 @@ export function ChangePlanButton({ plan, currentPlan, children, ...props }: Chan
       try {
         const { error } = await changePlan(plan.id);
         if (error) {
-          toast.error(error);
+          toast.error(getMessage(error));
           return;
         }
 
-        toast.success(`You are on the ${plan.name} plan now`, {
+        toast.success(t('change.done', { plan: plan.name }), {
           action:
             isUpgrade && pathname !== NEW_OFFER_PAGE
-              ? { label: 'New offer', onClick: () => router.push(NEW_OFFER_PAGE) }
+              ? { label: t('change.newOffer'), onClick: () => router.push(NEW_OFFER_PAGE) }
               : undefined
         });
       } catch (error) {
         unstable_rethrow(error);
-        toast.error('Your plan was not changed. Please try again.');
+        toast.error(getMessage(errorMessage('planNotChanged')));
       }
 
       // Closes together with the page showing the new plan
@@ -73,22 +79,22 @@ export function ChangePlanButton({ plan, currentPlan, children, ...props }: Chan
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {isUpgrade ? `Upgrade to ${plan.name}` : `Switch to ${plan.name}`}
+            {isUpgrade
+              ? t('change.upgrade', { plan: plan.name })
+              : t('change.switch', { plan: plan.name })}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {isUpgrade
-              ? `$${plan.price} per month. Your new limit works right away.`
-              : 'Your offers stay online. You will lose:'}
+            {isUpgrade ? t('change.price', { price: plan.price }) : t('change.loss')}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
         <ul className="flex flex-col rounded-lg shadow-raised divide-y divide-border text-sm">
-          {features.map(({ label, values }) => {
+          {features.map(({ id, values }) => {
             const value = values[isUpgrade ? plan.id : currentPlan.id];
             const Icon = isUpgrade ? CheckIcon : MinusIcon;
 
             return (
-              <li key={label} className="flex items-center gap-2.5 px-3.5 py-2.5">
+              <li key={id} className="flex items-center gap-2.5 px-3.5 py-2.5">
                 <Icon
                   aria-hidden
                   className={
@@ -97,20 +103,22 @@ export function ChangePlanButton({ plan, currentPlan, children, ...props }: Chan
                       : 'size-4 text-muted-foreground'
                   }
                 />
-                <span className="flex-1">{label}</span>
-                {typeof value === 'string' ? (
-                  <span className="font-medium tabular-nums">{value}</span>
+                <span className="flex-1">{t(`features.${id}`)}</span>
+                {typeof value === 'object' ? (
+                  <span className="font-medium tabular-nums">
+                    {t(`limits.${value.key}`, 'count' in value ? { count: value.count } : {})}
+                  </span>
                 ) : undefined}
               </li>
             );
           })}
         </ul>
 
-        <p className="text-sm text-muted-foreground">This is a demo, so no payment is taken.</p>
+        <p className="text-sm text-muted-foreground">{t('change.demo')}</p>
 
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>
-            {isUpgrade ? 'Not now' : `Keep ${currentPlan.name}`}
+            {isUpgrade ? t('change.notNow') : t('change.keep', { plan: currentPlan.name })}
           </AlertDialogCancel>
           <Button
             variant={isUpgrade ? 'default' : 'destructive'}
@@ -118,7 +126,7 @@ export function ChangePlanButton({ plan, currentPlan, children, ...props }: Chan
             onClick={handleChange}
           >
             {isPending ? <Spinner /> : undefined}
-            {isUpgrade ? 'Upgrade now' : `Switch to ${plan.name}`}
+            {isUpgrade ? t('change.confirmUpgrade') : t('change.switch', { plan: plan.name })}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

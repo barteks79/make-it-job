@@ -5,14 +5,20 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 
-type SlidingTabsListProps = {
-  tabs: Readonly<string[]>;
-  selected: string;
+type SlidingTabsListProps<T extends string> = {
+  tabs: Readonly<T[]>;
+  selected: NoInfer<T>;
+  getLabel: (tab: T) => string;
   className?: string;
 };
 
 // Tabs with one highlight that slides to the selected tab. Use it inside <Tabs>
-export function SlidingTabsList({ tabs, selected, className }: SlidingTabsListProps) {
+export function SlidingTabsList<T extends string>({
+  tabs,
+  selected,
+  getLabel,
+  className
+}: SlidingTabsListProps<T>) {
   const listRef = useRef<HTMLDivElement>(null);
   const [highlight, setHighlight] = useState<{ left: number; width: number }>();
 
@@ -49,7 +55,7 @@ export function SlidingTabsList({ tabs, selected, className }: SlidingTabsListPr
           value={tab}
           className="cursor-pointer transition-colors duration-300 data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent sm:px-3"
         >
-          {tab}
+          {getLabel(tab)}
         </TabsTrigger>
       ))}
     </TabsList>

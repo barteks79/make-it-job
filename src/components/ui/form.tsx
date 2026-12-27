@@ -14,6 +14,7 @@ import {
 } from "react-hook-form"
 
 import { cn } from "@/lib/utils"
+import { useErrorMessage } from "@/hooks/use-error-message"
 import { Label } from "@/components/ui/label"
 
 const Form = FormProvider
@@ -137,7 +138,8 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+  const getMessage = useErrorMessage()
+  const body = error ? getMessage(error.message) : props.children
 
   if (!body) {
     return null

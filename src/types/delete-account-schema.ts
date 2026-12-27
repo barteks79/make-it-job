@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { errorMessage } from '@/lib/error-message';
 
 // The user confirms by typing the email of the account
 export function createDeleteAccountSchema(email: string) {
@@ -7,7 +8,7 @@ export function createDeleteAccountSchema(email: string) {
       .string()
       .trim()
       .refine(value => value.toLowerCase() === email.toLowerCase(), {
-        message: 'This is not the email of your account.'
+        message: errorMessage('otherEmail')
       })
   });
 }

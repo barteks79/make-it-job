@@ -21,31 +21,4 @@ export const SUGGESTED_SKILLS: Readonly<string[]> = [
 ];
 
 // Steps of the page shown after creating an account
-export type ProfileStep = {
-  id: 'name' | 'about' | 'skills' | 'resume';
-  title: string;
-  description: string;
-};
-
-export const PROFILE_STEPS: Readonly<ProfileStep[]> = [
-  {
-    id: 'name',
-    title: "What's your name?",
-    description: 'Employers see it at the top of your profile.'
-  },
-  {
-    id: 'about',
-    title: 'Tell them about you',
-    description: 'A picture and a few sentences about what you do.'
-  },
-  {
-    id: 'skills',
-    title: 'What do you work with?',
-    description: 'Add the technologies and tools you know best.'
-  },
-  {
-    id: 'resume',
-    title: 'Add your resume',
-    description: 'Upload it once and keep it on your profile.'
-  }
-];
+export const PROFILE_STEPS = ['name', 'about', 'skills', 'resume'] as const;

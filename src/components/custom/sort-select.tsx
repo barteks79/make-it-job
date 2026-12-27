@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import useOptimisticFilter from '@/hooks/use-optimistic-filter';
 
 import {
@@ -23,6 +24,7 @@ export function SortSelect<T extends string>({
   options,
   defaultOption
 }: SortSelectProps<T>) {
+  const t = useTranslations('Common');
   const [optimisticValue, setOptimisticValue] = useOptimisticFilter<T>(paramName, defaultOption);
 
   return (
@@ -33,7 +35,7 @@ export function SortSelect<T extends string>({
         size="sm"
       >
         <span className="flex items-center self-stretch pl-3 pr-2.5 mr-2.5 font-normal text-muted-foreground border-r">
-          Sort by
+          {t('sortBy')}
         </span>
         <SelectValue />
         <span className="w-1.5" />

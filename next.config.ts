@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const storageUrl = process.env.AWS_ENDPOINT_URL_S3;
 
@@ -10,7 +11,9 @@ const nextConfig: NextConfig = {
   // links prefetch only the static shell of a route
   partialPrefetching: true,
   experimental: {
-    authInterrupts: true
+    authInterrupts: true,
+    // English addresses have no language in them, so the router would guess their routes wrong
+    optimisticRouting: false
   },
   images: {
     remotePatterns: [
@@ -30,4 +33,7 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+// Reads the language and its texts from src/i18n/request.ts
+const withNextIntl = createNextIntlPlugin();
+
+export default withNextIntl(nextConfig);
