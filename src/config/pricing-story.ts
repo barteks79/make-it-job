@@ -33,7 +33,7 @@ export const DEMO_OFFERS: Readonly<Record<'backend' | 'frontend' | 'design', Dem
   }
 };
 
-// They go around the carousel in this order. Small screens show the first five
+// They go around the carousel in this order, small screens show only the first ones
 export const CAROUSEL_OFFERS: Readonly<DemoOffer[]> = [
   DEMO_OFFERS.frontend,
   DEMO_OFFERS.backend,
@@ -79,6 +79,34 @@ export const CAROUSEL_OFFERS: Readonly<DemoOffer[]> = [
     salary: 101000,
     workType: 'Hybrid',
     jobType: 'Full time'
+  },
+  {
+    position: 'Cloud Architect',
+    company: 'Tyrell',
+    salary: 128000,
+    workType: 'Remote',
+    jobType: 'Full time'
+  },
+  {
+    position: 'Android Developer',
+    company: 'Wonka',
+    salary: 94000,
+    workType: 'Hybrid',
+    jobType: 'Freelance'
+  },
+  {
+    position: 'Game Developer',
+    company: 'Aperture',
+    salary: 87000,
+    workType: 'On-site',
+    jobType: 'Full time'
+  },
+  {
+    position: 'ML Engineer',
+    company: 'Cyberdyne',
+    salary: 121000,
+    workType: 'Remote',
+    jobType: 'Part-time'
   }
 ];
 
