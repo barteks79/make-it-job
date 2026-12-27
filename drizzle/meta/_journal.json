@@ -15,6 +15,13 @@
       "when": 1798313394249,
       "tag": "0001_application",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798387252204,
+      "tag": "0002_inbox",
+      "breakpoints": true
     }
   ]
 }

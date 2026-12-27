@@ -102,6 +102,8 @@
     Set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
   - Local development uses Postgres from Docker and files from the `dev` branch in Neon, so they never mix with the online version.
   - Both branches have two buckets: `avatars` (public) and `resumes` (private).
+  - Companies can't write messages from the app yet. To try out the inbox, apply to a few offers and run `npm run db:seed:messages`,
+    which adds a sample answer to every application without one. Use it only on the local database.
   - After changing `src/db/schema.ts`, run `npm run db:generate` to create a migration and `npm run db:migrate` to apply it.
      
 
