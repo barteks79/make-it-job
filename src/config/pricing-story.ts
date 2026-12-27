@@ -1,3 +1,4 @@
+import type { ApplicationStatus } from '@/config/application-status';
 import type { JobType, WorkType } from '@/types/job-post';
 
 export type DemoOffer = {
@@ -110,29 +111,50 @@ export const CAROUSEL_OFFERS: Readonly<DemoOffer[]> = [
   }
 ];
 
-// `from` and `to` say when the step is active, in percent of the scrolled section. The
-// first step is active before it starts and the last one stays active until the end
+// The stages of "From an offer to an answer"
 export const JOURNEY_STEPS = [
   {
     title: 'Find an offer that fits',
-    description: 'Filter by salary, experience and work type until only the right offers are left.',
-    from: -25,
-    to: 36
+    description: 'Filter by salary, experience and work type until only the right offers are left.'
   },
   {
     title: 'Apply with one profile',
-    description:
-      'Add your bio, skills and resume once, then apply to as many offers as you like.',
-    from: 32,
-    to: 66
+    description: 'Add your bio, skills and resume once, then apply to as many offers as you like.'
   },
   {
     title: 'Follow every answer',
-    description: 'See in one list which applications are pending, accepted or rejected.',
-    from: 62,
-    to: 125
+    description: 'See in one list which applications are pending, accepted or rejected.'
   }
 ] as const;
+
+// Only the frontend offer from DEMO_OFFERS fits all of them
+export const DEMO_FILTERS: Readonly<string[]> = ['Frontend', 'Remote', '$90k+'];
+
+export const DEMO_SKILLS: Readonly<string[]> = ['React', 'TypeScript', 'Next.js', 'CSS'];
+
+// Other applications on the list, next to the one for the frontend offer
+export const DEMO_APPLICATIONS: Readonly<{ offer: DemoOffer; status: ApplicationStatus }[]> = [
+  {
+    offer: {
+      position: 'React Developer',
+      company: 'Hooli',
+      salary: 96000,
+      workType: 'Remote',
+      jobType: 'Full time'
+    },
+    status: 'Pending'
+  },
+  {
+    offer: {
+      position: 'Web Developer',
+      company: 'Vandelay',
+      salary: 90000,
+      workType: 'Remote',
+      jobType: 'Full time'
+    },
+    status: 'Rejected'
+  }
+];
 
 export const FREE_STATEMENT: Readonly<string[]> = [
   'Applying is free.',

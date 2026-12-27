@@ -28,16 +28,6 @@
   }
 }
 
-/* Plays while the scene slides onto the screen. It has no settings, because descendants with
-   their own `scene-[...]` would inherit them */
-@utility scene-enter {
-  @variant scroll-motion {
-    animation: rise linear both;
-    animation-timeline: --scene;
-    animation-range: entry 45% entry 95%;
-  }
-}
-
 /* Plays while the element itself comes into view */
 @utility scroll-rise {
   @variant scroll-motion {
@@ -102,53 +92,9 @@
   }
 }
 
-@keyframes vanish {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-/* Dims first, then goes away */
-@keyframes step-aside {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  35%,
-  60% {
-    opacity: 0.35;
-    transform: none;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(var(--shift, 0)) scale(0.94);
-  }
-}
-
-@keyframes press {
-  50% {
-    transform: scale(0.9);
-  }
-}
-
 @keyframes grow {
   from {
     transform: scaleY(0);
-  }
-}
-
-/* Active for a while, `--idle` is the opacity before and after */
-@keyframes spotlight {
-  from,
-  to {
-    opacity: var(--idle, 0);
-  }
-  12%,
-  88% {
-    opacity: 1;
   }
 }
 

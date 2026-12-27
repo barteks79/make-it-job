@@ -1,24 +1,24 @@
-import { Suspense } from "react";
+import { Suspense } from 'react';
 
-import { funnelDisplay } from "@/config/fonts";
-import { PLANS } from "@/config/pricing";
-import { Skeleton } from "@/components/ui/skeleton";
-import { FloatingNavigation } from "@/components/custom/floating-navigation";
-import { SiteFooter } from "@/components/custom/site-footer";
-import { Spotlight } from "@/components/custom/spotlight";
-import { FreePlanAction } from "./_components/free-plan-action";
-import { PlanComparison } from "./_components/plan-comparison";
-import { PlanSummary } from "./_components/plan-summary";
-import { FreeStatement } from "./_components/story/free-statement";
-import { JobPostsGrid } from "./_components/story/job-posts-grid";
-import { OfferJourney } from "./_components/story/offer-journey";
-import { PricingHero } from "./_components/story/pricing-hero";
+import { funnelDisplay } from '@/config/fonts';
+import { PLANS } from '@/config/pricing';
+import { Skeleton } from '@/components/ui/skeleton';
+import { FloatingNavigation } from '@/components/custom/floating-navigation';
+import { SiteFooter } from '@/components/custom/site-footer';
+import { Spotlight } from '@/components/custom/spotlight';
+import { FreePlanAction } from './_components/free-plan-action';
+import { PlanComparison } from './_components/plan-comparison';
+import { PlanSummary } from './_components/plan-summary';
+import { FreeStatement } from './_components/story/free-statement';
+import { JobPostsGrid } from './_components/story/job-posts-grid';
+import { OfferJourney } from './_components/story/offer-journey';
+import { PricingHero } from './_components/story/pricing-hero';
 
 export default function PricingPage() {
   return (
     // The body does not scroll, so this element does
     <div
-      className={`flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth ${funnelDisplay.variable}`}
+      className={`flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth pointer-coarse:snap-y pointer-coarse:snap-proximity ${funnelDisplay.variable}`}
     >
       <FloatingNavigation />
 
@@ -54,23 +54,15 @@ export default function PricingPage() {
                   Plans for job seekers and companies
                 </h2>
                 <p className="text-muted-foreground text-pretty">
-                  Applying for jobs is free and unlimited on every plan. Paid
-                  plans add more job posts and better tools.
+                  Applying for jobs is free and unlimited on every plan. Paid plans add more job
+                  posts and better tools.
                 </p>
               </header>
 
               {PLANS.map((plan, index) => (
-                <PlanSummary
-                  key={plan.id}
-                  plan={plan}
-                  previousPlan={PLANS[index - 1]}
-                >
-                  {plan.id === "free" ? (
-                    <Suspense
-                      fallback={
-                        <Skeleton className="w-full h-9 rounded-full" />
-                      }
-                    >
+                <PlanSummary key={plan.id} plan={plan} previousPlan={PLANS[index - 1]}>
+                  {plan.id === 'free' ? (
+                    <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
                       <FreePlanAction />
                     </Suspense>
                   ) : undefined}
@@ -81,9 +73,7 @@ export default function PricingPage() {
             <PlanComparison />
           </div>
 
-          <p className="pt-6 text-sm text-muted-foreground">
-            Prices are in US dollars.
-          </p>
+          <p className="pt-6 text-sm text-muted-foreground">Prices are in US dollars.</p>
         </div>
       </main>
 
