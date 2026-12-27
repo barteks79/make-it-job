@@ -2,6 +2,7 @@ import { PLAN_FEATURE_GROUPS, type Plan } from '@/config/pricing';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Spotlight } from '@/components/custom/spotlight';
 import { FeatureValue } from './feature-value';
 
 type PlanSummaryProps = React.PropsWithChildren<{ plan: Plan; previousPlan?: Plan }>;
@@ -10,7 +11,10 @@ type PlanSummaryProps = React.PropsWithChildren<{ plan: Plan; previousPlan?: Pla
 // The subgrid keeps the prices and buttons of all plans in line
 export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) {
   return (
-    <article className="flex flex-col gap-5 min-w-0 p-5 rounded-2xl bg-card shadow-raised md:grid md:grid-rows-subgrid md:row-span-4 lg:row-span-3 lg:py-6 lg:rounded-none lg:bg-transparent lg:shadow-none">
+    <article className="relative isolate flex flex-col gap-5 min-w-0 p-5 rounded-2xl bg-card shadow-raised md:grid md:grid-rows-subgrid md:row-span-4 lg:row-span-3 lg:py-6 lg:rounded-none lg:bg-transparent lg:shadow-none">
+      {/* On large screens the light belongs to the whole table */}
+      <Spotlight className="lg:hidden" />
+
       <header className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-1">
           <h3 className="font-medium">{plan.name}</h3>

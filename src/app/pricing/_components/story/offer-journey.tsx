@@ -5,6 +5,7 @@ import { DEMO_OFFERS, JOURNEY_STEPS } from '@/config/pricing-story';
 
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
+import { Spotlight } from '@/components/custom/spotlight';
 import { CheckIcon, FileTextIcon, InboxIcon, UserRoundIcon } from 'lucide-react';
 import { DemoOfferCard } from './demo-offer-card';
 import { cn } from '@/lib/utils';
@@ -106,7 +107,8 @@ type JourneyCardProps = React.PropsWithChildren<{
 
 function JourneyCard({ icon: Icon, title, description, className, children }: JourneyCardProps) {
   return (
-    <div className={cn('flex items-center gap-3 p-4 lg:p-5 rounded-xl bg-card shadow-raised', className)}>
+    <div className={cn('relative isolate flex items-center gap-3 p-4 lg:p-5 rounded-xl bg-card shadow-raised', className)}>
+      <Spotlight />
       <span className="grid place-items-center size-10 shrink-0 rounded-lg bg-raised shadow-raised">
         <Icon className="size-4" />
       </span>

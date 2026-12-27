@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { CAROUSEL_OFFERS } from '@/config/pricing-story';
 
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Spotlight } from '@/components/custom/spotlight';
 import { JobTypeBadge } from '@/app/(core)/offers/_components/job-card/job-tag-badge';
 import { cn, formatSalary } from '@/lib/utils';
 import type { DemoOffer } from '@/config/pricing-story';
@@ -37,7 +38,9 @@ export function OfferCarousel() {
 // edge of a card turned in 3D. The soft shadow reaches further out, so the border is not there
 function CarouselCard({ offer }: { offer: DemoOffer }) {
   return (
-    <div className="flex flex-col gap-4 p-3.5 md:p-5 border-[1.5px] border-foreground/15 rounded-2xl bg-card shadow-[0_2px_8px_var(--raised-shade)]">
+    <div className="relative isolate flex flex-col gap-4 p-3.5 md:p-5 border-[1.5px] border-foreground/15 rounded-2xl bg-card shadow-[0_2px_8px_var(--raised-shade)]">
+      {/* Reaches over the border */}
+      <Spotlight isMoving className="-inset-[1.5px]" />
       <CompanyMark name={offer.company} className="size-10" />
 
       <div className="flex flex-col">

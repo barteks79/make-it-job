@@ -4,6 +4,7 @@ import { PLANS } from "@/config/pricing";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FloatingNavigation } from "@/components/custom/floating-navigation";
 import { SiteFooter } from "@/components/custom/site-footer";
+import { Spotlight } from "@/components/custom/spotlight";
 import { FreePlanAction } from "./_components/free-plan-action";
 import { PlanComparison } from "./_components/plan-comparison";
 import { PlanSummary } from "./_components/plan-summary";
@@ -36,10 +37,13 @@ export default function PricingPage() {
           {/* On large screens the plans and the comparison share the columns of one table,
               and this box is the background of the recommended plan */}
           <div className="scene-[rise] [--phase:cover] [--from:4%] [--to:20%] relative isolate lg:pb-3 lg:rounded-2xl lg:bg-background/75 lg:shadow-raised">
+            <Spotlight className="hidden lg:block" />
             <div
               aria-hidden
               className="absolute -inset-y-3 left-[54%] -z-10 w-[23%] rounded-2xl bg-card shadow-raised hidden lg:block"
-            />
+            >
+              <Spotlight />
+            </div>
 
             <section className="grid gap-4 md:grid-cols-3 lg:grid-cols-[31%_23%_23%_23%] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-0">
               <header className="flex flex-col gap-3 pb-4 md:col-span-3 lg:col-span-1 lg:row-span-4 lg:py-6 lg:pr-10 lg:pl-8">
