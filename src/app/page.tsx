@@ -8,12 +8,12 @@ import { Funnel_Display } from 'next/font/google';
 
 import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { Reveal } from '@/components/custom/reveal';
+import { SiteFooter } from '@/components/custom/site-footer';
 import { ApplyingSection } from './_components/applying-section';
 import { ClosingSection } from './_components/closing-section';
 import { CompaniesSection } from './_components/companies-section';
 import { HeroHeading } from './_components/hero-heading';
 import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
-import { LandingFooter } from './_components/landing-footer';
 import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
 import { SignalRibbon } from './_components/signal-ribbon';
 
@@ -80,7 +80,7 @@ export default function HomePage() {
         <ClosingSection />
       </main>
 
-      <LandingFooter />
+      <SiteFooter />
     </div>
   );
 }

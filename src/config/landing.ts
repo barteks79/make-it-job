@@ -11,13 +11,6 @@ export const LANDING_LINKS: Readonly<LandingLink[]> = [
   { label: 'Pricing', href: '/pricing' }
 ];
 
-export const FOOTER_LINKS: Readonly<LandingLink[]> = [
-  { label: 'Offers', href: '/offers' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Sign in', href: '/sign-in' },
-  { label: 'Create account', href: '/sign-up' }
-];
-
 // Words of the sentence in the job finder. `param` is the filter in the address of the
 // offers page, options without it do not filter anything
 type FinderOption<T> = { label: string; value?: T; param?: string };

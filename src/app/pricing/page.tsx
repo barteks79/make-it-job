@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { PLANS } from "@/config/pricing";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FloatingNavigation } from "@/components/custom/floating-navigation";
+import { SiteFooter } from "@/components/custom/site-footer";
 import { FreePlanAction } from "./_components/free-plan-action";
 import { PlanComparison } from "./_components/plan-comparison";
 import { PlanSummary } from "./_components/plan-summary";
@@ -78,6 +79,8 @@ export default function PricingPage() {
           </p>
         </div>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
