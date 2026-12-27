@@ -33,7 +33,7 @@ export function SampleApplications() {
         onValueChange={setTab}
         className="relative isolate gap-0 overflow-clip rounded-3xl bg-card shadow-raised"
       >
-        <Spotlight hasPixels />
+        <Spotlight />
 
         <div className="flex flex-wrap justify-between items-center gap-3 p-4 md:px-6 md:py-5">
           <figcaption className="text-sm text-muted-foreground">Example applications</figcaption>

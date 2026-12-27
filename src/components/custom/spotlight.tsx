@@ -7,13 +7,7 @@ import { cn } from '@/lib/utils';
 
 // Light that follows the cursor on a card. The card has to be `relative isolate`, so the light
 // stays between its background and its content. Decoration only
-export function Spotlight({
-  hasPixels = false,
-  className
-}: {
-  hasPixels?: boolean;
-  className?: string;
-}) {
+export function Spotlight({ className }: { className?: string }) {
   const lightRef = useRef<HTMLSpanElement>(null);
   useSpotlight(lightRef);
 
@@ -27,9 +21,6 @@ export function Spotlight({
       )}
     >
       <span className="spotlight-glow absolute inset-0 rounded-[inherit]" />
-      {hasPixels ? (
-        <span className="spotlight-pixels absolute inset-0 rounded-[inherit]" />
-      ) : undefined}
       <span className="spotlight-edge absolute inset-0 rounded-[inherit]" />
     </span>
   );
