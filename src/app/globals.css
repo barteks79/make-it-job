@@ -74,6 +74,7 @@
   --font-geist: var(--font-geist);
   --font-flavors: var(--font-flavors);
   /* Loaded only on the landing page */
+  --font-display: var(--font-funnel-display);
   --font-code: var(--font-geist-mono);
   --font-pixel: var(--font-geist-pixel-square);
   --color-sidebar-ring: var(--sidebar-ring);

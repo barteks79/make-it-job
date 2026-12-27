@@ -54,11 +54,37 @@
   }
 }
 
+/* The same with one of the keyframes below, for example `arrive-[letter-rise]` */
+@utility arrive-* {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: --value([*]) var(--duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s)
+      backwards;
+  }
+}
+
 @keyframes arrive {
   from {
     opacity: 0;
     filter: blur(8px);
     translate: 0 2rem;
+  }
+}
+
+/* The parent has to clip it */
+@keyframes letter-rise {
+  from {
+    transform: translateY(1.45em) rotate(8deg);
+  }
+}
+
+/* Flies in from `--x`, `--y`, counted from its own place */
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.3);
+  }
+  50% {
+    opacity: 1;
   }
 }
 

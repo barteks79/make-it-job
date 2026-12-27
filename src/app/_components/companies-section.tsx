@@ -16,7 +16,7 @@ export function CompaniesSection() {
         </Reveal>
 
         <Reveal className="flex flex-col items-start gap-6 lg:pb-20">
-          <h2 className="reveal text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
+          <h2 className="reveal font-display text-4xl font-medium tracking-[-0.035em] text-balance md:text-6xl">
             Hiring for an IT team?
           </h2>
           <p className="reveal max-w-md text-lg text-white/85 text-pretty [--delay:120ms]">

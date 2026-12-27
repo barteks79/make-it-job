@@ -12,7 +12,7 @@ export function PixelWord() {
       <svg
         aria-hidden
         viewBox={`0 0 ${T_START + T_WIDTH} ${ROWS}`}
-        className="inline-block w-auto h-[0.71em] ml-[0.06em] align-baseline fill-primary dark:fill-ribbon-end"
+        className="inline-block w-auto h-[1cap] ml-[0.04em] overflow-visible align-baseline fill-primary dark:fill-ribbon-end"
       >
         {getPixels().map(({ x, y }) => (
           <rect
@@ -21,8 +21,14 @@ export function PixelWord() {
             y={y}
             width={PIXEL_SIZE}
             height={PIXEL_SIZE}
-            className="animate-in fade-in fill-mode-backwards duration-300 motion-reduce:animate-none"
-            style={{ animationDelay: `${((x * 7 + y * 11) % 17) * 40 + 250}ms` }}
+            className="arrive-[assemble] origin-center transform-fill [--duration:1.1s]"
+            style={
+              {
+                '--x': `${((x * 13 + y * 29) % 31) - 12}px`,
+                '--y': `${((x * 31 + y * 17) % 23) - 11}px`,
+                '--delay': `${((x * 7 + y * 11) % 17) * 30 + 350}ms`
+              } as React.CSSProperties
+            }
           />
         ))}
       </svg>

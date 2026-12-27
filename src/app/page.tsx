@@ -4,23 +4,29 @@ import { getOfferSummaries } from '@/lib/post/get-offer-summaries';
 
 import { GeistMono } from 'geist/font/mono';
 import { GeistPixelSquare } from 'geist/font/pixel';
+import { Funnel_Display } from 'next/font/google';
 
 import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { Reveal } from '@/components/custom/reveal';
 import { ApplyingSection } from './_components/applying-section';
 import { ClosingSection } from './_components/closing-section';
 import { CompaniesSection } from './_components/companies-section';
+import { HeroHeading } from './_components/hero-heading';
 import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
 import { LandingFooter } from './_components/landing-footer';
-import { PixelWord } from './_components/pixel-word';
 import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
 import { SignalRibbon } from './_components/signal-ribbon';
+
+const funnelDisplay = Funnel_Display({
+  variable: '--font-funnel-display',
+  subsets: ['latin']
+});
 
 export default function HomePage() {
   return (
     // The body does not scroll, so this element does
     <div
-      className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable}`}
+      className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable} ${funnelDisplay.variable}`}
     >
       <FloatingNavigation />
 
@@ -34,20 +40,15 @@ export default function HomePage() {
           </Reveal>
 
           <div className="flex flex-col gap-10 max-w-7xl mx-auto px-4 md:gap-14 md:px-8">
-            <header className="flex flex-col gap-6">
-              <h1 className="text-[clamp(3.75rem,10vw,8.75rem)] leading-[0.92] font-semibold tracking-[-0.055em]">
-                <span className="arrive block">
-                  Make <PixelWord />
-                </span>{' '}
-                <span className="arrive block [--delay:100ms]">your job.</span>
-              </h1>
-              <p className="arrive max-w-md text-lg text-muted-foreground text-pretty [--delay:220ms]">
+            <header className="flex flex-col gap-8">
+              <HeroHeading />
+              <p className="arrive max-w-md text-lg text-muted-foreground text-pretty [--delay:450ms]">
                 Offers for developers, designers and engineers. Say what you want in one sentence
                 and see who is hiring.
               </p>
             </header>
 
-            <div className="arrive [--delay:340ms]">
+            <div className="arrive [--delay:600ms]">
               <Suspense fallback={<JobFinderSkeleton />}>
                 <Finder />
               </Suspense>
@@ -60,7 +61,7 @@ export default function HomePage() {
           className="flex flex-col gap-12 max-w-7xl mx-auto px-4 py-20 scroll-mt-16 md:gap-16 md:px-8 md:py-24"
         >
           <Reveal className="grid gap-5 lg:grid-cols-2 lg:items-end">
-            <h2 className="reveal text-4xl font-semibold tracking-[-0.04em] text-balance md:text-6xl">
+            <h2 className="reveal font-display text-4xl font-medium tracking-[-0.035em] text-balance md:text-6xl">
               Every offer shows the salary.
             </h2>
             <p className="reveal max-w-md text-lg text-muted-foreground text-pretty [--delay:120ms] lg:justify-self-end">
