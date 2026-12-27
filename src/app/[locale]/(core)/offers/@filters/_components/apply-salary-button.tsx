@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
 import { useSalaryInputs } from '@/store/salary-inputs';
 import { Button } from '@/components/ui/button';
+import { PAGE_PARAM } from '@/config/pagination';
 
 export function ApplySalaryButton() {
   const t = useTranslations('Offers');
@@ -38,6 +39,7 @@ export function ApplySalaryButton() {
       params.delete('salary-max');
     }
 
+    params.delete(PAGE_PARAM); // another list of offers starts from its first page
     router.push(`${pathname}?${params}`);
   }
 

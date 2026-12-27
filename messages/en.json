@@ -392,7 +392,8 @@
     "unknown": "Something went wrong. Please try again later.",
     "fileTooLarge": "The file can have up to {limit} MB.",
     "fileTypeNotAccepted": "This type of file is not accepted.",
-    "tooManyFiles": "You can upload up to {limit, plural, one {# file} other {# files}}."
+    "tooManyFiles": "You can upload up to {limit, plural, one {# file} other {# files}}.",
+    "tooManyUploads": "Too many files in a short time. Please try again in 15 minutes."
   },
   "Bookmarks": {
     "title": "Bookmarks",
@@ -980,7 +981,7 @@
       "averageSalary": "average salary",
       "salaryRange": "salary range",
       "remote": "fully remote",
-      "inView": "{count, plural, one {offer in view} other {offers in view}}"
+      "inView": "{count, plural, one {offer} other {offers}}"
     },
     "sort": {
       "label": "Sort offers",
@@ -998,6 +999,12 @@
     "onlyIn": {
       "en": "This offer is only in English",
       "pl": "This offer is only in Polish"
+    },
+    "pagination": {
+      "label": "Pages of offers",
+      "previous": "Previous",
+      "next": "Next",
+      "position": "Page {page} of {pageCount}"
     }
   },
   "Footer": {

@@ -97,7 +97,7 @@ export const auth = betterAuth({
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: 60 // 1 minute
+      maxAge: 5 * 60 // 5 minutes, each refresh reads the database
     }
   },
   rateLimit: {

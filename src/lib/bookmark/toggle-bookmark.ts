@@ -26,7 +26,6 @@ export const toggleBookmark = async ({
     await createBookmark({ postId, userId });
   }
 
-  // Revalidates bookmark in JobCard & Revalidates bookmarks page
-  updateTag(`bookmark:${postId}:${userId}`);
+  // Revalidates the bookmarks page and the buttons in the list of offers
   updateTag(`bookmarks:${userId}`);
 };

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useFileUpload, formatBytes } from '@/hooks/use-file-upload';
 import { createUpload } from '../_actions/create-upload';
+import { prepareAvatar } from '@/lib/storage/prepare-avatar';
 import { sendFile } from '@/lib/storage/send-file';
 
 import { UploadIcon } from 'lucide-react';
@@ -45,10 +46,14 @@ export function FileUploader({
     setUpload({ file, preview, progress: 0 });
 
     try {
-      const target = await createUpload({ kind, fileName: file.name });
-      if (!target) throw new Error('File type is not supported');
+      const sentFile = kind === 'avatar' ? await prepareAvatar(file) : file;
+      const { upload: target, error: uploadError } = await createUpload({
+        kind,
+        fileName: sentFile.name
+      });
+      if (!target) return setError(getMessage(uploadError));
 
-      await sendFile(target, file, progress => setUpload({ file, preview, progress }));
+      await sendFile(target, sentFile, progress => setUpload({ file, preview, progress }));
       await onSave(target.key, file);
     } catch (err) {
       console.error(err);

@@ -1,4 +1,4 @@
-import { posts, type JobPost } from '@/db/schema';
+import { posts, type JobPost, type PostTranslation } from '@/db/schema';
 import { sql } from 'drizzle-orm';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -6,7 +6,10 @@ export type LocalizedPost = Omit<JobPost, 'translation'>;
 
 // Gives the texts in the language of the page. An offer without them keeps its own language,
 // and `language` says which one is shown
-export function localizePost({ translation, ...post }: JobPost, locale: AppLocale): LocalizedPost {
+export function localizePost<T extends { translation: Partial<PostTranslation> | null }>(
+  { translation, ...post }: T,
+  locale: AppLocale
+): Omit<T, 'translation'> {
   return translation?.language === locale ? { ...post, ...translation } : post;
 }
 

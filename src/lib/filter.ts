@@ -2,6 +2,7 @@ import { companies, posts } from '@/db/schema';
 import { JOB_TAGS, type JobTag } from '@/config/job-tags';
 import { JOB_TYPE_WORDS, WORK_TYPE_WORDS } from '@/config/search-words';
 import { routing, type AppLocale } from '@/i18n/routing';
+import { PAGE_PARAM } from '@/config/pagination';
 import slugify from 'slugify';
 import { io } from 'next/cache';
 import {
@@ -55,6 +56,7 @@ type FilterParams = {
   ['salary-min']?: string;
   ['salary-max']?: string;
   sort?: 'relevance' | 'latest' | 'high-low' | 'low-high';
+  [PAGE_PARAM]?: string | string[];
 };
 
 export type FilterSearchParams = Promise<FilterParams & PositionParams>;
@@ -187,20 +189,23 @@ export const buildWhereClause = (
 // Get currently applied filters from searchParams and returns it as a Filters object
 export const getAppliedFilters = async (searchParams: FilterSearchParams): Promise<Filters> => {
   const params = await searchParams;
-  const ONE_DAY = 24 * 60 * 60 * 1000;
+  const ONE_HOUR = 60 * 60 * 1000;
+  const ONE_DAY = 24 * ONE_HOUR;
 
   let postDate: Date | null = null;
   if (params['date']) {
     await io(); // the current time has to be read at request time
+    // The filters are the key of the cache. An exact time would be different on every visit
+    const now = Math.floor(Date.now() / ONE_HOUR) * ONE_HOUR;
 
     if (params['date'] === '3days') {
-      postDate = new Date(Date.now() - 3 * ONE_DAY);
+      postDate = new Date(now - 3 * ONE_DAY);
     }
     if (params['date'] === 'week') {
-      postDate = new Date(Date.now() - 7 * ONE_DAY);
+      postDate = new Date(now - 7 * ONE_DAY);
     }
     if (params['date'] === 'month') {
-      postDate = new Date(Date.now() - 30 * ONE_DAY);
+      postDate = new Date(now - 30 * ONE_DAY);
     }
   }
 
@@ -244,6 +249,12 @@ export const getAppliedFilters = async (searchParams: FilterSearchParams): Promi
     postDate,
     sort
   };
+};
+
+// The number of the page from the address, 1 when it is missing or wrong
+export const getPageNumber = async (searchParams: FilterSearchParams) => {
+  const param = [(await searchParams)[PAGE_PARAM]].flat()[0] ?? '';
+  return /^[1-9]\d{0,3}$/.test(param) ? Number(param) : 1;
 };
 
 export const getSortClause = (sort: Filters['sort']): SQL => {

@@ -24,11 +24,11 @@ import { ExperienceLevel } from './experience-level';
 import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
 import { cn } from '@/lib/utils';
 import type { Company } from '@/db/schema';
-import type { LocalizedPost } from '@/lib/post/localize-post';
+import type { ListedPost } from './offer-item';
 import { useErrorMessage } from '@/hooks/use-error-message';
 
 type ApplyButtonProps = {
-  post: Omit<LocalizedPost, 'companyId'>;
+  post: ListedPost;
   company: Pick<Company, 'name'>;
   isApplied: boolean;
   isSignedIn: boolean;
