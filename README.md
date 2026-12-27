@@ -1,13 +1,65 @@
 # MakeITJob - Website for IT developers looking for jobs
 
-<img src="/public/images/offers-fullscreen.jpg" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/landing-light.webp" />
+  <img src="docs/screenshots/landing-dark.webp" alt="Landing page with a job finder written as one sentence" />
+</picture>
+
+A job board for the IT industry. Candidates browse offers, apply and follow the answers in one place, companies post their own offers.
+
+## ✨ Features
+
+- **Offers** as a table or cards, with filters by job type, work type, experience, salary and post date, and a resizable details panel.
+- **Applications** with their status and an **inbox** for messages from companies.
+- **Bookmarks** for offers to come back to.
+- **Public profile** with a picture, skills and a resume, next to a live preview of what employers see.
+- **Posting offers** with a live preview, plan limits and a page that shows how much of the plan is used.
+- **Accounts** with email and password, Google or GitHub, and a short profile setup after signing up.
+- Dark and light theme, and a layout that works on phones.
+
+## 📸 Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/offers-light.webp" />
+  <img src="docs/screenshots/offers-dark.webp" alt="Offers with filters and the details of a chosen offer" />
+</picture>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/offers-cards.webp" alt="Offers as cards" /><p align="center">Offers as cards</p></td>
+    <td width="50%"><img src="docs/screenshots/applications.webp" alt="Applications" /><p align="center">Applications</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/inbox.webp" alt="Inbox" /><p align="center">Inbox</p></td>
+    <td width="50%"><img src="docs/screenshots/profile.webp" alt="Public profile" /><p align="center">Public profile</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/new-offer.webp" alt="Posting an offer" /><p align="center">Posting an offer</p></td>
+    <td width="50%"><img src="docs/screenshots/plans.webp" alt="Plans" /><p align="center">Plans</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/pricing.webp" alt="Pricing page" /><p align="center">Pricing page</p></td>
+    <td width="50%"><img src="docs/screenshots/sign-in.webp" alt="Signing in" /><p align="center">Signing in</p></td>
+  </tr>
+</table>
+
+#### On a phone
+
+<p align="center">
+  <img src="docs/screenshots/phone-landing.webp" alt="Landing page on a phone" width="30%" />
+  <img src="docs/screenshots/phone-offers.webp" alt="Offers on a phone" width="30%" />
+  <img src="docs/screenshots/phone-inbox.webp" alt="Inbox on a phone" width="30%" />
+</p>
 
 ## 💻 Tech Stack
 
 <div>
   
   ![Next.js Badge](https://img.shields.io/badge/Next.js-000?logo=nextdotjs&logoColor=fff&style=flat)
+  ![React Badge](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=000&style=flat)
+  ![TypeScript Badge](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=flat)
   ![PostgreSQL Badge](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=fff&style=flat)
+  ![Neon Badge](https://img.shields.io/badge/Neon-34D59A?logo=neon&logoColor=000&style=flat)
   ![Drizzle Badge](https://img.shields.io/badge/Drizzle-C5F74F?logo=drizzle&logoColor=000&style=flat)
   ![Better Auth Badge](https://img.shields.io/badge/Better%20Auth-FFF?logo=betterauth&logoColor=000&style=flat)
   ![Tailwind CSS Badge](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=fff&style=flat)
@@ -57,9 +109,9 @@
      AWS_ACCESS_KEY_ID=
      AWS_SECRET_ACCESS_KEY=
 
-     # Auth
+     # Auth (the secret is any long random text)
      BETTER_AUTH_SECRET=
-     BETTER_AUTH_URL=
+     BETTER_AUTH_URL=http://localhost:3000
 
      # OAuth
      GOOGLE_CLIENT_ID=
@@ -94,7 +146,7 @@
 
      ```
      
-  7. Visit <a src="http://localhost:3000">http://localhost:3000</a> in your browser.
+  7. Visit [http://localhost:3000](http://localhost:3000) in your browser.
 
 #### Database and file storage
 
@@ -107,7 +159,3 @@
   - Every account is on the Free plan until payments are built. To try out the limits of another plan on the local database, run
     `UPDATE "user" SET "plan" = 'premium' WHERE "email" = '...';` (`free`, `premium` or `business`).
   - After changing `src/db/schema.ts`, run `npm run db:generate` to create a migration and `npm run db:migrate` to apply it.
-     
-
-
-      
