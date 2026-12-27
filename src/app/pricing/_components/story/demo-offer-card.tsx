@@ -1,6 +1,7 @@
 import { type DemoOffer } from '@/config/pricing-story';
 
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Spotlight } from '@/components/custom/spotlight';
 import { cn, formatSalary } from '@/lib/utils';
 
 type DemoOfferCardProps = React.PropsWithChildren<{
@@ -11,7 +12,8 @@ type DemoOfferCardProps = React.PropsWithChildren<{
 // A picture of an offer, not a real one. `children` go to the right side
 export function DemoOfferCard({ offer, className, children }: DemoOfferCardProps) {
   return (
-    <div className={cn('flex flex-col gap-3.5 p-4 rounded-xl bg-card shadow-raised', className)}>
+    <div className={cn('relative isolate flex flex-col gap-3.5 p-4 rounded-xl bg-card shadow-raised', className)}>
+      <Spotlight />
       <div className="flex items-center gap-3">
         <CompanyMark name={offer.company} className="size-10" />
 

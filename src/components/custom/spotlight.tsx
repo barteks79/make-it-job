@@ -6,10 +6,17 @@ import { useSpotlight } from '@/hooks/use-spotlight';
 import { cn } from '@/lib/utils';
 
 // Light that follows the cursor on a card. The card has to be `relative isolate`, so the light
-// stays between its background and its content. Decoration only
-export function Spotlight({ className }: { className?: string }) {
+// stays between its background and its content. `isMoving` is for cards that move on their own,
+// not only with the page. Decoration only
+export function Spotlight({
+  isMoving = false,
+  className
+}: {
+  isMoving?: boolean;
+  className?: string;
+}) {
   const lightRef = useRef<HTMLSpanElement>(null);
-  useSpotlight(lightRef);
+  useSpotlight(lightRef, isMoving);
 
   return (
     <span
