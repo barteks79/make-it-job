@@ -13,7 +13,7 @@ export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) 
     <article className="flex flex-col gap-5 min-w-0 p-5 rounded-2xl bg-card shadow-raised md:grid md:grid-rows-subgrid md:row-span-4 lg:row-span-3 lg:py-6 lg:rounded-none lg:bg-transparent lg:shadow-none">
       <header className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-1">
-          <h2 className="font-medium">{plan.name}</h2>
+          <h3 className="font-medium">{plan.name}</h3>
           {plan.isRecommended ? (
             <Badge
               variant="outline"
@@ -52,9 +52,9 @@ function PlanHighlights({ plan, previousPlan }: { plan: Plan; previousPlan?: Pla
 
   return (
     <section className="flex flex-col gap-3 pt-5 border-t text-sm lg:hidden">
-      <h3 className="text-muted-foreground">
+      <h4 className="text-muted-foreground">
         {previousPlan ? `Everything in ${previousPlan.name}, plus` : 'Includes'}
-      </h3>
+      </h4>
       <dl className="flex flex-col gap-2.5">
         {addedFeatures.map(({ label, values }) => (
           <div key={label} className="flex items-start justify-between gap-3">

@@ -46,6 +46,13 @@ export const PLANS: Readonly<Plan[]> = [
   }
 ];
 
+// How many offers a company can post, per month on the paid plans
+export const JOB_POST_LIMITS: Readonly<Record<PlanId, number>> = {
+  free: 1,
+  premium: 10,
+  business: 100
+};
+
 const IN_ALL_PLANS = { free: true, premium: true, business: true } as const;
 const IN_PAID_PLANS = { free: false, premium: true, business: true } as const;
 const IN_BUSINESS = { free: false, premium: false, business: true } as const;
@@ -70,7 +77,11 @@ export const PLAN_FEATURE_GROUPS: Readonly<PlanFeatureGroup[]> = [
     features: [
       {
         label: 'Job posts',
-        values: { free: '1', premium: '10 per month', business: '100 per month' }
+        values: {
+          free: `${JOB_POST_LIMITS.free}`,
+          premium: `${JOB_POST_LIMITS.premium} per month`,
+          business: `${JOB_POST_LIMITS.business} per month`
+        }
       },
       { label: 'Analytics', values: IN_BUSINESS },
       { label: 'Team collaboration', values: IN_BUSINESS }

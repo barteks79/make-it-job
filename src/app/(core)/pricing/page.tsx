@@ -5,17 +5,28 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { FreePlanAction } from './_components/free-plan-action';
 import { PlanComparison } from './_components/plan-comparison';
 import { PlanSummary } from './_components/plan-summary';
-import { PricingBackdrop } from './_components/pricing-backdrop';
+import { FreeStatement } from './_components/story/free-statement';
+import { JobPostsGrid } from './_components/story/job-posts-grid';
+import { OfferJourney } from './_components/story/offer-journey';
+import { PricingHero } from './_components/story/pricing-hero';
 
 export default function PricingPage() {
   return (
-    <main className="relative isolate flex-1 overflow-y-auto">
-      <PricingBackdrop />
+    <main className="flex-1 overflow-y-auto motion-safe:scroll-smooth">
+      <PricingHero />
+      <OfferJourney />
+      <FreeStatement />
+      <JobPostsGrid />
 
-      <div className="max-w-6xl mx-auto px-4 md:px-10 pt-32 pb-8 md:pt-36 md:pb-12">
+      <div id="plans" className="relative isolate max-w-6xl mx-auto px-4 md:px-10 pt-16 pb-8 md:pb-12">
+        <div
+          aria-hidden
+          className="absolute top-0 inset-x-0 -z-10 h-80 bg-linear-to-r from-primary to-cyan-400 opacity-15 blur-[6rem] dark:opacity-25"
+        />
+
         {/* On large screens the plans and the comparison share the columns of one table,
             and this box is the background of the recommended plan */}
-        <div className="relative isolate lg:pb-3 lg:rounded-2xl lg:bg-background/75 lg:shadow-raised lg:backdrop-blur-2xl">
+        <div className="relative isolate lg:pb-3 lg:rounded-2xl lg:bg-background/75 lg:shadow-raised">
           <div
             aria-hidden
             className="absolute -inset-y-3 left-[54%] -z-10 w-[23%] rounded-2xl bg-card shadow-raised hidden lg:block"
@@ -23,9 +34,9 @@ export default function PricingPage() {
 
           <section className="grid gap-4 md:grid-cols-3 lg:grid-cols-[31%_23%_23%_23%] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-0">
             <header className="flex flex-col gap-3 pb-4 md:col-span-3 lg:col-span-1 lg:row-span-4 lg:py-6 lg:pr-10 lg:pl-8">
-              <h1 className="text-3xl font-bold tracking-tight text-balance">
+              <h2 className="text-3xl font-bold tracking-tight text-balance">
                 Plans for job seekers and companies
-              </h1>
+              </h2>
               <p className="text-muted-foreground text-pretty">
                 Applying for jobs is free and unlimited on every plan. Paid plans add more job posts
                 and better tools.

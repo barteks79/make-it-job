@@ -3,13 +3,13 @@ const RIBBON_START = -90;
 const RIBBON_END = 1530;
 const RIBBON_STEP = 90;
 
-// Decoration only: a soft glow and a twisted ribbon of thin lines. The ribbon runs above
-// the plans and falls on both sides of them, so it never crosses the text
+// Decoration only: a soft glow and a twisted ribbon of thin lines. The ribbon
+// arches over the headline, so it never crosses the text, and sinks when the page is scrolled
 export function PricingBackdrop() {
   return (
     <div
       aria-hidden
-      className="absolute inset-x-0 top-0 -z-10 h-176 overflow-hidden pointer-events-none mask-[linear-gradient(black_40%,transparent)]"
+      className="absolute inset-x-0 top-0 -z-10 h-176 overflow-clip pointer-events-none mask-[linear-gradient(black_40%,transparent)]"
     >
       <div className="absolute -top-60 left-[15%] w-3/5 h-96 rounded-full bg-primary opacity-15 blur-[7rem] dark:opacity-40" />
       <div className="absolute -top-40 -right-20 w-2/5 h-96 rounded-full bg-cyan-400 opacity-20 blur-[7rem] dark:opacity-20" />
@@ -18,7 +18,7 @@ export function PricingBackdrop() {
         viewBox="0 0 1440 704"
         preserveAspectRatio="xMidYMin slice"
         fill="none"
-        className="absolute inset-0 size-full opacity-70 dark:opacity-80"
+        className="absolute inset-0 size-full origin-top scene-[drift] [--phase:exit]"
       >
         <defs>
           <linearGradient id="pricing-ribbon" gradientUnits="userSpaceOnUse" x1="0" x2="1440">
@@ -29,7 +29,10 @@ export function PricingBackdrop() {
           </linearGradient>
         </defs>
 
-        <g stroke="url(#pricing-ribbon)">
+        <g
+          stroke="url(#pricing-ribbon)"
+          className="opacity-70 dark:opacity-80"
+        >
           {Array.from({ length: RIBBON_LINES }, (_, index) => (
             <path key={index} d={getRibbonLine(index / (RIBBON_LINES - 1))} />
           ))}
@@ -43,7 +46,7 @@ export function PricingBackdrop() {
 // slightly behind the previous one, so the ribbon twists without squeezing into a point.
 // The lines also differ in height, otherwise the edges of the ribbon would be straight
 function getRibbonY(x: number, position: number) {
-  // 0 above the plans, grows to about 1 where the ribbon falls on their sides
+  // 0 above the headline, grows to about 1 where the ribbon falls on its sides
   const fall = Math.max(0, Math.abs(x - 750) - 330) / 470;
   const center = 64 + 10 * Math.sin(x / 190) + 580 * fall ** 2.1;
   const height = (44 + 75 * fall) * (0.55 + 0.45 * position);
