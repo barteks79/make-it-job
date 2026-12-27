@@ -28,3 +28,7 @@ export function AccountSectionsSkeleton() {
     </>
   );
 }
+
+export function DeleteAccountSkeleton() {
+  return <Skeleton className="w-32 h-7.5 rounded-full" />;
+}

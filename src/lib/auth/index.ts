@@ -3,6 +3,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { z } from 'zod';
 
 import { db } from '@/db';
+import { deleteUserFiles } from '@/lib/storage';
 import { users, accounts, verifications, sessions } from '@/db/schema';
 import { PASSWORD_LENGTH } from '@/config/auth';
 
@@ -41,6 +42,11 @@ export const auth = betterAuth({
         defaultValue: JSON.stringify({}),
         input: false
       }
+    },
+    // Needs a session less than a day old. The user's rows go with the user (cascade), files do not
+    deleteUser: {
+      enabled: true,
+      afterDelete: user => deleteUserFiles(user.id)
     }
   },
   // email & password config
