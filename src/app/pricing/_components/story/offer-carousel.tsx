@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { CAROUSEL_OFFERS } from '@/config/pricing-story';
 
 import { CompanyMark } from '@/components/custom/company-mark';
-import { JobTypeBadge } from '../../../offers/_components/job-card/job-tag-badge';
+import { JobTypeBadge } from '@/app/(core)/offers/_components/job-card/job-tag-badge';
 import { cn, formatSalary } from '@/lib/utils';
 import type { DemoOffer } from '@/config/pricing-story';
 

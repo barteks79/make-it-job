@@ -9,7 +9,7 @@ export function PricingBackdrop() {
   return (
     <div
       aria-hidden
-      className="absolute inset-x-0 top-0 -z-10 h-176 overflow-clip pointer-events-none mask-[linear-gradient(black_40%,transparent)]"
+      className="absolute inset-x-0 top-0 -z-10 h-190 overflow-clip pointer-events-none mask-[linear-gradient(black_40%,transparent)]"
     >
       <div className="absolute -top-60 left-[15%] w-3/5 h-96 rounded-full bg-primary opacity-15 blur-[7rem] dark:opacity-40" />
       <div className="absolute -top-40 -right-20 w-2/5 h-96 rounded-full bg-cyan-400 opacity-20 blur-[7rem] dark:opacity-20" />
@@ -18,7 +18,7 @@ export function PricingBackdrop() {
         viewBox="0 0 1440 704"
         preserveAspectRatio="xMidYMin slice"
         fill="none"
-        className="absolute inset-0 size-full origin-top scene-[drift] [--phase:exit]"
+        className="absolute inset-x-0 top-14 w-full h-176 origin-top scene-[drift] [--phase:exit]"
       >
         <defs>
           <linearGradient id="pricing-ribbon" gradientUnits="userSpaceOnUse" x1="0" x2="1440">

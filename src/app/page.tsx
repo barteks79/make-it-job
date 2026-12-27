@@ -5,13 +5,13 @@ import { getOfferSummaries } from '@/lib/post/get-offer-summaries';
 import { GeistMono } from 'geist/font/mono';
 import { GeistPixelSquare } from 'geist/font/pixel';
 
+import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { Reveal } from '@/components/custom/reveal';
 import { ApplyingSection } from './_components/applying-section';
 import { ClosingSection } from './_components/closing-section';
 import { CompaniesSection } from './_components/companies-section';
 import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
 import { LandingFooter } from './_components/landing-footer';
-import { LandingNavigation } from './_components/landing-navigation';
 import { PixelWord } from './_components/pixel-word';
 import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
 import { SignalRibbon } from './_components/signal-ribbon';
@@ -22,7 +22,7 @@ export default function HomePage() {
     <div
       className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable}`}
     >
-      <LandingNavigation />
+      <FloatingNavigation />
 
       <main>
         <section className="relative isolate -mt-20 pt-36 pb-24 md:pt-40 md:pb-32">

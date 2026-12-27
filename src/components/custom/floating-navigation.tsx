@@ -2,17 +2,21 @@
 
 import { authClient } from '@/lib/auth/client';
 
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import MobileNav from '@/components/custom/mobile-nav';
-import NavProfileDropdown from '@/components/custom/nav-profile-dropdown';
+import MobileNav from './mobile-nav';
+import NavProfileDropdown from './nav-profile-dropdown';
 
 import { LANDING_LINKS } from '@/config/landing';
 import { cn } from '@/lib/utils';
 
-export function LandingNavigation() {
+// Floats over the landing and the pricing page. It has to be the first child of the element
+// that scrolls, and the section below goes under it with a negative margin
+export function FloatingNavigation() {
   const { data: auth, isPending } = authClient.useSession();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-3 z-40 px-3 md:px-6">
@@ -35,7 +39,8 @@ export function LandingNavigation() {
             <li key={href}>
               <Link
                 href={href}
-                className="px-3 py-2 rounded-full text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:px-4"
+                aria-current={href === pathname ? 'page' : undefined}
+                className="px-3 py-2 rounded-full text-sm text-muted-foreground outline-none transition-colors hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:px-4"
               >
                 {label}
               </Link>
