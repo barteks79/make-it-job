@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Spotlight } from '@/components/custom/spotlight';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { FINDER_OPTIONS, type FinderField } from '@/config/landing';
@@ -38,8 +39,10 @@ export function JobFinder({ offers }: { offers: OfferSummary[] }) {
   return (
     <section
       aria-label="Find a job"
-      className="grid rounded-3xl bg-card/85 shadow-raised backdrop-blur-2xl lg:grid-cols-[1.15fr_1fr]"
+      className="relative isolate grid rounded-3xl bg-card/85 shadow-raised backdrop-blur-2xl lg:grid-cols-[1.15fr_1fr]"
     >
+      <Spotlight hasPixels />
+
       <div className="flex flex-col justify-between gap-8 p-5 md:p-8">
         <p className="text-2xl leading-[1.65] font-medium tracking-tight text-muted-foreground md:text-[2rem] md:leading-[1.6]">
           I want <FinderWord label="Experience" {...getWordProps('experience')} />, working{' '}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/custom/reveal';
+import { Spotlight } from '@/components/custom/spotlight';
 import { FileTextIcon } from 'lucide-react';
 
 import { SAMPLE_CANDIDATE } from '@/config/landing';
@@ -11,6 +12,7 @@ export function CompaniesSection() {
   return (
     <section id="companies" className="px-3 py-12 scroll-mt-12 md:px-6">
       <div className="relative isolate grid gap-12 max-w-7xl mx-auto px-5 pt-14 overflow-clip rounded-3xl text-white bg-primary md:px-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pt-20">
+        <Spotlight className="[--glow:22%] [--spotlight:white]" />
         <Reveal className="absolute inset-x-0 bottom-0 -z-10 h-1/2 lg:h-full">
           <PixelField />
         </Reveal>
@@ -47,8 +49,9 @@ function CandidateCard() {
   return (
     <figure
       aria-label="Example of a candidate profile"
-      className="reveal-[slide-up] flex flex-col rounded-t-2xl bg-card text-foreground shadow-2xl [--delay:200ms] [--duration:1.1s]"
+      className="reveal-[slide-up] relative isolate flex flex-col rounded-t-2xl bg-card text-foreground shadow-2xl [--delay:200ms] [--duration:1.1s]"
     >
+      <Spotlight />
       <figcaption className="px-5 py-3 border-b text-sm text-muted-foreground">
         Example profile
       </figcaption>
