@@ -12,7 +12,7 @@ export function CompaniesSection() {
   return (
     <section id="companies" className="px-3 py-12 scroll-mt-12 md:px-6">
       <div className="relative isolate grid gap-12 max-w-7xl mx-auto px-5 pt-14 overflow-clip rounded-3xl text-white bg-primary md:px-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pt-20">
-        <Spotlight className="[--glow:22%] [--spotlight:white]" />
+        <Spotlight className="[--glow:9%] [--spotlight:white]" />
         <Reveal className="absolute inset-x-0 bottom-0 -z-10 h-1/2 lg:h-full">
           <PixelField />
         </Reveal>

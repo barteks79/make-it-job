@@ -11,7 +11,7 @@ export function SiteFooter() {
   return (
     <footer className="px-3 pt-12 md:px-6">
       <Reveal className="relative isolate max-w-7xl mx-auto overflow-clip rounded-t-3xl bg-card shadow-raised">
-        <Spotlight hasPixels />
+        <Spotlight />
 
         <div className="grid gap-12 px-5 pt-10 md:px-12 md:pt-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="reveal flex flex-col items-start gap-4">
