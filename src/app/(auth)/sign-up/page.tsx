@@ -1,16 +1,31 @@
+import { AuthScreen } from '../_components/auth-screen';
+import { AuthShowcase } from '../_components/auth-showcase';
+import { ContinueWithSeparator } from '../_components/continue-with-separator';
+import { SocialButtons } from '../_components/social-buttons';
+import { ApplicationPath } from './_components/application-path';
 import { SignUpForm } from './_components/sign-up-form';
 
 export default function SignUpPage() {
   return (
-    <div className="flex flex-col gap-16 w-full">
-      <header className="flex flex-col gap-2 tracking-tight text-center">
-        <h2 className="text-4xl font-medium">Create an Account</h2>
-        <p className="text-lg text-muted-foreground">
-          Apply for jobs and post up to one offer for free.
-        </p>
-      </header>
+    <>
+      <AuthScreen
+        title="Create an account"
+        description="Apply for jobs and post up to one offer for free."
+        switchPage={{ question: 'Already have an account?', label: 'Sign in', href: '/sign-in' }}
+      >
+        <div className="flex flex-col gap-5">
+          <SocialButtons />
+          <ContinueWithSeparator />
+          <SignUpForm />
+        </div>
+      </AuthScreen>
 
-      <SignUpForm />
-    </div>
+      <AuthShowcase
+        title="One profile for every application"
+        description="Fill it in once, then follow every answer in one place."
+      >
+        <ApplicationPath />
+      </AuthShowcase>
+    </>
   );
 }

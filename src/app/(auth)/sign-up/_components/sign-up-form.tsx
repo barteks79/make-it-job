@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { authClient } from '@/lib/auth/client';
@@ -9,7 +10,6 @@ import { SignUpSchema } from '@/types/sign-up-schema';
 import { z } from 'zod';
 
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import {
   Form,
   FormField,
@@ -19,7 +19,9 @@ import {
   FormMessage
 } from '@/components/ui/form';
 
-import { ContinueWithSeparator } from '../../_components/continue-with-separator';
+import { PASSWORD_LENGTH, UNKNOWN_AUTH_ERROR } from '@/config/auth';
+import { PasswordInput } from '../../_components/password-input';
+import { SubmitButton } from '../../_components/submit-button';
 
 export function SignUpForm() {
   const router = useRouter();
@@ -32,6 +34,10 @@ export function SignUpForm() {
       confirmPassword: ''
     }
   });
+
+  // Next.js keeps the page mounted but hidden after leaving it, so without this the password
+  // and the finished submit would still be here after going back
+  useEffect(() => () => form.reset(), [form]);
 
   const onSubmit = async (data: z.infer<typeof SignUpSchema>) => {
     await authClient.signUp.email(
@@ -52,7 +58,7 @@ export function SignUpForm() {
           }
 
           console.error(error);
-          form.setError('root', { message: 'Unknown error.' });
+          form.setError('root', { message: UNKNOWN_AUTH_ERROR });
         }
       }
     );
@@ -60,92 +66,64 @@ export function SignUpForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-8">
-        <section className="flex flex-col gap-4">
-          <div className="flex flex-col gap-6">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-lg">Email</FormLabel>
-                  <FormControl>
-                    <Input className="h-11" placeholder="Enter your email" {...field} />
-                  </FormControl>
-                  <FormMessage className="text-base" />
-                </FormItem>
-              )}
-            />
+      <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5">
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Email</FormLabel>
+              <FormControl>
+                <Input
+                  className="h-10"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-lg">Password</FormLabel>
-                  <FormControl>
-                    <Input
-                      className="h-11"
-                      type="password"
-                      autoComplete="new-password"
-                      placeholder="Enter your password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-base" />
-                </FormItem>
-              )}
-            />
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Password</FormLabel>
+              <FormControl>
+                <PasswordInput
+                  autoComplete="new-password"
+                  placeholder={`At least ${PASSWORD_LENGTH.min} characters`}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-            <FormField
-              control={form.control}
-              name="confirmPassword"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-lg">Confirm Password</FormLabel>
-                  <FormControl>
-                    <Input
-                      className="h-11"
-                      type="password"
-                      autoComplete="new-password"
-                      placeholder="Confirm the password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-base" />
-                </FormItem>
-              )}
-            />
-          </div>
-        </section>
+        <FormField
+          control={form.control}
+          name="confirmPassword"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Confirm password</FormLabel>
+              <FormControl>
+                <PasswordInput
+                  autoComplete="new-password"
+                  placeholder="Repeat the password"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-        <section className="flex flex-col gap-4">
-          <Button type="submit" className="text-base h-10 cursor-pointer">
-            {form.formState.isSubmitting &&
-            (!form.formState.isSubmitted ||
-              (form.formState.isSubmitted && !form.formState.isSubmitSuccessful))
-              ? 'Signing Up...'
-              : undefined}
-
-            {!form.formState.isSubmitting &&
-            (!form.formState.isSubmitted ||
-              (form.formState.isSubmitted && !form.formState.isSubmitSuccessful))
-              ? 'Sign Up'
-              : undefined}
-
-            {form.formState.isSubmitted &&
-            form.formState.isSubmitSuccessful &&
-            !form.formState.isSubmitting
-              ? 'Redirecting...'
-              : undefined}
-          </Button>
-
-          <ContinueWithSeparator />
-
-          <Button variant="secondary" disabled className="text-base h-10 cursor-pointer">
-            Coming soon...
-          </Button>
-        </section>
+        <SubmitButton label="Create account" pendingLabel="Creating account..." />
       </form>
     </Form>
   );
