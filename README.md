@@ -156,7 +156,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
     In server code use `env` from `@/env` instead of `process.env`.
   - `npm run dev`, `npm run db:migrate`, `npm run db:seed` and Docker read `.env.development.local`.
   - `npm run build` and `npm start` read `.env.production.local`, so on your computer they also use the production database.
-    To migrate that database, run `NODE_ENV=production npm run db:migrate`. Sample data never goes there.
+    To migrate that database, run `npm run db:migrate:prod`. Sample data never goes there.
   - The online version uses [Neon](https://neon.com): Postgres and Object Storage from the `production` branch.
     In `.env.production.local` set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
   - Local development uses Postgres from Docker and files from the `dev` branch in Neon, so they never mix with the online version.
