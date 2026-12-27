@@ -1,13 +1,15 @@
-/* Cards going around the front half of a cylinder, in plain CSS.
+/* Cards going around the front half of a cylinder as wide as the window, in plain CSS.
 
-   `carousel` holds the settings: `--card` (width of a card) and `--count` (how many cards
-   fill the half circle). The radius follows from them, so the cards never overlap. */
+   `carousel` needs only `--count`: how many cards fill the half circle. The radius is set so
+   that the ends of the half circle meet the edges of the window, and the width of a card
+   (`--card`) follows from both, so the cards never overlap. */
 
 @utility carousel {
   --step: calc(180deg / var(--count));
-  --radius: calc((var(--card) + 1rem) / 2 / tan(var(--step) / 2));
+  --radius: 69vw;
+  --card: calc(var(--radius) * 2 * tan(var(--step) / 2) - 1rem);
   --duration: calc(var(--count) * 5s);
-  perspective: 100rem;
+  perspective: calc(var(--radius) * 2.25);
 }
 
 @utility carousel-wheel {
@@ -42,18 +44,18 @@
     filter: blur(10px);
     transform: translateZ(calc(var(--radius) * -1)) rotateY(90deg) translateZ(var(--radius));
   }
-  18% {
+  14% {
     opacity: 0.7;
-    filter: blur(4px);
+    filter: blur(5px);
   }
-  34%,
-  66% {
+  28%,
+  72% {
     opacity: 1;
     filter: blur(0);
   }
-  82% {
+  86% {
     opacity: 0.7;
-    filter: blur(4px);
+    filter: blur(5px);
   }
   to {
     opacity: 0;
