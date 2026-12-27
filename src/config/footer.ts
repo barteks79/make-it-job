@@ -1,51 +1,54 @@
-type FooterLink = { label: string; href: string };
-type FooterSection = { title: string; links: FooterLink[] };
+import type { Messages } from 'next-intl';
+
+// The ids are keys of the translations
+export type FooterLinkT = { id: keyof Messages['Footer']['links']; href: string };
+type FooterSection = { id: keyof Messages['Footer']['sections']; links: FooterLinkT[] };
 
 export const FOOTER_SECTIONS: Readonly<FooterSection[]> = [
   {
-    title: 'Find a job',
+    id: 'jobs',
     links: [
-      { label: 'All offers', href: '/offers' },
-      { label: 'Remote jobs', href: '/offers?remote=true' },
-      { label: 'Junior roles', href: '/offers?junior=true' },
-      { label: 'Internships', href: '/offers?internship=true' },
-      { label: 'Saved offers', href: '/bookmarks' }
+      { id: 'offers', href: '/offers' },
+      { id: 'remote', href: '/offers?remote=true' },
+      { id: 'junior', href: '/offers?junior=true' },
+      { id: 'internships', href: '/offers?internship=true' },
+      { id: 'saved', href: '/bookmarks' }
     ]
   },
   {
-    title: 'For companies',
+    id: 'companies',
     links: [
-      { label: 'Post an offer', href: '/dashboard/new-offer' },
-      { label: 'Pricing', href: '/pricing' },
+      { id: 'post', href: '/dashboard/new-offer' },
+      { id: 'pricing', href: '/pricing' },
       // The pages below, down to the end of the file, don't exist yet
-      { label: 'Hiring guide', href: '/hiring-guide' },
-      { label: 'Customer stories', href: '/customers' }
+      { id: 'hiringGuide', href: '/hiring-guide' },
+      { id: 'customers', href: '/customers' }
     ]
   },
   {
-    title: 'Resources',
+    id: 'resources',
     links: [
-      { label: 'Blog', href: '/blog' },
-      { label: 'Salary report', href: '/salary-report' },
-      { label: 'Interview prep', href: '/interview-prep' },
-      { label: 'Help center', href: '/help' },
-      { label: 'Changelog', href: '/changelog' }
+      { id: 'blog', href: '/blog' },
+      { id: 'salaryReport', href: '/salary-report' },
+      { id: 'interviewPrep', href: '/interview-prep' },
+      { id: 'help', href: '/help' },
+      { id: 'changelog', href: '/changelog' }
     ]
   },
   {
-    title: 'Company',
+    id: 'company',
     links: [
-      { label: 'About', href: '/about' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Press kit', href: '/press' },
-      { label: 'Contact', href: '/contact' }
+      { id: 'about', href: '/about' },
+      { id: 'careers', href: '/careers' },
+      { id: 'press', href: '/press' },
+      { id: 'contact', href: '/contact' }
     ]
   }
 ];
 
-export const LEGAL_LINKS: Readonly<FooterLink[]> = [
-  { label: 'Privacy', href: '/privacy' },
-  { label: 'Terms', href: '/terms' },
-  { label: 'Cookies', href: '/cookies' },
-  { label: 'Security', href: '/security' }
+export const LEGAL_LINKS: Readonly<FooterLinkT[]> = [
+  { id: 'privacy', href: '/privacy' },
+  { id: 'terms', href: '/terms' },
+  { id: 'cookies', href: '/cookies' },
+  { id: 'security', href: '/security' }
 ];

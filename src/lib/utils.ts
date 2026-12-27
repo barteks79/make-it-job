@@ -1,4 +1,3 @@
-import { countDaysAgo } from '@/lib/date';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -17,35 +16,6 @@ export function createFilterQuery(searchParams: URLSearchParams, name: string, v
 
   return newUrl.toString();
 }
-
-export function createRelativeDate(date: Date) {
-  const daysAgo = countDaysAgo(date);
-
-  if (daysAgo === -1) return 'upcoming';
-  if (daysAgo === 0) return 'today';
-  if (daysAgo === 1) return '1 day ago';
-
-  if (daysAgo > 1 && daysAgo < 7) {
-    return `${daysAgo} days ago`;
-  }
-
-  if (daysAgo >= 7 && daysAgo < 14) {
-    return 'week ago';
-  }
-
-  if (daysAgo >= 14 && daysAgo <= 30) {
-    return `${Math.floor(daysAgo / 7)} weeks ago`;
-  }
-
-  return 'month ago';
-}
-
-export const formatSalary = (salary: number) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0
-  }).format(salary);
 
 export const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

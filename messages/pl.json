@@ -1,0 +1,1054 @@
+{
+  "Navigation": {
+    "completeProfile": "Uzupełnij profil",
+    "createAccount": "Załóż konto",
+    "home": "Start",
+    "dashboard": "Panel",
+    "applications": "Aplikacje",
+    "inbox": "Wiadomości",
+    "myOffers": "Moje oferty",
+    "newOffer": "Nowa oferta",
+    "account": "Konto",
+    "profile": "Profil",
+    "usage": "Wykorzystanie",
+    "settings": "Ustawienia",
+    "offer": "Oferta",
+    "edit": "Edycja",
+    "signOut": "Wyloguj się",
+    "main": "Główna",
+    "myApplications": "Moje aplikacje",
+    "signIn": "Zaloguj się",
+    "menu": {
+      "profile": "Uzupełnij profil, który widzą pracodawcy.",
+      "settings": "Zmień ustawienia konta i wyglądu.",
+      "inbox": "Czytaj wiadomości od firm i odpowiadaj na nie.",
+      "applications": "Śledź swoje aplikacje i ich status.",
+      "myOffers": "Zobacz statystyki swoich ofert i kandydatów.",
+      "newOffer": "Dodaj ofertę pracy swojej firmy.",
+      "usage": "Zobacz swój plan i ile z niego wykorzystujesz.",
+      "allOffers": "Przeglądaj wszystkie dostępne oferty i dopasuj filtry do siebie.",
+      "web": "Tworzenie i rozwijanie aplikacji internetowych.",
+      "webTitle": "Aplikacje webowe",
+      "design": "Projektowanie grafiki i doświadczeń użytkownika.",
+      "designTitle": "Projektowanie",
+      "security": "Ochrona systemów, sieci i danych przed atakami.",
+      "securityTitle": "Cyberbezpieczeństwo"
+    },
+    "offers": "Oferty",
+    "allOffers": "Wszystkie oferty",
+    "bookmarks": "Zapisane",
+    "pricing": "Cennik",
+    "signUp": "Załóż konto",
+    "profilePicture": "Zdjęcie profilowe",
+    "openMenu": "Otwórz menu",
+    "language": "Język",
+    "landing": {
+      "offers": "Oferty",
+      "salaries": "Pensje",
+      "applying": "Aplikowanie",
+      "companies": "Dla firm",
+      "pricing": "Cennik"
+    }
+  },
+  "Landing": {
+    "applying": {
+      "title": "Wszystkie aplikacje na jednej liście.",
+      "example": "Przykładowa lista aplikacji",
+      "caption": "Przykładowe aplikacje",
+      "applied": "Wysłano",
+      "features": {
+        "save": {
+          "title": "Zapisz na później",
+          "text": "Dodaj do zapisanych oferty, które Ci się podobają. Poczekają w jednym miejscu, aż się zdecydujesz."
+        },
+        "apply": {
+          "title": "Aplikuj dwoma kliknięciami",
+          "text": "Sprawdź podsumowanie i wyślij. Twój profil zastępuje formularz."
+        },
+        "answer": {
+          "title": "Zobacz każdą odpowiedź",
+          "text": "Każda aplikacja ma status, więc wiesz, kto odpowiedział, a na kogo jeszcze czekasz."
+        }
+      }
+    },
+    "closing": {
+      "title": "Jeden profil do każdej aplikacji.",
+      "text": "Aplikowanie jest darmowe i bez limitów. Możesz się rozejrzeć, zanim założysz konto."
+    },
+    "browseOffers": "Przeglądaj oferty",
+    "companies": {
+      "title": "Szukasz ludzi do zespołu IT?",
+      "text": "Kandydaci aplikują profilem: kim są, z czym pracują i z załączonym CV. Pierwsze ogłoszenie dodasz za darmo.",
+      "postOffer": "Dodaj ofertę",
+      "seePlans": "Zobacz plany dla firm"
+    },
+    "candidate": {
+      "label": "Przykładowy profil kandydata",
+      "caption": "Przykładowy profil",
+      "skills": "Umiejętności",
+      "biography": "Frontend developerka z pięcioletnim doświadczeniem w design systemach. Lubię szybkie strony i małe pull requesty."
+    },
+    "finder": {
+      "label": "Znajdź pracę",
+      "openThese": "Otwórz te oferty",
+      "browseAll": "Przeglądaj wszystkie oferty",
+      "noMatches": "Nikt dziś nie szuka dokładnie takiej osoby. Spróbuj innego trybu pracy albo niższej pensji.",
+      "sentence": "Szukam <experience></experience>, <workType></workType>, <jobType></jobType>, z pensją <minSalary></minSalary>.",
+      "experienceLabel": "Doświadczenie",
+      "workTypeLabel": "Tryb pracy",
+      "jobTypeLabel": "Wymiar pracy",
+      "minSalaryLabel": "Roczna pensja",
+      "matches": "{count, plural, one {pasująca oferta} few {pasujące oferty} other {pasujących ofert}}",
+      "options": {
+        "anyExperience": "stanowiska na dowolnym poziomie",
+        "junior": "stanowiska juniorskiego",
+        "mid": "stanowiska na poziomie mid",
+        "senior": "stanowiska seniorskiego",
+        "anywhere": "gdziekolwiek",
+        "remote": "zdalnie",
+        "onSite": "stacjonarnie",
+        "hybrid": "hybrydowo",
+        "anyJobType": "w dowolnym wymiarze",
+        "fullTime": "na pełny etat",
+        "partTime": "na część etatu",
+        "freelance": "jako freelancer",
+        "internship": "na stażu",
+        "anySalary": "w dowolnej wysokości",
+        "minSalary": "od {amount, number, salary}"
+      }
+    },
+    "salaries": {
+      "empty": "Nie ma teraz otwartych ofert.",
+      "from": "Od {amount, number, salary}",
+      "thousands": "{amount}k $",
+      "offer": "{position} w {company}, {salary, number, salary}",
+      "title": "Każda oferta pokazuje pensję.",
+      "text": "Firma nie może dodać oferty bez kwoty. Oto otwarte teraz oferty, ułożone według rocznej pensji."
+    },
+    "hero": {
+      "beforeIt": "Praca w",
+      "afterIt": "dla Ciebie.",
+      "text": "Oferty dla programistów, projektantów i inżynierów. Powiedz w jednym zdaniu, czego szukasz, i sprawdź, kto rekrutuje."
+    }
+  },
+  "Plans": {
+    "included": "W planie",
+    "notIncluded": "Poza planem",
+    "descriptions": {
+      "free": "Wszystko, czego potrzebujesz, aby znaleźć pracę w IT.",
+      "premium": "Dla osób, które chcą szukać szybciej i dokładniej.",
+      "business": "Dla firm i rekruterów, którzy zatrudniają regularnie."
+    },
+    "groups": {
+      "search": "Szukanie pracy",
+      "hiring": "Rekrutacja",
+      "support": "Pomoc"
+    },
+    "features": {
+      "applications": "Aplikacje na oferty",
+      "tracking": "Śledzenie aplikacji",
+      "bookmarks": "Zapisane oferty",
+      "profile": "Profil publiczny z CV",
+      "sorting": "Sortowanie według preferencji",
+      "filters": "Zaawansowane filtry",
+      "jobPosts": "Ogłoszenia o pracę",
+      "analytics": "Statystyki",
+      "team": "Praca zespołowa",
+      "support": "Priorytetowa pomoc"
+    },
+    "limits": {
+      "unlimited": "Bez limitu",
+      "jobPostsTotal": "{count}",
+      "jobPostsPerMonth": "{count} miesięcznie"
+    },
+    "change": {
+      "newOffer": "Nowa oferta",
+      "loss": "Twoje oferty zostają na stronie. Stracisz:",
+      "demo": "To wersja demonstracyjna, więc nie pobieramy żadnej opłaty.",
+      "notNow": "Nie teraz",
+      "confirmUpgrade": "Zmień plan teraz",
+      "done": "Masz teraz plan {plan}",
+      "upgrade": "Przejdź na {plan}",
+      "switch": "Wróć do planu {plan}",
+      "price": "{price, number, salary} miesięcznie. Nowy limit działa od razu.",
+      "keep": "Zostaw {plan}"
+    }
+  },
+  "Pricing": {
+    "createAccount": "Załóż konto",
+    "currentPlan": "Obecny plan",
+    "comparison": {
+      "caption": "Funkcje każdego planu",
+      "feature": "Funkcja"
+    },
+    "recommended": "Polecany",
+    "perMonth": "miesięcznie",
+    "includes": "Zawiera",
+    "browseOffers": "Przeglądaj oferty",
+    "jobPosts": {
+      "title": "Rekrutujesz? Pierwsze ogłoszenie jest darmowe",
+      "text": "Zacznij od jednej oferty i zobacz, kto się zgłosi. Gdy zespół urośnie, plan może urosnąć razem z nim.",
+      "total": "{count, plural, one {# ogłoszenie} few {# ogłoszenia} other {# ogłoszeń}}",
+      "perMonth": "{count, plural, one {# ogłoszenie} few {# ogłoszenia} other {# ogłoszeń}} miesięcznie"
+    },
+    "journey": {
+      "picture": {
+        "apply": "Aplikuj",
+        "applied": "Wysłano",
+        "yourProfile": "Twój profil",
+        "yourApplications": "Twoje aplikacje"
+      },
+      "title": "Od oferty do odpowiedzi",
+      "steps": {
+        "find": {
+          "title": "Znajdź pasującą ofertę",
+          "description": "Filtruj po pensji, doświadczeniu i trybie pracy, aż zostaną tylko właściwe oferty."
+        },
+        "apply": {
+          "title": "Aplikuj jednym profilem",
+          "description": "Dodaj opis, umiejętności i CV raz, a potem aplikuj na tyle ofert, na ile chcesz."
+        },
+        "follow": {
+          "title": "Śledź każdą odpowiedź",
+          "description": "Zobacz na jednej liście, które aplikacje czekają, a które przyjęto lub odrzucono."
+        }
+      },
+      "filters": {
+        "frontend": "Frontend",
+        "remote": "Zdalnie",
+        "salary": "90k $+"
+      }
+    },
+    "hero": {
+      "title": "Twoja kolejna praca w IT zaczyna się za darmo",
+      "text": "Przeglądaj oferty IT, aplikuj bez limitów i śledź każdą odpowiedź w jednym miejscu.",
+      "comparePlans": "Porównaj plany"
+    },
+    "plans": {
+      "title": "Plany dla szukających pracy i dla firm",
+      "text": "Aplikowanie jest darmowe i bez limitów w każdym planie. Płatne plany dają więcej ogłoszeń i lepsze narzędzia.",
+      "note": "Ceny są w dolarach amerykańskich. To wersja demonstracyjna, więc nie pobieramy opłat."
+    },
+    "startWith": "Zacznij z planem {plan}",
+    "upgradeTo": "Przejdź na {plan}",
+    "switchTo": "Zmień na {plan}",
+    "everythingIn": "Wszystko z planu {plan}, a do tego",
+    "freeStatement": "Aplikowanie jest darmowe.\nŚledzenie jest darmowe.\nTwój profil jest darmowy.\nPłacisz, gdy chcesz więcej."
+  },
+  "Auth": {
+    "orWithEmail": "albo przez e-mail",
+    "hidePassword": "Ukryj hasło",
+    "showPassword": "Pokaż hasło",
+    "providerError": "Nie udało się połączyć z tym kontem. Spróbuj ponownie.",
+    "redirecting": "Przekierowujemy...",
+    "completeProfile": {
+      "showcaseTitle": "Tak zobaczą Cię pracodawcy",
+      "showcaseText": "Profil uzupełnia się na bieżąco. Wszystko możesz później zmienić.",
+      "finishLater": "Dokończ później",
+      "picture": "Zdjęcie profilowe",
+      "biography": "O mnie",
+      "back": "Wstecz",
+      "skip": "Pomiń",
+      "finish": "Zakończ",
+      "continue": "Dalej",
+      "saveError": "Nie udało się zapisać zmian. Spróbuj ponownie.",
+      "step": "Krok {current} z {total}",
+      "steps": {
+        "name": {
+          "title": "Jak się nazywasz?",
+          "description": "Pracodawcy zobaczą to na górze Twojego profilu."
+        },
+        "about": {
+          "title": "Opowiedz o sobie",
+          "description": "Zdjęcie i kilka zdań o tym, czym się zajmujesz."
+        },
+        "skills": {
+          "title": "Z czym pracujesz?",
+          "description": "Dodaj technologie i narzędzia, które znasz najlepiej."
+        },
+        "resume": {
+          "title": "Dodaj CV",
+          "description": "Prześlij je raz i trzymaj w swoim profilu."
+        }
+      }
+    },
+    "rememberMe": "Zapamiętaj mnie",
+    "forgotPassword": "Nie pamiętasz hasła?",
+    "email": "E-mail",
+    "emailPlaceholder": "ty@example.com",
+    "password": "Hasło",
+    "passwordPlaceholder": "Wpisz hasło",
+    "signIn": {
+      "submit": "Zaloguj się",
+      "pending": "Logujemy...",
+      "title": "Witaj ponownie",
+      "text": "Zaloguj się, aby przejść do swojego konta.",
+      "question": "Nie masz konta?",
+      "switch": "Załóż konto",
+      "showcaseTitle": "Najnowsze oferty",
+      "showcaseText": "Zaloguj się, aby aplikować, albo zapisz najlepsze na później."
+    },
+    "signUp": {
+      "pathLabel": "Profil z umiejętnościami i CV wysłany z trzema aplikacjami: jedną odrzuconą, jedną przyjętą i jedną oczekującą.",
+      "yourProfile": "Twój profil",
+      "confirmPassword": "Potwierdź hasło",
+      "confirmPlaceholder": "Powtórz hasło",
+      "submit": "Załóż konto",
+      "pending": "Zakładamy konto...",
+      "title": "Załóż konto",
+      "text": "Aplikuj na oferty i dodaj jedną własną za darmo.",
+      "question": "Masz już konto?",
+      "switch": "Zaloguj się",
+      "showcaseTitle": "Jeden profil do każdej aplikacji",
+      "showcaseText": "Wypełnij go raz, a potem śledź każdą odpowiedź w jednym miejscu.",
+      "passwordPlaceholder": "Co najmniej {min} znaków"
+    },
+    "continueWith": "Kontynuuj z {provider}"
+  },
+  "Dates": {
+    "upcoming": "wkrótce",
+    "today": "dzisiaj",
+    "daysAgo": "{count, plural, one {wczoraj} few {# dni temu} other {# dni temu}}",
+    "weeksAgo": "{count, plural, one {tydzień temu} few {# tygodnie temu} other {# tygodni temu}}",
+    "monthAgo": "ponad miesiąc temu"
+  },
+  "Options": {
+    "all": "Wszystkie",
+    "experience": {
+      "Junior": "Junior",
+      "Mid": "Mid",
+      "Senior": "Senior"
+    },
+    "jobType": {
+      "Full time": "Pełny etat",
+      "Part-time": "Część etatu",
+      "Freelance": "Freelance",
+      "Internship": "Staż"
+    },
+    "workType": {
+      "Remote": "Zdalnie",
+      "Hybrid": "Hybrydowo",
+      "On-site": "Stacjonarnie"
+    },
+    "status": {
+      "Pending": "Oczekuje",
+      "Accepted": "Przyjęta",
+      "Rejected": "Odrzucona"
+    },
+    "language": {
+      "en": "Angielski",
+      "pl": "Polski"
+    }
+  },
+  "Errors": {
+    "passwordTooShort": "Hasło musi mieć co najmniej {limit} znaków.",
+    "passwordTooLong": "Hasło może mieć najwyżej {limit} znaków.",
+    "currentPasswordRequired": "Podaj obecne hasło.",
+    "confirmPasswordRequired": "Potwierdź hasło.",
+    "passwordsDiffer": "Hasła nie są takie same.",
+    "invalidEmail": "Podaj poprawny adres e-mail.",
+    "otherEmail": "To nie jest adres e-mail Twojego konta.",
+    "emailInUse": "Ten adres e-mail jest już zajęty.",
+    "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+    "unknownAuth": "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
+    "subjectRequired": "Wpisz temat.",
+    "messageRequired": "Najpierw napisz wiadomość.",
+    "textTooLong": "Użyj najwyżej {limit, number} znaków.",
+    "positionRequired": "Wpisz stanowisko.",
+    "experienceRequired": "Wybierz poziom doświadczenia.",
+    "jobTypeRequired": "Wybierz wymiar pracy.",
+    "workTypeRequired": "Wybierz tryb pracy.",
+    "salaryRange": "Podaj roczną pensję od {limit, number, salary} do {maxLimit, number, salary}.",
+    "descriptionRequired": "Opisz pracę w kilku zdaniach.",
+    "tagRequired": "Dodaj co najmniej jedną technologię.",
+    "tooManyTags": "Dodaj najwyżej {limit} technologii.",
+    "responsibilityRequired": "Dodaj co najmniej jeden obowiązek.",
+    "requirementRequired": "Dodaj co najmniej jedno wymaganie.",
+    "tooManyLines": "Dodaj najwyżej {limit} pozycji.",
+    "lineTooLong": "Każda pozycja może mieć najwyżej {limit} znaków.",
+    "companyNameRequired": "Podaj nazwę firmy.",
+    "companyDescriptionRequired": "Napisz, czym zajmuje się firma.",
+    "cityRequired": "Podaj miasto albo wybierz pracę zdalną.",
+    "languageRequired": "Wybierz co najmniej jeden język oferty.",
+    "conversationMissing": "Ta rozmowa nie istnieje.",
+    "messageNotSent": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+    "statusMissing": "Taki status nie istnieje.",
+    "applicationMissing": "Ta aplikacja nie istnieje.",
+    "statusNotChanged": "Nie udało się zmienić statusu. Spróbuj ponownie.",
+    "offerMissing": "Ta oferta nie istnieje.",
+    "changesNotSaved": "Nie udało się zapisać zmian. Spróbuj ponownie.",
+    "offerNotChanged": "Nie udało się zmienić oferty. Spróbuj ponownie.",
+    "jobPostsUsedUp": "Wszystkie ogłoszenia z Twojego planu są już wykorzystane.",
+    "companyNameTaken": "Firma o tej nazwie już istnieje.",
+    "offerNotPosted": "Nie udało się dodać oferty. Spróbuj ponownie.",
+    "offerClosed": "Ta oferta jest już zamknięta.",
+    "ownOffer": "To Twoja własna oferta.",
+    "applicationNotSent": "Nie udało się wysłać aplikacji. Spróbuj ponownie.",
+    "planMissing": "Taki plan nie istnieje.",
+    "planNotChanged": "Nie udało się zmienić planu. Spróbuj ponownie.",
+    "wrongPassword": "To nie jest Twoje obecne hasło.",
+    "tooManyAttempts": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
+    "tooManyAttemptsFor": "Zbyt wiele prób. Spróbuj ponownie za {limit} s.",
+    "unknown": "Coś poszło nie tak. Spróbuj ponownie później.",
+    "fileTooLarge": "Plik może mieć najwyżej {limit} MB.",
+    "fileTypeNotAccepted": "Ten rodzaj pliku nie jest obsługiwany.",
+    "tooManyFiles": "Możesz przesłać najwyżej {limit, plural, one {# plik} few {# pliki} other {# plików}}."
+  },
+  "Bookmarks": {
+    "title": "Zapisane oferty",
+    "sort": "Sortuj zapisane oferty",
+    "search": "Szukaj w zapisanych",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "applied": "wysłane aplikacje",
+    "averageSalary": "średnia pensja",
+    "salaryRange": "zakres pensji",
+    "empty": "Nie masz jeszcze zapisanych ofert",
+    "noMatchesHint": "Spróbuj nazwy stanowiska, firmy lub technologii.",
+    "emptyHint": "Użyj przycisku zakładki przy ofercie, aby zachować ją tu na później.",
+    "browseOffers": "Przeglądaj oferty",
+    "list": "Zapisane oferty",
+    "noMatches": "Brak zapisanych ofert pasujących do „{query}”",
+    "saved": "{count, plural, one {zapisana oferta} few {zapisane oferty} other {zapisanych ofert}}",
+    "order": {
+      "recent": "Ostatnio zapisane",
+      "latest": "Najnowsze oferty"
+    }
+  },
+  "OfferForm": {
+    "position": {
+      "title": "Stanowisko",
+      "description": "To, co kandydaci widzą jako pierwsze na liście.",
+      "placeholder": "Frontend Developer",
+      "summary": "Krótki opis",
+      "summaryPlaceholder": "Nad czym ta osoba będzie pracować, w jednym lub dwóch zdaniach"
+    },
+    "conditions": {
+      "title": "Warunki",
+      "description": "Każda oferta musi pokazywać pensję.",
+      "salary": "Roczna pensja w dolarach",
+      "experience": "Doświadczenie",
+      "jobType": "Wymiar pracy",
+      "workType": "Tryb pracy",
+      "location": "Lokalizacja",
+      "locationHint": "Przy pracy zdalnej może zostać puste.",
+      "locationPlaceholder": "Warszawa, Polska"
+    },
+    "stack": {
+      "title": "Technologie",
+      "description": "Z czym ta osoba będzie pracować.",
+      "suggestions": "Proponowane technologie",
+      "add": "Dodaj technologię",
+      "placeholder": "Wpisz technologię i naciśnij Enter"
+    },
+    "details": {
+      "title": "Szczegóły",
+      "description": "Każdą pozycję wpisz w osobnej linii.",
+      "responsibilities": "Obowiązki",
+      "requirements": "Wymagania",
+      "responsibilitiesPlaceholder": "Tworzenie nowych funkcji\nPrzegląd kodu zespołu",
+      "requirementsPlaceholder": "2 lata doświadczenia z Reactem\nDobra znajomość angielskiego"
+    },
+    "company": {
+      "title": "Twoja firma",
+      "description": "Tylko ten jeden raz. Kolejne oferty też jej użyją.",
+      "name": "Nazwa",
+      "namePlaceholder": "Wpisz nazwę firmy",
+      "about": "O firmie",
+      "aboutPlaceholder": "Co robicie i dla kogo"
+    },
+    "choose": "Wybierz",
+    "preview": {
+      "company": "Twoja firma",
+      "label": "Podgląd oferty",
+      "title": "Podgląd dla kandydatów",
+      "position": "Twoje stanowisko",
+      "summary": "Tu pojawi się krótki opis.",
+      "salary": "Roczna pensja",
+      "experience": "Doświadczenie",
+      "location": "Lokalizacja",
+      "about": "O pracy",
+      "requirements": "Wymagania",
+      "notSet": "Nie podano"
+    },
+    "edit": {
+      "title": "Edytuj ofertę",
+      "text": "Kandydaci zobaczą zmiany zaraz po zapisaniu.",
+      "submit": "Zapisz zmiany",
+      "pending": "Zapisujemy...",
+      "error": "Zmian nie zapisano",
+      "cancel": "Anuluj"
+    },
+    "new": {
+      "title": "Nowa oferta",
+      "text": "Kandydaci zobaczą ją zaraz po dodaniu.",
+      "submit": "Dodaj ofertę",
+      "pending": "Dodajemy...",
+      "error": "Oferty nie dodano",
+      "left": "Zostało {remaining} z {limit, plural, one {# ogłoszenia} other {# ogłoszeń}}"
+    },
+    "language": {
+      "title": "Język oferty",
+      "description": "Wybierz oba, aby podać teksty w każdym z nich. To nadal jedno ogłoszenie.",
+      "tabs": "Język tekstów",
+      "hasErrors": "Czegoś tu brakuje"
+    }
+  },
+  "Usage": {
+    "comparePlans": "Porównaj plany",
+    "badge": {
+      "reached": "Limit wykorzystany",
+      "near": "Blisko limitu"
+    },
+    "limit": {
+      "title": "Masz już maksymalną liczbę ogłoszeń w swoim planie",
+      "seeUsage": "Zobacz wykorzystanie",
+      "monthly": "Plan {plan} obejmuje {limit, plural, one {# ogłoszenie} few {# ogłoszenia} other {# ogłoszeń}} miesięcznie. Kolejną ofertę dodasz {date, date, utcDay}.",
+      "total": "Plan {plan} obejmuje {limit, plural, one {# ogłoszenie} few {# ogłoszenia} other {# ogłoszeń}}."
+    },
+    "plan": {
+      "title": "Plan",
+      "description": "Co obejmuje Twoje konto.",
+      "cancel": "Zrezygnuj z planu",
+      "price": "{price, number, salary} miesięcznie",
+      "upgrade": "Przejdź na {plan}"
+    },
+    "jobPosts": {
+      "title": "Ogłoszenia",
+      "total": "Wszystkie oferty, które kiedykolwiek dodano.",
+      "usedUp": "Wszystkie ogłoszenia z Twojego planu są już wykorzystane.",
+      "monthly": "Oferty dodane w tym miesiącu. Limit odnowi się {date, date, utcDay}.",
+      "remaining": "Możesz dodać jeszcze {count, plural, one {# ofertę} few {# oferty} other {# ofert}}.",
+      "nextOn": "Kolejną ofertę dodasz {date, date, utcDay}."
+    },
+    "newOffer": "Nowa oferta",
+    "applications": {
+      "title": "Aplikacje",
+      "description": "Darmowe i bez limitu w każdym planie.",
+      "sent": "wysłanych, bez limitu"
+    },
+    "counted": {
+      "label": "Oferty wliczane do limitu",
+      "view": "Zobacz ofertę",
+      "posted": "Dodano"
+    },
+    "title": "Wykorzystanie",
+    "text": "Twój plan i to, ile z niego już wykorzystujesz.",
+    "upgrade": {
+      "title": "Zyskaj {count, plural, few {# ogłoszenia} other {# ogłoszeń}} co miesiąc",
+      "beforeRunningOut": "Przejdź na {plan}, zanim się skończą.",
+      "postToday": "Przejdź na {plan} i dodaj kolejną ofertę jeszcze dziś.",
+      "action": "Przejdź wyżej za {price, number, salary} miesięcznie",
+      "now": "Teraz {limit}",
+      "next": "{plan} {limit} miesięcznie",
+      "remaining": "W tym miesiącu {count, plural, one {zostało tylko # ogłoszenie} few {zostały tylko # ogłoszenia} other {zostało tylko # ogłoszeń}}.",
+      "freeUsed": "Darmowe ogłoszenie jest już wykorzystane.",
+      "allUsed": "Limit ({limit, plural, one {# ogłoszenie} few {# ogłoszenia} other {# ogłoszeń}}) jest już wykorzystany, a kolejne ogłoszenia pojawią się {date, date, utcDay}."
+    },
+    "meter": {
+      "ofLimit": "z {limit}",
+      "value": "Wykorzystano {used} z {limit}"
+    }
+  },
+  "Applications": {
+    "viewOffer": "Zobacz ofertę",
+    "empty": "Nie masz jeszcze aplikacji",
+    "emptyWithStatusHint": "Tu pojawią się aplikacje z tym statusem.",
+    "emptyHint": "Aplikuj na ofertę, aby śledzić ją w tym miejscu.",
+    "browseOffers": "Przeglądaj oferty",
+    "title": "Aplikacje",
+    "text": "Oferty, na które aplikujesz, i ich status.",
+    "applied": "Wysłano",
+    "emptyWithStatus": {
+      "Pending": "Brak oczekujących aplikacji",
+      "Accepted": "Brak przyjętych aplikacji",
+      "Rejected": "Brak odrzuconych aplikacji"
+    }
+  },
+  "Inbox": {
+    "allRead": {
+      "title": "Brak nieprzeczytanych wiadomości",
+      "text": "Wszystko od firm jest już przeczytane."
+    },
+    "unread": "Nieprzeczytana",
+    "missing": {
+      "title": "Nie znaleziono wiadomości",
+      "text": "Mogła zniknąć razem z ofertą.",
+      "back": "Wróć do wiadomości"
+    },
+    "you": "Ty",
+    "back": "Wróć do wiadomości",
+    "status": "Status aplikacji:",
+    "viewOffer": "Zobacz ofertę",
+    "none": {
+      "title": "Nie wybrano wiadomości",
+      "text": "Wybierz wiadomość z listy, aby ją tu przeczytać."
+    },
+    "tabs": {
+      "all": "Wszystkie",
+      "unread": "Nieprzeczytane"
+    },
+    "thread": "Wiadomości w tej rozmowie",
+    "empty": {
+      "title": "Nie masz jeszcze wiadomości",
+      "text": "Gdy firma odpowie na Twoją aplikację, znajdziesz tu jej wiadomość.",
+      "applications": "Zobacz swoje aplikacje"
+    },
+    "reply": {
+      "pending": "Wysyłamy...",
+      "submit": "Wyślij",
+      "placeholder": "Odpowiedz: {name}"
+    },
+    "title": "Wiadomości",
+    "text": "Wiadomości od firm, do których aplikujesz.",
+    "list": "Wiadomości",
+    "content": "Rozmowa"
+  },
+  "MyOffers": {
+    "missingApplicant": {
+      "title": "Nie znaleziono aplikacji",
+      "text": "Ta osoba mogła usunąć swoje konto."
+    },
+    "backToApplicants": "Wróć do listy osób",
+    "tabs": {
+      "profile": "Profil",
+      "messages": "Wiadomości"
+    },
+    "unread": "Nieprzeczytane",
+    "applied": "Zgłoszenie wysłano",
+    "candidate": {
+      "about": "O kandydacie",
+      "noAbout": "Ta osoba nic o sobie nie napisała.",
+      "skills": "Umiejętności",
+      "noSkills": "Nie dodano umiejętności.",
+      "resume": "CV",
+      "noResume": "Nie dodano CV."
+    },
+    "noneWithStatus": "Brak aplikacji z tym statusem.",
+    "noSkills": "Nie dodano umiejętności",
+    "newReply": "Nowa odpowiedź",
+    "applicants": "Kandydaci",
+    "applicantDetails": "Szczegóły kandydata",
+    "noneSelected": {
+      "title": "Nikogo nie wybrano",
+      "text": "Wybierz osobę z listy, aby zobaczyć jej profil i do niej napisać."
+    },
+    "noApplicants": {
+      "title": "Nie ma jeszcze aplikacji",
+      "closed": "Ta oferta jest zamknięta, więc nikt nie może aplikować. Otwórz ją ponownie, aby zbierać aplikacje.",
+      "open": "Tu pojawią się osoby, które zaaplikują na tę ofertę."
+    },
+    "message": {
+      "templates": "Zacznij od szablonu:",
+      "subject": "Temat",
+      "subjectPlaceholder": "Twoja aplikacja",
+      "body": "Wiadomość",
+      "pending": "Wysyłamy...",
+      "submit": "Wyślij",
+      "bodyPlaceholder": "Napisz do: {name}...",
+      "hint": "{name} znajdzie ją w Wiadomościach i będzie mieć możliwość odpowiedzi."
+    },
+    "status": {
+      "reject": "Odrzuć",
+      "accept": "Przyjmij",
+      "label": "Status aplikacji:",
+      "undo": "Cofnij"
+    },
+    "numbers": {
+      "views": "Wyświetlenia",
+      "applications": "Aplikacje",
+      "rate": "Współczynnik aplikacji",
+      "rateHint": "Aplikacje na wyświetlenie",
+      "pending": "Do oceny",
+      "pendingHint": "Czekają na Twoją decyzję",
+      "open": "Otwarte oferty",
+      "noneClosed": "Żadna nie jest zamknięta",
+      "recent": "{count} w ostatnich {days} dniach",
+      "closed": "{count, plural, one {# zamknięta} few {# zamknięte} other {# zamkniętych}}"
+    },
+    "edit": "Edytuj",
+    "statistics": "Statystyki",
+    "empty": {
+      "title": "Nie masz jeszcze ofert",
+      "text": "Dodaj ofertę, aby zobaczyć tu, ile osób ją otwiera i kto aplikuje."
+    },
+    "newOffer": "Nowa oferta",
+    "menu": {
+      "closed": "Oferta zamknięta",
+      "opened": "Oferta otwarta ponownie",
+      "view": "Zobacz jak kandydat",
+      "open": "Otwórz ponownie",
+      "close": "Zamknij ofertę",
+      "confirmTitle": "Zamknąć tę ofertę?",
+      "label": "Działania dla oferty {position}",
+      "confirmText": "Oferta {position} zniknie z listy ofert i nikt nowy nie będzie mógł aplikować. Aplikacje i wiadomości zostaną, a ofertę możesz otworzyć ponownie w każdej chwili. Nadal wlicza się do limitu Twojego planu."
+    },
+    "cancel": "Anuluj",
+    "missing": {
+      "title": "Nie znaleziono oferty",
+      "text": "Nie istnieje albo należy do innego konta.",
+      "back": "Wróć do swoich ofert"
+    },
+    "states": {
+      "closed": "Zamknięta",
+      "open": "Otwarta"
+    },
+    "title": "Moje oferty",
+    "text": "Jak radzą sobie Twoje oferty i kto na nie aplikuje.",
+    "offers": "Oferty",
+    "noClosed": "Nie masz zamkniętych ofert.",
+    "noOpen": "Nie masz otwartych ofert.",
+    "posted": "Dodano",
+    "newReplies": "{count, plural, one {# nowa odpowiedź} few {# nowe odpowiedzi} other {# nowych odpowiedzi}}",
+    "chart": {
+      "title": "Ostatnie {days} dni",
+      "label": "{metric} w każdym z ostatnich {days} dni. Użyj strzałek, aby je odczytać",
+      "views": "{count, plural, one {# wyświetlenie} few {# wyświetlenia} other {# wyświetleń}}",
+      "applications": "{count, plural, one {# aplikacja} few {# aplikacje} other {# aplikacji}}"
+    },
+    "filter": {
+      "all": "Wszystkie",
+      "open": "Otwarte",
+      "closed": "Zamknięte"
+    },
+    "templates": {
+      "interview": {
+        "label": "Rozmowa",
+        "subject": "Zaproszenie na rozmowę",
+        "body": "Cześć {name},\n\ndziękujemy za aplikację na stanowisko {position}. Twój profil nam się spodobał i chcemy zaprosić Cię na krótką rozmowę wideo.\n\nJakie dni i godziny pasują Ci najbardziej w przyszłym tygodniu?\n\nPozdrawiamy,\n{company}"
+      },
+      "questions": {
+        "label": "Pytania",
+        "subject": "Kilka pytań o Twoją aplikację",
+        "body": "Cześć {name},\n\ndziękujemy za aplikację na stanowisko {position}. Zanim przejdziemy dalej, chcemy zapytać:\n\n1. Od kiedy możesz zacząć pracę?\n2. Z którego swojego projektu masz największą satysfakcję?\n\nPozdrawiamy,\n{company}"
+      },
+      "rejection": {
+        "label": "Odmowa",
+        "subject": "Twoja aplikacja",
+        "body": "Cześć {name},\n\ndziękujemy za zainteresowanie stanowiskiem {position} i czas poświęcony na aplikację. Tym razem wybraliśmy inne osoby.\n\nŻyczymy powodzenia i mamy nadzieję, że jeszcze do nas zaaplikujesz.\n\nPozdrawiamy,\n{company}"
+      }
+    }
+  },
+  "Profile": {
+    "biography": {
+      "title": "O mnie",
+      "placeholder": "Opowiedz nam o sobie",
+      "description": "Kilka zdań o Tobie i Twojej pracy."
+    },
+    "uploads": {
+      "change": "Zmień",
+      "removing": "Usuwamy...",
+      "remove": "Usuń",
+      "avatar": {
+        "hint": "PNG, JPG lub WebP, do 5 MB",
+        "choose": "Wybierz zdjęcie profilowe",
+        "drop": "Upuść tu zdjęcie profilowe albo wybierz plik",
+        "saveError": "Nie udało się zapisać zdjęcia. Spróbuj ponownie.",
+        "removeError": "Nie udało się usunąć zdjęcia. Spróbuj ponownie."
+      },
+      "resume": {
+        "hint": "PDF, DOC lub DOCX, do 10 MB",
+        "choose": "Wybierz CV",
+        "drop": "Upuść tu CV albo wybierz plik",
+        "saveError": "Nie udało się zapisać CV. Spróbuj ponownie.",
+        "removeError": "Nie udało się usunąć CV. Spróbuj ponownie."
+      },
+      "progress": "{sent} z {total}"
+    },
+    "picture": "Zdjęcie profilowe",
+    "name": {
+      "first": "Imię",
+      "firstPlaceholder": "Wpisz imię",
+      "last": "Nazwisko",
+      "lastPlaceholder": "Wpisz nazwisko",
+      "username": "Nazwa użytkownika",
+      "usernameHint": "Wpisz co najmniej jeden znak, który nie jest spacją",
+      "usernamePlaceholder": "Wpisz nazwę użytkownika"
+    },
+    "form": {
+      "saved": "Zmiany zapisane",
+      "unsaved": "Masz niezapisane zmiany",
+      "allSaved": "Wszystko jest zapisane",
+      "pending": "Zapisujemy...",
+      "submit": "Zapisz zmiany"
+    },
+    "basics": {
+      "title": "Podstawy",
+      "description": "Twoje zdjęcie i imię, które widzą pracodawcy."
+    },
+    "skills": {
+      "title": "Umiejętności",
+      "description": "Technologie i narzędzia, z którymi pracujesz.",
+      "suggestions": "Proponowane umiejętności",
+      "add": "Dodaj umiejętność",
+      "placeholder": "Wpisz umiejętność i naciśnij Enter"
+    },
+    "resume": {
+      "title": "CV",
+      "description": "Zapisuje się od razu po przesłaniu."
+    },
+    "preview": {
+      "label": "Podgląd profilu",
+      "title": "Podgląd dla pracodawców",
+      "username": "Twoja nazwa użytkownika",
+      "biography": "Tu pojawi się opis o Tobie.",
+      "noSkills": "Nie dodano jeszcze umiejętności.",
+      "noResume": "Nie dodano jeszcze CV."
+    },
+    "title": "Profil publiczny",
+    "text": "Pracodawcy zobaczą informacje, które tu podasz."
+  },
+  "Settings": {
+    "email": {
+      "title": "E-mail",
+      "description": "Adres Twojego konta.",
+      "verified": "Potwierdzony",
+      "notVerified": "Niepotwierdzony"
+    },
+    "methods": {
+      "title": "Sposoby logowania",
+      "description": "Zostaw co najmniej jeden, aby zawsze móc się zalogować.",
+      "only": "Twój jedyny sposób",
+      "notConnected": "Konto nie zostało połączone",
+      "connected": "Aktywny",
+      "active": "Loguj się kontem {provider}.",
+      "inactive": "Połącz konto {provider} z tym samym adresem e-mail.",
+      "connect": "Połącz",
+      "connectTo": "Połącz {provider}",
+      "connectError": "Nie udało się połączyć konta {provider}. Spróbuj ponownie."
+    },
+    "password": {
+      "active": "Loguj się e-mailem i hasłem.",
+      "inactive": "Dodaj hasło, aby logować się też e-mailem.",
+      "change": "Zmień",
+      "set": "Ustaw hasło"
+    },
+    "changePassword": {
+      "done": "Hasło zmienione",
+      "title": "Zmień hasło",
+      "text": "Tutaj pozostaniesz po zalogowaniu, a na innych urządzeniach nastąpi wylogowanie.",
+      "current": "Obecne hasło",
+      "new": "Nowe hasło",
+      "confirm": "Potwierdź nowe hasło",
+      "error": "Hasła nie zmieniono",
+      "pending": "Zmieniamy..."
+    },
+    "cancel": "Anuluj",
+    "deleteAccount": {
+      "title": "Usuń konto",
+      "question": "Usunąć konto?",
+      "text": "Konto zniknie od razu i nie da się go przywrócić. Stracisz:",
+      "profile": "profil, zdjęcie i CV",
+      "applications": "aplikacje i zapisane oferty",
+      "error": "Konta nie usunięto",
+      "description": "Tego nie da się cofnąć.",
+      "companies": "firmę <strong>{names}</strong> razem ze wszystkimi ofertami i wysłanymi na nie aplikacjami",
+      "confirm": "Aby potwierdzić, wpisz <strong>{email}</strong>"
+    },
+    "signInAgain": {
+      "title": "Zaloguj się ponownie, aby kontynuować",
+      "delete": "Od Twojego logowania minął ponad dzień. Aby chronić konto, zaloguj się ponownie, zanim je usuniesz.",
+      "change": "Od Twojego logowania minął ponad dzień. Aby chronić konto, zaloguj się ponownie, zanim to zmienisz.",
+      "action": "Zaloguj się ponownie"
+    },
+    "removeMethod": {
+      "retry": "Spróbuj ponownie",
+      "error": "Nie udało się usunąć tego sposobu logowania.",
+      "password": {
+        "action": "Usuń",
+        "title": "Usuń hasło",
+        "question": "Usunąć hasło?",
+        "text": "Logowanie e-mailem i hasłem przestanie działać. Nowe hasło możesz ustawić później.",
+        "done": "Hasło usunięte"
+      },
+      "provider": {
+        "action": "Odłącz",
+        "title": "Odłącz {provider}",
+        "question": "Odłączyć {provider}?",
+        "text": "Logowanie przez {provider} przestanie działać. Możesz połączyć je ponownie później.",
+        "done": "Odłączono {provider}"
+      }
+    },
+    "setPassword": {
+      "done": "Hasło ustawione",
+      "title": "Ustaw hasło",
+      "password": "Hasło",
+      "confirm": "Potwierdź hasło",
+      "error": "Hasła nie ustawiono",
+      "pending": "Zapisujemy...",
+      "submit": "Ustaw hasło",
+      "text": "Umożliwi Ci logowanie adresem {email} i tym hasłem."
+    },
+    "theme": {
+      "label": "Motyw",
+      "title": "Wygląd",
+      "description": "Zapisuje się w tej przeglądarce.",
+      "options": {
+        "light": "Jasny",
+        "dark": "Ciemny",
+        "system": "Systemowy"
+      }
+    },
+    "title": "Ustawienia",
+    "text": "Zdecyduj, jak się logujesz i jak wygląda aplikacja.",
+    "language": {
+      "title": "Język",
+      "description": "Język aplikacji. Oferty i wiadomości zostają w języku, w którym je napisano."
+    },
+    "linkErrors": {
+      "access_denied": "Łączenie zostało anulowane.",
+      "email_does_not_match": "To konto ma inny adres e-mail. Możesz łączyć tylko konta z takim samym adresem jak to.",
+      "account_already_linked_to_different_user": "To konto jest już połączone z kimś innym.",
+      "unable_to_link_account": "Adres e-mail tego konta nie jest potwierdzony. Potwierdź go u dostawcy i spróbuj ponownie.",
+      "default": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "Offers": {
+    "manage": "Zarządzaj ofertą",
+    "details": {
+      "label": "Szczegóły oferty",
+      "close": "Zamknij szczegóły oferty",
+      "resize": "Zmień szerokość szczegółów oferty",
+      "salary": "Roczna pensja",
+      "workType": "Tryb pracy",
+      "jobType": "Wymiar pracy",
+      "experience": "Doświadczenie",
+      "location": "Lokalizacja",
+      "posted": "Dodano",
+      "stack": "Technologie",
+      "about": "O pracy",
+      "requirements": "Wymagania",
+      "type": "Rodzaj",
+      "open": "Szczegóły",
+      "aboutCompany": "O firmie {company}"
+    },
+    "missing": {
+      "title": "Nie znaleziono oferty.",
+      "text": "Ta oferta nie jest już dostępna w naszym serwisie.",
+      "back": "Wróć"
+    },
+    "filters": {
+      "applyRange": "Zastosuj zakres",
+      "clear": "Wyczyść",
+      "date": "Data dodania",
+      "selectDate": "Wybierz datę",
+      "anytime": "Kiedykolwiek",
+      "last3days": "Ostatnie 3 dni",
+      "lastWeek": "Ostatni tydzień",
+      "lastMonth": "Ostatni miesiąc",
+      "jobType": "Wymiar pracy",
+      "workType": "Tryb pracy",
+      "experience": "Doświadczenie",
+      "minSalary": "Minimalna pensja",
+      "min": "Od",
+      "maxSalary": "Maksymalna pensja",
+      "max": "Do",
+      "title": "Filtry",
+      "salary": "Roczna pensja (USD)",
+      "language": "Język oferty"
+    },
+    "search": {
+      "clearJob": "Wyczyść wyszukiwanie pracy",
+      "clearLocation": "Wyczyść wyszukiwanie lokalizacji",
+      "job": "Szukaj pracy",
+      "location": "Szukaj lokalizacji"
+    },
+    "title": "Oferty",
+    "apply": {
+      "view": "Zobacz",
+      "closed": "Zamknięta",
+      "action": "Aplikuj",
+      "applied": "Wysłano",
+      "cancel": "Anuluj",
+      "pending": "Wysyłamy...",
+      "submit": "Wyślij aplikację",
+      "done": "Aplikacja do {company} wysłana"
+    },
+    "save": "Zapisz ofertę",
+    "columns": {
+      "salary": "Pensja",
+      "experience": "Doświadczenie",
+      "posted": "Dodano",
+      "offer": "Oferta",
+      "type": "Rodzaj",
+      "stack": "Technologie"
+    },
+    "empty": {
+      "title": "Żadna oferta nie pasuje do filtrów",
+      "text": "Zmień wyszukiwanie, wyczyść filtr albo poszerz zakres pensji, aby zobaczyć więcej."
+    },
+    "summary": {
+      "averageSalary": "średnia pensja",
+      "salaryRange": "zakres pensji",
+      "remote": "w pełni zdalnie",
+      "inView": "{count, plural, one {oferta na liście} few {oferty na liście} other {ofert na liście}}"
+    },
+    "sort": {
+      "label": "Sortuj oferty",
+      "latest": "Najnowsze",
+      "relevance": "Trafność",
+      "high-low": "Najwyższa pensja",
+      "low-high": "Najniższa pensja"
+    },
+    "view": {
+      "label": "Układ ofert",
+      "table": "Widok tabeli",
+      "cards": "Widok kart"
+    },
+    "list": "Oferty pracy",
+    "onlyIn": {
+      "en": "Ta oferta jest tylko po angielsku",
+      "pl": "Ta oferta jest tylko po polsku"
+    }
+  },
+  "Footer": {
+    "about": "Oferty pracy dla osób, które tworzą oprogramowanie, zawsze z podaną pensją.",
+    "label": "Stopka",
+    "sections": {
+      "jobs": "Znajdź pracę",
+      "companies": "Dla firm",
+      "resources": "Materiały",
+      "company": "Firma"
+    },
+    "links": {
+      "offers": "Wszystkie oferty",
+      "remote": "Praca zdalna",
+      "junior": "Dla juniorów",
+      "internships": "Staże",
+      "saved": "Zapisane oferty",
+      "post": "Dodaj ofertę",
+      "pricing": "Cennik",
+      "hiringGuide": "Poradnik rekrutacji",
+      "customers": "Historie klientów",
+      "blog": "Blog",
+      "salaryReport": "Raport płacowy",
+      "interviewPrep": "Przygotowanie do rozmowy",
+      "help": "Centrum pomocy",
+      "changelog": "Lista zmian",
+      "about": "O nas",
+      "careers": "Kariera",
+      "press": "Dla mediów",
+      "contact": "Kontakt",
+      "privacy": "Prywatność",
+      "terms": "Regulamin",
+      "cookies": "Pliki cookie",
+      "security": "Bezpieczeństwo"
+    }
+  },
+  "Common": {
+    "sortBy": "Sortuj",
+    "add": "Dodaj",
+    "more": "Więcej",
+    "close": "Zamknij",
+    "loading": "Wczytywanie",
+    "removeTag": "Usuń {name}",
+    "addTag": "Dodaj {name}"
+  },
+  "NotFound": {
+    "title": "Tej strony jeszcze nie ma",
+    "text": "Adres może być błędny albo jeszcze jej nie zbudowaliśmy. Oferty pracy są jednak tutaj.",
+    "browseOffers": "Przeglądaj oferty"
+  },
+  "Metadata": {
+    "description": "Make IT Job pomaga specjalistom IT szybko znaleźć dopasowane oferty pracy."
+  }
+}

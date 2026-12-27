@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm';
 import { countJobPosts } from '@/lib/plan/count-job-posts';
 import { JOB_POST_LIMITS } from '@/config/pricing';
 import type { TOffer } from '@/types/offer-schema';
+import { createPostValues } from './create-post-values';
 
 export type CreatePostError = 'LIMIT_REACHED' | 'COMPANY_NAME_TAKEN';
 
@@ -15,7 +16,7 @@ type CreatePostResult =
 
 // Saves the offer, and the company when it is the first offer of the user
 export async function createPost(userId: string, offer: TOffer): Promise<CreatePostResult> {
-  const { companyName, companyDescription, location, ...post } = offer;
+  const { companyName, companyDescription } = offer;
 
   return db.transaction(async tx => {
     // The lock makes offers sent at the same time wait for each other, so they can't pass the limit
@@ -47,7 +48,7 @@ export async function createPost(userId: string, offer: TOffer): Promise<CreateP
 
     const [{ postId }] = await tx
       .insert(posts)
-      .values({ ...post, location: location || null, companyId: company.id })
+      .values({ ...createPostValues(offer), companyId: company.id })
       .returning({ postId: posts.id });
 
     return { postId };

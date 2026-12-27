@@ -36,6 +36,13 @@
       "when": 1798403111240,
       "tag": "0004_manage_offers",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798408336278,
+      "tag": "0005_offer_language",
+      "breakpoints": true
     }
   ]
 }

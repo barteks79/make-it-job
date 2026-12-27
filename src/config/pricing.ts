@@ -2,20 +2,36 @@ export type PlanId = 'free' | 'premium' | 'business';
 
 export type Plan = {
   id: PlanId;
-  name: string;
-  description: string;
+  name: string; // the same in every language
   price: number; // US dollars per month
   isRecommended?: boolean;
 };
 
-// `true` and `false` mean included or not, a string is a limit
-export type PlanFeature = {
-  label: string;
-  values: Readonly<Record<PlanId, boolean | string>>;
+// `true` and `false` mean included or not, an object is a limit. Its `key` is a key of the
+// translations, like the ids below
+export type PlanFeatureLimit =
+  | { key: 'unlimited' }
+  | { key: 'jobPostsTotal' | 'jobPostsPerMonth'; count: number };
+
+export type PlanFeatureValue = boolean | PlanFeatureLimit;
+
+type PlanFeature = {
+  id:
+    | 'applications'
+    | 'tracking'
+    | 'bookmarks'
+    | 'profile'
+    | 'sorting'
+    | 'filters'
+    | 'jobPosts'
+    | 'analytics'
+    | 'team'
+    | 'support';
+  values: Readonly<Record<PlanId, PlanFeatureValue>>;
 };
 
-export type PlanFeatureGroup = {
-  title: string;
+type PlanFeatureGroup = {
+  id: 'search' | 'hiring' | 'support';
   features: Readonly<PlanFeature[]>;
 };
 
@@ -24,20 +40,17 @@ export const PLANS: Readonly<Plan[]> = [
   {
     id: 'free',
     name: 'Free',
-    description: 'Everything you need to find a job in IT.',
     price: 0
   },
   {
     id: 'premium',
     name: 'Premium',
-    description: 'For professionals who want a faster, more precise search.',
     price: 5,
     isRecommended: true
   },
   {
     id: 'business',
     name: 'Business',
-    description: 'For companies and recruiters who hire regularly.',
     price: 15
   }
 ];
@@ -54,43 +67,44 @@ export const JOB_POST_LIMITS: Readonly<Record<PlanId, number>> = {
 // The free limit counts all offers ever posted, the paid ones start over every month
 export const hasMonthlyLimit = (planId: PlanId) => planId !== 'free';
 
+const UNLIMITED = { key: 'unlimited' } as const;
 const IN_ALL_PLANS = { free: true, premium: true, business: true } as const;
 const IN_PAID_PLANS = { free: false, premium: true, business: true } as const;
 const IN_BUSINESS = { free: false, premium: false, business: true } as const;
 
 export const PLAN_FEATURE_GROUPS: Readonly<PlanFeatureGroup[]> = [
   {
-    title: 'Finding a job',
+    id: 'search',
     features: [
       {
-        label: 'Job applications',
-        values: { free: 'Unlimited', premium: 'Unlimited', business: 'Unlimited' }
+        id: 'applications',
+        values: { free: UNLIMITED, premium: UNLIMITED, business: UNLIMITED }
       },
-      { label: 'Application tracking', values: IN_ALL_PLANS },
-      { label: 'Bookmarks', values: IN_ALL_PLANS },
-      { label: 'Public profile with a resume', values: IN_ALL_PLANS },
-      { label: 'Sorting by your preferences', values: IN_ALL_PLANS },
-      { label: 'Advanced search filters', values: IN_PAID_PLANS }
+      { id: 'tracking', values: IN_ALL_PLANS },
+      { id: 'bookmarks', values: IN_ALL_PLANS },
+      { id: 'profile', values: IN_ALL_PLANS },
+      { id: 'sorting', values: IN_ALL_PLANS },
+      { id: 'filters', values: IN_PAID_PLANS }
     ]
   },
   {
-    title: 'Hiring',
+    id: 'hiring',
     features: [
       {
-        label: 'Job posts',
+        id: 'jobPosts',
         values: {
-          free: `${JOB_POST_LIMITS.free}`,
-          premium: `${JOB_POST_LIMITS.premium} per month`,
-          business: `${JOB_POST_LIMITS.business} per month`
+          free: { key: 'jobPostsTotal', count: JOB_POST_LIMITS.free },
+          premium: { key: 'jobPostsPerMonth', count: JOB_POST_LIMITS.premium },
+          business: { key: 'jobPostsPerMonth', count: JOB_POST_LIMITS.business }
         }
       },
-      { label: 'Analytics', values: IN_BUSINESS },
-      { label: 'Team collaboration', values: IN_BUSINESS }
+      { id: 'analytics', values: IN_BUSINESS },
+      { id: 'team', values: IN_BUSINESS }
     ]
   },
   {
-    title: 'Support',
-    features: [{ label: 'Priority support', values: IN_PAID_PLANS }]
+    id: 'support',
+    features: [{ id: 'support', values: IN_PAID_PLANS }]
   }
 ];
 

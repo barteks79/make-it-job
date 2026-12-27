@@ -2,6 +2,7 @@
 
 import type React from 'react';
 import { useCallback, useRef, useState, type ChangeEvent, type DragEvent, type InputHTMLAttributes } from 'react';
+import { errorMessage } from '@/lib/error-message';
 
 export type FileMetadata = {
   name: string;
@@ -78,11 +79,11 @@ export const useFileUpload = (options: FileUploadOptions = {}): [FileUploadState
     (file: File | FileMetadata): string | null => {
       if (file instanceof File) {
         if (file.size > maxSize) {
-          return `File "${file.name}" exceeds the maximum size of ${formatBytes(maxSize)}.`;
+          return errorMessage('fileTooLarge', toMegabytes(maxSize));
         }
       } else {
         if (file.size > maxSize) {
-          return `File "${file.name}" exceeds the maximum size of ${formatBytes(maxSize)}.`;
+          return errorMessage('fileTooLarge', toMegabytes(maxSize));
         }
       }
 
@@ -103,7 +104,7 @@ export const useFileUpload = (options: FileUploadOptions = {}): [FileUploadState
         });
 
         if (!isAccepted) {
-          return `File "${file instanceof File ? file.name : file.name}" is not an accepted file type.`;
+          return errorMessage('fileTypeNotAccepted');
         }
       }
 
@@ -167,7 +168,7 @@ export const useFileUpload = (options: FileUploadOptions = {}): [FileUploadState
 
       // Check if adding these files would exceed maxFiles (only in multiple mode)
       if (multiple && maxFiles !== Number.POSITIVE_INFINITY && state.files.length + newFilesArray.length > maxFiles) {
-        errors.push(`You can only upload a maximum of ${maxFiles} files.`);
+        errors.push(errorMessage('tooManyFiles', maxFiles));
         onError?.(errors);
         setState((prev) => ({ ...prev, errors }));
         return;
@@ -190,11 +191,7 @@ export const useFileUpload = (options: FileUploadOptions = {}): [FileUploadState
 
         // Check file size
         if (file.size > maxSize) {
-          errors.push(
-            multiple
-              ? `Some files exceed the maximum size of ${formatBytes(maxSize)}.`
-              : `File exceeds the maximum size of ${formatBytes(maxSize)}.`,
-          );
+          errors.push(errorMessage('fileTooLarge', toMegabytes(maxSize)));
           continue;
         }
 
@@ -378,6 +375,8 @@ export const useFileUpload = (options: FileUploadOptions = {}): [FileUploadState
 };
 
 // Helper function to format bytes to human-readable format
+const toMegabytes = (bytes: number) => Math.round(bytes / 1024 / 1024);
+
 export const formatBytes = (bytes: number, decimals = 2): string => {
   if (bytes === 0) return '0 Bytes';
 

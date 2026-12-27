@@ -1,4 +1,5 @@
 import type { Experience, JobType, WorkType } from '@/types/job-post';
+import type { AppLocale } from '@/i18n/routing';
 
 export const EXPERIENCES = ['Junior', 'Mid', 'Senior'] as const satisfies Readonly<Experience[]>;
 
@@ -24,6 +25,13 @@ export const OFFER_LIMITS = {
   minSalary: 1_000, // US dollars per year
   maxSalary: 1_000_000
 } as const;
+
+const EMPTY_TEXT = { position: '', description: '', information: '', requirements: '' };
+
+export const EMPTY_TEXTS: Readonly<Record<AppLocale, typeof EMPTY_TEXT>> = {
+  en: EMPTY_TEXT,
+  pl: EMPTY_TEXT
+};
 
 export const SUGGESTED_TAGS: Readonly<string[]> = [
   'JavaScript',

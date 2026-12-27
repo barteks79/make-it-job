@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const storageUrl = process.env.AWS_ENDPOINT_URL_S3;
 
@@ -30,4 +31,7 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+// Reads the language and its texts from src/i18n/request.ts
+const withNextIntl = createNextIntlPlugin();
+
+export default withNextIntl(nextConfig);

@@ -1,16 +1,17 @@
 import { z } from 'zod';
-import { PASSWORD_LENGTH, PASSWORD_LENGTH_ERRORS } from '@/config/auth';
+import { PASSWORD_LENGTH } from '@/config/auth';
+import { errorMessage } from '@/lib/error-message';
 
 export const setupPasswordSchema = z
   .object({
     password: z
       .string()
-      .min(PASSWORD_LENGTH.min, PASSWORD_LENGTH_ERRORS.min)
-      .max(PASSWORD_LENGTH.max, PASSWORD_LENGTH_ERRORS.max),
+      .min(PASSWORD_LENGTH.min, errorMessage('passwordTooShort', PASSWORD_LENGTH.min))
+      .max(PASSWORD_LENGTH.max, errorMessage('passwordTooLong', PASSWORD_LENGTH.max)),
     confirmPassword: z.string()
   })
   .refine(data => data.password === data.confirmPassword, {
-    message: 'Passwords do not match.',
+    message: errorMessage('passwordsDiffer'),
     path: ['confirmPassword']
   });
 

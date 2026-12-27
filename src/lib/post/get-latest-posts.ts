@@ -4,8 +4,10 @@ import { db } from '@/db';
 import { companies, posts } from '@/db/schema';
 import { desc, eq, isNull } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
+import { selectPosition } from '@/lib/post/localize-post';
+import type { AppLocale } from '@/i18n/routing';
 
-export async function getLatestPosts(limit: number) {
+export async function getLatestPosts(limit: number, locale: AppLocale) {
   'use cache';
   cacheLife('hours');
   cacheTag('posts');
@@ -13,7 +15,7 @@ export async function getLatestPosts(limit: number) {
   return db
     .select({
       id: posts.id,
-      position: posts.position,
+      position: selectPosition(locale),
       salary: posts.salary,
       workType: posts.workType,
       companyName: companies.name

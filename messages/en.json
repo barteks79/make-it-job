@@ -1,0 +1,1054 @@
+{
+  "Navigation": {
+    "completeProfile": "Complete your profile",
+    "createAccount": "Create account",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "applications": "Applications",
+    "inbox": "Inbox",
+    "myOffers": "My offers",
+    "newOffer": "New offer",
+    "account": "Authenticate",
+    "profile": "Profile",
+    "usage": "Usage",
+    "settings": "Settings",
+    "offer": "Offer",
+    "edit": "Edit",
+    "signOut": "Logout",
+    "main": "Main",
+    "myApplications": "My applications",
+    "signIn": "Sign In",
+    "menu": {
+      "profile": "Customize your public profile visible to employers.",
+      "settings": "Update your account and appearance settings.",
+      "inbox": "Read and answer messages from companies.",
+      "applications": "Track your job applications and their status.",
+      "myOffers": "See statistics of your offers and who applied.",
+      "newOffer": "Post a job offer of your company.",
+      "usage": "See your plan and how much of it you have used.",
+      "allOffers": "Surf all available offers and adjust filters with your preferences.",
+      "web": "Building and maintaining web applications.",
+      "webTitle": "Web Development",
+      "design": "Creating visual content and user experiences design.",
+      "designTitle": "Graphics Design",
+      "security": "Protecting systems, networks, and data from cyber attacks.",
+      "securityTitle": "Cyber Security"
+    },
+    "offers": "Offers",
+    "allOffers": "All Offers",
+    "bookmarks": "Bookmarks",
+    "pricing": "Pricing",
+    "signUp": "Sign up",
+    "profilePicture": "Profile Picture",
+    "openMenu": "Open menu",
+    "language": "Language",
+    "landing": {
+      "offers": "Offers",
+      "salaries": "Salaries",
+      "applying": "Applying",
+      "companies": "For companies",
+      "pricing": "Pricing"
+    }
+  },
+  "Landing": {
+    "applying": {
+      "title": "All your applications in one list.",
+      "example": "Example list of applications",
+      "caption": "Example applications",
+      "applied": "Applied",
+      "features": {
+        "save": {
+          "title": "Save it for later",
+          "text": "Bookmark the offers you like. They wait in one place until you decide."
+        },
+        "apply": {
+          "title": "Apply in two clicks",
+          "text": "Check the summary and send it. Your profile replaces the form."
+        },
+        "answer": {
+          "title": "See every answer",
+          "text": "Each application has a status, so you know who replied and who you are waiting for."
+        }
+      }
+    },
+    "closing": {
+      "title": "One profile for every application.",
+      "text": "Applying is free and has no limits. You can look around before you create an account."
+    },
+    "browseOffers": "Browse offers",
+    "companies": {
+      "title": "Hiring for an IT team?",
+      "text": "Candidates apply with a profile: who they are, what they work with and a resume. Your first job post is free.",
+      "postOffer": "Post an offer",
+      "seePlans": "See company plans"
+    },
+    "candidate": {
+      "label": "Example of a candidate profile",
+      "caption": "Example profile",
+      "skills": "Skills",
+      "biography": "Frontend developer with five years in design systems. I like fast pages and small pull requests."
+    },
+    "finder": {
+      "label": "Find a job",
+      "openThese": "Open these offers",
+      "browseAll": "Browse all offers",
+      "noMatches": "Nobody is hiring for exactly this today. Try a different work type or a lower salary.",
+      "sentence": "I want <experience></experience>, working <workType></workType>, <jobType></jobType>, for <minSalary></minSalary>.",
+      "experienceLabel": "Experience",
+      "workTypeLabel": "Work type",
+      "jobTypeLabel": "Job type",
+      "minSalaryLabel": "Annual salary",
+      "matches": "{count, plural, one {offer matches} other {offers match}}",
+      "options": {
+        "anyExperience": "a role at any level",
+        "junior": "a junior role",
+        "mid": "a mid-level role",
+        "senior": "a senior role",
+        "anywhere": "anywhere",
+        "remote": "remotely",
+        "onSite": "on site",
+        "hybrid": "in a hybrid setup",
+        "anyJobType": "on any schedule",
+        "fullTime": "full time",
+        "partTime": "part time",
+        "freelance": "as a freelancer",
+        "internship": "as an intern",
+        "anySalary": "any salary",
+        "minSalary": "{amount, number, salary} or more"
+      }
+    },
+    "salaries": {
+      "empty": "There are no open offers right now.",
+      "from": "From {amount, number, salary}",
+      "thousands": "${amount}k",
+      "offer": "{position} at {company}, {salary, number, salary}",
+      "title": "Every offer shows the salary.",
+      "text": "A company can’t post a job without a number. These are the offers open now, placed by what they pay a year."
+    },
+    "hero": {
+      "beforeIt": "Make",
+      "afterIt": "your job.",
+      "text": "Offers for developers, designers and engineers. Say what you want in one sentence and see who is hiring."
+    }
+  },
+  "Plans": {
+    "included": "Included",
+    "notIncluded": "Not included",
+    "descriptions": {
+      "free": "Everything you need to find a job in IT.",
+      "premium": "For professionals who want a faster, more precise search.",
+      "business": "For companies and recruiters who hire regularly."
+    },
+    "groups": {
+      "search": "Finding a job",
+      "hiring": "Hiring",
+      "support": "Support"
+    },
+    "features": {
+      "applications": "Job applications",
+      "tracking": "Application tracking",
+      "bookmarks": "Bookmarks",
+      "profile": "Public profile with a resume",
+      "sorting": "Sorting by your preferences",
+      "filters": "Advanced search filters",
+      "jobPosts": "Job posts",
+      "analytics": "Analytics",
+      "team": "Team collaboration",
+      "support": "Priority support"
+    },
+    "limits": {
+      "unlimited": "Unlimited",
+      "jobPostsTotal": "{count}",
+      "jobPostsPerMonth": "{count} per month"
+    },
+    "change": {
+      "newOffer": "New offer",
+      "loss": "Your offers stay online. You will lose:",
+      "demo": "This is a demo, so no payment is taken.",
+      "notNow": "Not now",
+      "confirmUpgrade": "Upgrade now",
+      "done": "You are on the {plan} plan now",
+      "upgrade": "Upgrade to {plan}",
+      "switch": "Switch to {plan}",
+      "price": "{price, number, salary} per month. Your new limit works right away.",
+      "keep": "Keep {plan}"
+    }
+  },
+  "Pricing": {
+    "createAccount": "Create an account",
+    "currentPlan": "Current plan",
+    "comparison": {
+      "caption": "Features of each plan",
+      "feature": "Feature"
+    },
+    "recommended": "Recommended",
+    "perMonth": "per month",
+    "includes": "Includes",
+    "browseOffers": "Browse offers",
+    "jobPosts": {
+      "title": "Hiring? Your first post is free",
+      "text": "Start with one offer and see who applies. When your team grows, your plan can grow with it.",
+      "total": "{count, plural, one {# job post} other {# job posts}}",
+      "perMonth": "{count, plural, one {# job post} other {# job posts}} per month"
+    },
+    "journey": {
+      "picture": {
+        "apply": "Apply",
+        "applied": "Applied",
+        "yourProfile": "Your profile",
+        "yourApplications": "Your applications"
+      },
+      "title": "From an offer to an answer",
+      "steps": {
+        "find": {
+          "title": "Find an offer that fits",
+          "description": "Filter by salary, experience and work type until only the right offers are left."
+        },
+        "apply": {
+          "title": "Apply with one profile",
+          "description": "Add your bio, skills and resume once, then apply to as many offers as you like."
+        },
+        "follow": {
+          "title": "Follow every answer",
+          "description": "See in one list which applications are pending, accepted or rejected."
+        }
+      },
+      "filters": {
+        "frontend": "Frontend",
+        "remote": "Remote",
+        "salary": "$90k+"
+      }
+    },
+    "hero": {
+      "title": "Your next IT job starts for free",
+      "text": "Browse IT offers, apply without limits and follow every answer in one place.",
+      "comparePlans": "Compare plans"
+    },
+    "plans": {
+      "title": "Plans for job seekers and companies",
+      "text": "Applying for jobs is free and unlimited on every plan. Paid plans add more job posts and better tools.",
+      "note": "Prices are in US dollars. This is a demo, so no payment is taken."
+    },
+    "startWith": "Start with {plan}",
+    "upgradeTo": "Upgrade to {plan}",
+    "switchTo": "Switch to {plan}",
+    "everythingIn": "Everything in {plan}, plus",
+    "freeStatement": "Applying is free.\nTracking is free.\nYour profile is free.\nPay only when you want more."
+  },
+  "Auth": {
+    "orWithEmail": "or with email",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "providerError": "Could not connect to the provider. Please try again.",
+    "redirecting": "Redirecting...",
+    "completeProfile": {
+      "showcaseTitle": "This is how employers will see you",
+      "showcaseText": "Your profile fills in as you go. You can change everything later.",
+      "finishLater": "Finish later",
+      "picture": "Profile picture",
+      "biography": "Biography",
+      "back": "Back",
+      "skip": "Skip",
+      "finish": "Finish",
+      "continue": "Continue",
+      "saveError": "Your changes could not be saved. Please try again.",
+      "step": "Step {current} of {total}",
+      "steps": {
+        "name": {
+          "title": "What's your name?",
+          "description": "Employers see it at the top of your profile."
+        },
+        "about": {
+          "title": "Tell them about you",
+          "description": "A picture and a few sentences about what you do."
+        },
+        "skills": {
+          "title": "What do you work with?",
+          "description": "Add the technologies and tools you know best."
+        },
+        "resume": {
+          "title": "Add your resume",
+          "description": "Upload it once and keep it on your profile."
+        }
+      }
+    },
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "signIn": {
+      "submit": "Sign in",
+      "pending": "Signing in...",
+      "title": "Welcome back",
+      "text": "Sign in to continue to your account.",
+      "question": "Don't have an account?",
+      "switch": "Sign up",
+      "showcaseTitle": "The newest offers on the board",
+      "showcaseText": "Sign in to apply for them, or save the good ones for later."
+    },
+    "signUp": {
+      "pathLabel": "A profile with skills and a resume, sent with three applications: one rejected, one accepted and one pending.",
+      "yourProfile": "Your profile",
+      "confirmPassword": "Confirm password",
+      "confirmPlaceholder": "Repeat the password",
+      "submit": "Create account",
+      "pending": "Creating account...",
+      "title": "Create an account",
+      "text": "Apply for jobs and post up to one offer for free.",
+      "question": "Already have an account?",
+      "switch": "Sign in",
+      "showcaseTitle": "One profile for every application",
+      "showcaseText": "Fill it in once, then follow every answer in one place.",
+      "passwordPlaceholder": "At least {min} characters"
+    },
+    "continueWith": "Continue with {provider}"
+  },
+  "Dates": {
+    "upcoming": "upcoming",
+    "today": "today",
+    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+    "weeksAgo": "{count, plural, one {week ago} other {# weeks ago}}",
+    "monthAgo": "month ago"
+  },
+  "Options": {
+    "all": "All",
+    "experience": {
+      "Junior": "Junior",
+      "Mid": "Mid",
+      "Senior": "Senior"
+    },
+    "jobType": {
+      "Full time": "Full time",
+      "Part-time": "Part-time",
+      "Freelance": "Freelance",
+      "Internship": "Internship"
+    },
+    "workType": {
+      "Remote": "Remote",
+      "Hybrid": "Hybrid",
+      "On-site": "On-site"
+    },
+    "status": {
+      "Pending": "Pending",
+      "Accepted": "Accepted",
+      "Rejected": "Rejected"
+    },
+    "language": {
+      "en": "English",
+      "pl": "Polish"
+    }
+  },
+  "Errors": {
+    "passwordTooShort": "Password must be at least {limit} characters long.",
+    "passwordTooLong": "Password must be at most {limit} characters long.",
+    "currentPasswordRequired": "Current password is required.",
+    "confirmPasswordRequired": "Please confirm your password.",
+    "passwordsDiffer": "Passwords do not match.",
+    "invalidEmail": "Enter a valid email address.",
+    "otherEmail": "This is not the email of your account.",
+    "emailInUse": "Email already in use.",
+    "invalidCredentials": "Invalid email or password.",
+    "unknownAuth": "Something went wrong. Please try again in a moment.",
+    "subjectRequired": "Enter the subject.",
+    "messageRequired": "Write a message first.",
+    "textTooLong": "Use up to {limit, number} characters.",
+    "positionRequired": "Enter the position.",
+    "experienceRequired": "Choose the experience level.",
+    "jobTypeRequired": "Choose the job type.",
+    "workTypeRequired": "Choose the work type.",
+    "salaryRange": "Enter a yearly salary between {limit, number, salary} and {maxLimit, number, salary}.",
+    "descriptionRequired": "Describe the job in a few sentences.",
+    "tagRequired": "Add at least one technology.",
+    "tooManyTags": "Add up to {limit} technologies.",
+    "responsibilityRequired": "Add at least one responsibility.",
+    "requirementRequired": "Add at least one requirement.",
+    "tooManyLines": "Add up to {limit} lines.",
+    "lineTooLong": "Each line can have up to {limit} characters.",
+    "companyNameRequired": "Enter the name of your company.",
+    "companyDescriptionRequired": "Say what your company does.",
+    "cityRequired": "Enter the city, or choose remote work.",
+    "languageRequired": "Choose at least one language of the offer.",
+    "conversationMissing": "This conversation does not exist.",
+    "messageNotSent": "Your message was not sent. Please try again.",
+    "statusMissing": "This status does not exist.",
+    "applicationMissing": "This application does not exist.",
+    "statusNotChanged": "The status was not changed. Please try again.",
+    "offerMissing": "This offer does not exist.",
+    "changesNotSaved": "Your changes were not saved. Please try again.",
+    "offerNotChanged": "The offer was not changed. Please try again.",
+    "jobPostsUsedUp": "You have already used all job posts of your plan.",
+    "companyNameTaken": "A company with this name already exists.",
+    "offerNotPosted": "Your offer was not posted. Please try again.",
+    "offerClosed": "This offer has been closed.",
+    "ownOffer": "This is your own offer.",
+    "applicationNotSent": "Your application was not sent. Please try again.",
+    "planMissing": "This plan does not exist.",
+    "planNotChanged": "Your plan was not changed. Please try again.",
+    "wrongPassword": "This is not your current password.",
+    "tooManyAttempts": "Too many attempts. Please try again in a moment.",
+    "tooManyAttemptsFor": "Too many attempts. Try again in {limit} seconds.",
+    "unknown": "Something went wrong. Please try again later.",
+    "fileTooLarge": "The file can have up to {limit} MB.",
+    "fileTypeNotAccepted": "This type of file is not accepted.",
+    "tooManyFiles": "You can upload up to {limit, plural, one {# file} other {# files}}."
+  },
+  "Bookmarks": {
+    "title": "Bookmarks",
+    "sort": "Sort bookmarks",
+    "search": "Search bookmarks",
+    "clearSearch": "Clear search",
+    "applied": "applied",
+    "averageSalary": "average salary",
+    "salaryRange": "salary range",
+    "empty": "No saved offers yet",
+    "noMatchesHint": "Try a job title, a company or a technology.",
+    "emptyHint": "Use the bookmark button next to an offer to keep it here for later.",
+    "browseOffers": "Browse offers",
+    "list": "Saved offers",
+    "noMatches": "No bookmarks match “{query}”",
+    "saved": "{count, plural, one {saved offer} other {saved offers}}",
+    "order": {
+      "recent": "Recently saved",
+      "latest": "Newest offers"
+    }
+  },
+  "OfferForm": {
+    "position": {
+      "title": "Position",
+      "description": "What candidates see first on the list.",
+      "placeholder": "Frontend Developer",
+      "summary": "Short description",
+      "summaryPlaceholder": "What the person will work on, in one or two sentences"
+    },
+    "conditions": {
+      "title": "Conditions",
+      "description": "Every offer has to show its salary.",
+      "salary": "Annual salary in US dollars",
+      "experience": "Experience",
+      "jobType": "Job type",
+      "workType": "Work type",
+      "location": "Location",
+      "locationHint": "Can be left empty for remote work.",
+      "locationPlaceholder": "Warsaw, Poland"
+    },
+    "stack": {
+      "title": "Stack",
+      "description": "Technologies the person will work with.",
+      "suggestions": "Suggested technologies",
+      "add": "Add a technology",
+      "placeholder": "Type a technology and press Enter"
+    },
+    "details": {
+      "title": "Details",
+      "description": "Put every item on its own line.",
+      "responsibilities": "Responsibilities",
+      "requirements": "Requirements",
+      "responsibilitiesPlaceholder": "Build new features\nReview code of the team",
+      "requirementsPlaceholder": "2 years of experience with React\nGood English"
+    },
+    "company": {
+      "title": "Your company",
+      "description": "Only this time. Your next offers will use it too.",
+      "name": "Name",
+      "namePlaceholder": "Enter the name of your company",
+      "about": "About the company",
+      "aboutPlaceholder": "What you do and who you do it for"
+    },
+    "choose": "Choose",
+    "preview": {
+      "company": "Your company",
+      "label": "Offer preview",
+      "title": "Preview for candidates",
+      "position": "Your position",
+      "summary": "A short description will show up here.",
+      "salary": "Annual salary",
+      "experience": "Experience",
+      "location": "Location",
+      "about": "About the job",
+      "requirements": "Requirements",
+      "notSet": "Not set"
+    },
+    "edit": {
+      "title": "Edit offer",
+      "text": "Candidates see the changes as soon as you save them.",
+      "submit": "Save changes",
+      "pending": "Saving...",
+      "error": "Changes not saved",
+      "cancel": "Cancel"
+    },
+    "new": {
+      "title": "New offer",
+      "text": "Candidates see it as soon as you post it.",
+      "submit": "Post offer",
+      "pending": "Posting...",
+      "error": "Offer not posted",
+      "left": "{remaining} of {limit, plural, one {# job post} other {# job posts}} left"
+    },
+    "language": {
+      "title": "Offer language",
+      "description": "Choose both to write the texts in each of them. It is still one job post.",
+      "tabs": "Language of the texts",
+      "hasErrors": "Something is missing here"
+    }
+  },
+  "Usage": {
+    "comparePlans": "Compare plans",
+    "badge": {
+      "reached": "Limit reached",
+      "near": "Almost at the limit"
+    },
+    "limit": {
+      "title": "You have reached the limit of your plan",
+      "seeUsage": "See your usage",
+      "monthly": "The {plan} plan includes {limit, plural, one {# job post} other {# job posts}} per month. You can post again on {date, date, utcDay}.",
+      "total": "The {plan} plan includes {limit, plural, one {# job post} other {# job posts}}."
+    },
+    "plan": {
+      "title": "Plan",
+      "description": "What your account can use.",
+      "cancel": "Cancel plan",
+      "price": "{price, number, salary} per month",
+      "upgrade": "Upgrade to {plan}"
+    },
+    "jobPosts": {
+      "title": "Job posts",
+      "total": "All offers you have ever posted.",
+      "usedUp": "You have used all job posts of your plan.",
+      "monthly": "Offers posted this month. Starts over on {date, date, utcDay}.",
+      "remaining": "You can still post {count, plural, one {# offer} other {# offers}}.",
+      "nextOn": "You can post again on {date, date, utcDay}."
+    },
+    "newOffer": "New offer",
+    "applications": {
+      "title": "Applications",
+      "description": "Free and unlimited on every plan.",
+      "sent": "sent, no limit"
+    },
+    "counted": {
+      "label": "Offers that count towards the limit",
+      "view": "View offer",
+      "posted": "Posted"
+    },
+    "title": "Usage",
+    "text": "Your plan and how much of it you have used.",
+    "upgrade": {
+      "title": "Get {count, plural, one {# job post} other {# job posts}} every month",
+      "beforeRunningOut": "Upgrade to {plan} before you run out.",
+      "postToday": "Upgrade to {plan} and post your next offer today.",
+      "action": "Upgrade for {price, number, salary} a month",
+      "now": "Now {limit}",
+      "next": "{plan} {limit} a month",
+      "remaining": "Only {count, plural, one {# job post} other {# job posts}} left this month.",
+      "freeUsed": "You have used your free job post.",
+      "allUsed": "You have used all {limit, plural, one {# job post} other {# job posts}} and the next ones come on {date, date, utcDay}."
+    },
+    "meter": {
+      "ofLimit": "of {limit} used",
+      "value": "{used} of {limit} used"
+    }
+  },
+  "Applications": {
+    "viewOffer": "View offer",
+    "empty": "No applications yet",
+    "emptyWithStatusHint": "Applications with this status will show up here.",
+    "emptyHint": "Apply to an offer to keep track of it here.",
+    "browseOffers": "Browse offers",
+    "title": "Applications",
+    "text": "Offers you applied to and their status.",
+    "applied": "Applied",
+    "emptyWithStatus": {
+      "Pending": "No pending applications",
+      "Accepted": "No accepted applications",
+      "Rejected": "No rejected applications"
+    }
+  },
+  "Inbox": {
+    "allRead": {
+      "title": "No unread messages",
+      "text": "You have read everything companies sent you."
+    },
+    "unread": "Unread",
+    "missing": {
+      "title": "Message not found",
+      "text": "It may have been removed together with the offer.",
+      "back": "Back to inbox"
+    },
+    "you": "You",
+    "back": "Back to messages",
+    "status": "Application status:",
+    "viewOffer": "View offer",
+    "none": {
+      "title": "No message selected",
+      "text": "Choose a message from the list to read it here."
+    },
+    "tabs": {
+      "all": "All",
+      "unread": "Unread"
+    },
+    "thread": "Messages in this conversation",
+    "empty": {
+      "title": "No messages yet",
+      "text": "When a company answers your application, you will find its message here.",
+      "applications": "See your applications"
+    },
+    "reply": {
+      "pending": "Sending...",
+      "submit": "Send",
+      "placeholder": "Reply to {name}"
+    },
+    "title": "Inbox",
+    "text": "Messages from companies you applied to.",
+    "list": "Messages",
+    "content": "Conversation"
+  },
+  "MyOffers": {
+    "missingApplicant": {
+      "title": "Application not found",
+      "text": "The candidate may have deleted their account."
+    },
+    "backToApplicants": "Back to applicants",
+    "tabs": {
+      "profile": "Profile",
+      "messages": "Messages"
+    },
+    "unread": "Unread",
+    "applied": "Applied",
+    "candidate": {
+      "about": "About",
+      "noAbout": "The candidate has not written anything about themselves.",
+      "skills": "Skills",
+      "noSkills": "No skills added.",
+      "resume": "Resume",
+      "noResume": "No resume added."
+    },
+    "noneWithStatus": "No applications with this status.",
+    "noSkills": "No skills added",
+    "newReply": "New reply",
+    "applicants": "Applicants",
+    "applicantDetails": "Applicant details",
+    "noneSelected": {
+      "title": "No one selected",
+      "text": "Choose a person from the list to see their profile and write to them."
+    },
+    "noApplicants": {
+      "title": "No applications yet",
+      "closed": "This offer is closed, so nobody can apply. Open it again to get applications.",
+      "open": "People who apply to this offer will show up here."
+    },
+    "message": {
+      "templates": "Start with a template:",
+      "subject": "Subject",
+      "subjectPlaceholder": "Your application",
+      "body": "Message",
+      "pending": "Sending...",
+      "submit": "Send",
+      "bodyPlaceholder": "Write to {name}...",
+      "hint": "{name} will find it in the Inbox and can reply."
+    },
+    "status": {
+      "reject": "Reject",
+      "accept": "Accept",
+      "label": "Application status:",
+      "undo": "Undo"
+    },
+    "numbers": {
+      "views": "Views",
+      "applications": "Applications",
+      "rate": "Application rate",
+      "rateHint": "Applications per view",
+      "pending": "To review",
+      "pendingHint": "Waiting for your decision",
+      "open": "Open offers",
+      "noneClosed": "None closed",
+      "recent": "{count} in the last {days} days",
+      "closed": "{count} closed"
+    },
+    "edit": "Edit",
+    "statistics": "Statistics",
+    "empty": {
+      "title": "No offers yet",
+      "text": "Post an offer to see here how many people open it and who applies."
+    },
+    "newOffer": "New offer",
+    "menu": {
+      "closed": "Offer closed",
+      "opened": "Offer opened again",
+      "view": "See as a candidate",
+      "open": "Open again",
+      "close": "Close offer",
+      "confirmTitle": "Close this offer?",
+      "label": "Actions for {position}",
+      "confirmText": "{position} will disappear from the list of offers and nobody new can apply. You keep the applications and messages, and you can open the offer again at any time. It still counts towards the limit of your plan."
+    },
+    "cancel": "Cancel",
+    "missing": {
+      "title": "Offer not found",
+      "text": "It does not exist or belongs to another account.",
+      "back": "Back to your offers"
+    },
+    "states": {
+      "closed": "Closed",
+      "open": "Open"
+    },
+    "title": "My offers",
+    "text": "How your offers are doing and who applied.",
+    "offers": "Offers",
+    "noClosed": "You have no closed offers.",
+    "noOpen": "You have no open offers.",
+    "posted": "Posted",
+    "newReplies": "{count, plural, one {# new reply} other {# new replies}}",
+    "chart": {
+      "title": "Last {days} days",
+      "label": "{metric} for each of the last {days} days. Use the arrow keys to read them",
+      "views": "{count, plural, one {# view} other {# views}}",
+      "applications": "{count, plural, one {# application} other {# applications}}"
+    },
+    "filter": {
+      "all": "All",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "templates": {
+      "interview": {
+        "label": "Interview",
+        "subject": "Invitation to an interview",
+        "body": "Hi {name},\n\nthank you for applying for the {position} role. We liked your profile and would like to invite you to a short video call.\n\nWhich days and hours suit you best next week?\n\nBest regards,\n{company}"
+      },
+      "questions": {
+        "label": "Questions",
+        "subject": "A few questions about your application",
+        "body": "Hi {name},\n\nthank you for applying for the {position} role. Before we go further, we would like to know:\n\n1. When could you start?\n2. Which of your projects are you most proud of?\n\nBest regards,\n{company}"
+      },
+      "rejection": {
+        "label": "Rejection",
+        "subject": "Your application",
+        "body": "Hi {name},\n\nthank you for your interest in the {position} role and the time you put into applying. This time we decided to go on with other candidates.\n\nWe wish you good luck and hope you will apply to us again.\n\nBest regards,\n{company}"
+      }
+    }
+  },
+  "Profile": {
+    "biography": {
+      "title": "Biography",
+      "placeholder": "Tell us about yourself",
+      "description": "A few sentences about you and your work."
+    },
+    "uploads": {
+      "change": "Change",
+      "removing": "Removing...",
+      "remove": "Remove",
+      "avatar": {
+        "hint": "PNG, JPG or WebP, up to 5 MB",
+        "choose": "Choose your profile picture",
+        "drop": "Drop your profile picture here or browse files",
+        "saveError": "Your profile picture could not be saved. Please try again.",
+        "removeError": "Your profile picture could not be removed. Please try again."
+      },
+      "resume": {
+        "hint": "PDF, DOC or DOCX, up to 10 MB",
+        "choose": "Choose your resume",
+        "drop": "Drop your resume here or browse files",
+        "saveError": "Your resume could not be saved. Please try again.",
+        "removeError": "Your resume could not be removed. Please try again."
+      },
+      "progress": "{sent} of {total}"
+    },
+    "picture": "Profile picture",
+    "name": {
+      "first": "First name",
+      "firstPlaceholder": "Enter your first name",
+      "last": "Last name",
+      "lastPlaceholder": "Enter your last name",
+      "username": "Username",
+      "usernameHint": "Enter at least one character that is not a space",
+      "usernamePlaceholder": "Enter your username"
+    },
+    "form": {
+      "saved": "Changes were saved",
+      "unsaved": "You have unsaved changes",
+      "allSaved": "Everything is saved",
+      "pending": "Saving...",
+      "submit": "Save changes"
+    },
+    "basics": {
+      "title": "Basics",
+      "description": "Your picture and the name employers see."
+    },
+    "skills": {
+      "title": "Skills",
+      "description": "Technologies and tools you work with.",
+      "suggestions": "Suggested skills",
+      "add": "Add a skill",
+      "placeholder": "Type a skill and press Enter"
+    },
+    "resume": {
+      "title": "Resume",
+      "description": "Saved as soon as you upload it."
+    },
+    "preview": {
+      "label": "Profile preview",
+      "title": "Preview for employers",
+      "username": "Your username",
+      "biography": "Your biography will show up here.",
+      "noSkills": "No skills added yet.",
+      "noResume": "No resume added yet."
+    },
+    "title": "Public Profile",
+    "text": "Employers will see information provided by you."
+  },
+  "Settings": {
+    "email": {
+      "title": "Email",
+      "description": "The address of your account.",
+      "verified": "Verified",
+      "notVerified": "Not verified"
+    },
+    "methods": {
+      "title": "Sign-in methods",
+      "description": "Keep at least one, so you can always get back in.",
+      "only": "Your only method",
+      "notConnected": "The account was not connected",
+      "connected": "Active",
+      "active": "Sign in with your {provider} account.",
+      "inactive": "Connect a {provider} account that uses the same email.",
+      "connect": "Connect",
+      "connectTo": "Connect {provider}",
+      "connectError": "Could not connect {provider}. Please try again."
+    },
+    "password": {
+      "active": "Sign in with your email and password.",
+      "inactive": "Add a password to also sign in with your email.",
+      "change": "Change",
+      "set": "Set password"
+    },
+    "changePassword": {
+      "done": "Password changed",
+      "title": "Change password",
+      "text": "You will stay signed in here and be signed out on your other devices.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "error": "Password not changed",
+      "pending": "Changing..."
+    },
+    "cancel": "Cancel",
+    "deleteAccount": {
+      "title": "Delete account",
+      "question": "Delete your account?",
+      "text": "Your account is deleted right away and cannot be restored. You will lose:",
+      "profile": "your profile, picture and resume",
+      "applications": "your applications and bookmarks",
+      "error": "Account not deleted",
+      "description": "This cannot be undone.",
+      "companies": "<strong>{names}</strong>, with all its job offers and the applications sent to them",
+      "confirm": "To confirm, type <strong>{email}</strong>"
+    },
+    "signInAgain": {
+      "title": "Sign in again to continue",
+      "delete": "You signed in more than a day ago. To protect your account, sign in again before you delete it.",
+      "change": "You signed in more than a day ago. To protect your account, sign in again before you change this.",
+      "action": "Sign in again"
+    },
+    "removeMethod": {
+      "retry": "Try again",
+      "error": "This sign-in method could not be removed.",
+      "password": {
+        "action": "Remove",
+        "title": "Remove password",
+        "question": "Remove password?",
+        "text": "You will no longer be able to sign in with your email and password. You can set a new password later.",
+        "done": "Password removed"
+      },
+      "provider": {
+        "action": "Disconnect",
+        "title": "Disconnect {provider}",
+        "question": "Disconnect {provider}?",
+        "text": "You will no longer be able to sign in with {provider}. You can connect it again later.",
+        "done": "{provider} disconnected"
+      }
+    },
+    "setPassword": {
+      "done": "Password set",
+      "title": "Set a password",
+      "password": "Password",
+      "confirm": "Confirm password",
+      "error": "Password not set",
+      "pending": "Saving...",
+      "submit": "Set password",
+      "text": "You will be able to sign in with {email} and this password."
+    },
+    "theme": {
+      "label": "Theme",
+      "title": "Appearance",
+      "description": "Saved in this browser.",
+      "options": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      }
+    },
+    "title": "Settings",
+    "text": "Manage how you sign in and how the app looks.",
+    "language": {
+      "title": "Language",
+      "description": "The language of the app. Offers and messages stay in the language they were written in."
+    },
+    "linkErrors": {
+      "access_denied": "Connecting was cancelled.",
+      "email_does_not_match": "That account uses a different email address. You can connect only accounts with the same email as this one.",
+      "account_already_linked_to_different_user": "That account is already connected to another user.",
+      "unable_to_link_account": "The email address of that account is not verified. Verify it with the provider and try again.",
+      "default": "Something went wrong. Please try again."
+    }
+  },
+  "Offers": {
+    "manage": "Manage your offer",
+    "details": {
+      "label": "Offer details",
+      "close": "Close offer details",
+      "resize": "Resize offer details",
+      "salary": "Annual salary",
+      "workType": "Work type",
+      "jobType": "Job type",
+      "experience": "Experience",
+      "location": "Location",
+      "posted": "Posted",
+      "stack": "Stack",
+      "about": "About the job",
+      "requirements": "Requirements",
+      "type": "Type",
+      "open": "Details",
+      "aboutCompany": "About {company}"
+    },
+    "missing": {
+      "title": "No offer found.",
+      "text": "The offer you are trying to select is no longer available in our service.",
+      "back": "Go Back"
+    },
+    "filters": {
+      "applyRange": "Apply range",
+      "clear": "Clear",
+      "date": "Post date",
+      "selectDate": "Select date",
+      "anytime": "Anytime",
+      "last3days": "Last 3 days",
+      "lastWeek": "Last week",
+      "lastMonth": "Last month",
+      "jobType": "Job Type",
+      "workType": "Work Type",
+      "experience": "Experience",
+      "minSalary": "Minimum salary",
+      "min": "Min",
+      "maxSalary": "Maximum salary",
+      "max": "Max",
+      "title": "Filters",
+      "salary": "Annual Salary (USD)",
+      "language": "Offer language"
+    },
+    "search": {
+      "clearJob": "Clear job search",
+      "clearLocation": "Clear location search",
+      "job": "Search job",
+      "location": "Search location"
+    },
+    "title": "Offers",
+    "apply": {
+      "view": "View",
+      "closed": "Closed",
+      "action": "Apply",
+      "applied": "Applied",
+      "cancel": "Cancel",
+      "pending": "Sending...",
+      "submit": "Send application",
+      "done": "You applied to {company}"
+    },
+    "save": "Save offer",
+    "columns": {
+      "salary": "Salary",
+      "experience": "Experience",
+      "posted": "Posted",
+      "offer": "Offer",
+      "type": "Type",
+      "stack": "Stack"
+    },
+    "empty": {
+      "title": "No offers match these filters",
+      "text": "Change the search, clear a filter or widen the salary range to see more."
+    },
+    "summary": {
+      "averageSalary": "average salary",
+      "salaryRange": "salary range",
+      "remote": "fully remote",
+      "inView": "{count, plural, one {offer in view} other {offers in view}}"
+    },
+    "sort": {
+      "label": "Sort offers",
+      "latest": "Latest",
+      "relevance": "Relevance",
+      "high-low": "Highest salary",
+      "low-high": "Lowest salary"
+    },
+    "view": {
+      "label": "Offers layout",
+      "table": "Table view",
+      "cards": "Card view"
+    },
+    "list": "Job offers",
+    "onlyIn": {
+      "en": "This offer is only in English",
+      "pl": "This offer is only in Polish"
+    }
+  },
+  "Footer": {
+    "about": "Job offers for people who build software, with the salary on every one.",
+    "label": "Footer",
+    "sections": {
+      "jobs": "Find a job",
+      "companies": "For companies",
+      "resources": "Resources",
+      "company": "Company"
+    },
+    "links": {
+      "offers": "All offers",
+      "remote": "Remote jobs",
+      "junior": "Junior roles",
+      "internships": "Internships",
+      "saved": "Saved offers",
+      "post": "Post an offer",
+      "pricing": "Pricing",
+      "hiringGuide": "Hiring guide",
+      "customers": "Customer stories",
+      "blog": "Blog",
+      "salaryReport": "Salary report",
+      "interviewPrep": "Interview prep",
+      "help": "Help center",
+      "changelog": "Changelog",
+      "about": "About",
+      "careers": "Careers",
+      "press": "Press kit",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies",
+      "security": "Security"
+    }
+  },
+  "Common": {
+    "sortBy": "Sort by",
+    "add": "Add",
+    "more": "More",
+    "close": "Close",
+    "loading": "Loading",
+    "removeTag": "Remove {name}",
+    "addTag": "Add {name}"
+  },
+  "NotFound": {
+    "title": "This page doesn’t exist yet",
+    "text": "The address may be wrong, or we haven’t built it. The job offers are here, though.",
+    "browseOffers": "Browse offers"
+  },
+  "Metadata": {
+    "description": "MakeITJob is a web application that helps IT professionals find personalized job offers quickly and efficiently."
+  }
+}

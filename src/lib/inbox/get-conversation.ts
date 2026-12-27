@@ -4,11 +4,21 @@ import { z } from 'zod';
 import { db } from '@/db';
 import { applications, companies, conversations, messages, posts } from '@/db/schema';
 import { and, asc, eq } from 'drizzle-orm';
+import { selectPosition } from '@/lib/post/localize-post';
+import { routing, type AppLocale } from '@/i18n/routing';
 
-type ConversationOwner = { conversationId: string; userId: string };
+type ConversationOwner = {
+  conversationId: string;
+  userId: string;
+  locale?: AppLocale; // of the position
+};
 
 // Finds only conversations of this user, so other people's messages can't be opened by their id
-export async function getConversation({ conversationId, userId }: ConversationOwner) {
+export async function getConversation({
+  conversationId,
+  userId,
+  locale = routing.defaultLocale
+}: ConversationOwner) {
   if (!z.uuid().safeParse(conversationId).success) return undefined;
 
   const [conversation] = await db
@@ -16,7 +26,7 @@ export async function getConversation({ conversationId, userId }: ConversationOw
       id: conversations.id,
       subject: conversations.subject,
       status: applications.status,
-      post: { id: posts.id, position: posts.position },
+      post: { id: posts.id, position: selectPosition(locale) },
       companyName: companies.name
     })
     .from(conversations)

@@ -4,9 +4,11 @@ import { db } from '@/db';
 import { applications, companies, conversations, messages, posts } from '@/db/schema';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { isUnreadByCandidate } from './unread';
+import { selectPosition } from '@/lib/post/localize-post';
+import type { AppLocale } from '@/i18n/routing';
 
 // Not cached, so a new message is visible right after opening the inbox
-export async function getConversations(userId: string) {
+export async function getConversations(userId: string, locale: AppLocale) {
   const lastMessage = db
     .select({
       sender: messages.sender,
@@ -28,7 +30,7 @@ export async function getConversations(userId: string) {
     .select({
       id: conversations.id,
       subject: conversations.subject,
-      position: posts.position,
+      position: selectPosition(locale),
       companyName: companies.name,
       lastMessage: {
         sender: lastMessage.sender,

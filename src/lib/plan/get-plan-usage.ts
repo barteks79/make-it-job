@@ -7,8 +7,10 @@ import { getCountedPostsClause, getUsagePeriod } from './count-job-posts';
 import { getUserPlan } from './get-user-plan';
 import { getUsageStatus } from '@/config/usage-status';
 import { JOB_POST_LIMITS } from '@/config/pricing';
+import { selectPosition } from '@/lib/post/localize-post';
+import type { AppLocale } from '@/i18n/routing';
 
-export async function getPlanUsage(userId: string) {
+export async function getPlanUsage(userId: string, locale: AppLocale) {
   const plan = await getUserPlan(userId);
   const planId = plan.id;
 
@@ -16,7 +18,7 @@ export async function getPlanUsage(userId: string) {
     db
       .select({
         id: posts.id,
-        position: posts.position,
+        position: selectPosition(locale),
         createdAt: posts.createdAt,
         companyName: companies.name
       })

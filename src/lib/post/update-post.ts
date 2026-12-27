@@ -4,6 +4,7 @@ import { db } from '@/db';
 import { companies, posts } from '@/db/schema';
 import { and, eq, inArray } from 'drizzle-orm';
 import type { TOffer } from '@/types/offer-schema';
+import { createPostValues } from './create-post-values';
 
 type PostOwner = { postId: string; userId: string };
 
@@ -18,23 +19,9 @@ const isOwnPost = ({ postId, userId }: PostOwner) =>
 
 // Both return false when the user has no such offer
 export async function updatePost(owner: PostOwner, offer: TOffer) {
-  const { position, experience, jobType, workType, salary, location } = offer;
-  const { description, tags, information, requirements } = offer;
-
   const updated = await db
     .update(posts)
-    .set({
-      position,
-      experience,
-      jobType,
-      workType,
-      salary,
-      location: location || null,
-      description,
-      tags,
-      information,
-      requirements
-    })
+    .set(createPostValues(offer))
     .where(isOwnPost(owner))
     .returning({ id: posts.id });
 

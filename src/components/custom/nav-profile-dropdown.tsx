@@ -2,6 +2,7 @@
 
 import { authClient } from '@/lib/auth/client';
 import { unauthorized } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/custom/user-avatar';
@@ -29,6 +30,7 @@ import {
 } from 'lucide-react';
 
 export default function NavProfileDropdown() {
+  const t = useTranslations('Navigation');
   const { data } = authClient.useSession();
 
   const user = data?.user;
@@ -48,7 +50,7 @@ export default function NavProfileDropdown() {
             <UserAvatar
               src={getProfileImage(user)}
               className="size-10"
-              alt="Profile Picture"
+              alt={t('profilePicture')}
             />
             <div className="grid flex-1 text-sm">
               <span className="truncate font-semibold">{user.name}</span>
@@ -62,22 +64,22 @@ export default function NavProfileDropdown() {
         <DropdownMenuGroup>
           <DropdownLink href="/dashboard/applications">
             <BriefcaseBusinessIcon />
-            Applications
+            {t('applications')}
           </DropdownLink>
 
           <DropdownLink href="/dashboard/inbox">
             <InboxIcon />
-            Inbox
+            {t('inbox')}
           </DropdownLink>
 
           <DropdownLink href="/dashboard/my-offers">
             <ClipboardListIcon />
-            My offers
+            {t('myOffers')}
           </DropdownLink>
 
           <DropdownLink href="/dashboard/new-offer">
             <PlusIcon />
-            New offer
+            {t('newOffer')}
           </DropdownLink>
         </DropdownMenuGroup>
 
@@ -86,17 +88,17 @@ export default function NavProfileDropdown() {
         <DropdownMenuGroup>
           <DropdownLink href="/dashboard/profile">
             <UserIcon />
-            Profile
+            {t('profile')}
           </DropdownLink>
 
           <DropdownLink href="/dashboard/usage">
             <ChartNoAxesColumnIcon />
-            Usage
+            {t('usage')}
           </DropdownLink>
 
           <DropdownLink href="/dashboard/settings">
             <SettingsIcon />
-            Settings
+            {t('settings')}
           </DropdownLink>
         </DropdownMenuGroup>
 
