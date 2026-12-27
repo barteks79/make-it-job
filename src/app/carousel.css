@@ -1,0 +1,63 @@
+/* Cards going around the front half of a cylinder, in plain CSS.
+
+   `carousel` holds the settings: `--card` (width of a card) and `--count` (how many cards
+   fill the half circle). The radius follows from them, so the cards never overlap. */
+
+@utility carousel {
+  --step: calc(180deg / var(--count));
+  --radius: calc((var(--card) + 1rem) / 2 / tan(var(--step) / 2));
+  --duration: calc(var(--count) * 5s);
+  perspective: 100rem;
+}
+
+@utility carousel-wheel {
+  transform-style: preserve-3d;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: carousel-spin-up 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) backwards;
+  }
+}
+
+/* The half of a step puts one card exactly in the middle at the start. With reduced motion
+   the animation is stopped there, so the cards still stand on the cylinder */
+@utility carousel-card {
+  animation: carousel-turn var(--duration) linear infinite;
+  animation-delay: calc((var(--index) + 0.5) / var(--count) * var(--duration) * -1);
+  backface-visibility: hidden;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes carousel-spin-up {
+  from {
+    transform: translateZ(-24rem) rotateY(40deg);
+  }
+}
+
+@keyframes carousel-turn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateZ(calc(var(--radius) * -1)) rotateY(90deg) translateZ(var(--radius));
+  }
+  18% {
+    opacity: 0.7;
+    filter: blur(4px);
+  }
+  34%,
+  66% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  82% {
+    opacity: 0.7;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateZ(calc(var(--radius) * -1)) rotateY(-90deg) translateZ(var(--radius));
+  }
+}

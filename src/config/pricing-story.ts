@@ -33,6 +33,55 @@ export const DEMO_OFFERS: Readonly<Record<'backend' | 'frontend' | 'design', Dem
   }
 };
 
+// They go around the carousel in this order. Small screens show the first five
+export const CAROUSEL_OFFERS: Readonly<DemoOffer[]> = [
+  DEMO_OFFERS.frontend,
+  DEMO_OFFERS.backend,
+  DEMO_OFFERS.design,
+  {
+    position: 'DevOps Engineer',
+    company: 'Hooli',
+    salary: 112000,
+    workType: 'Remote',
+    jobType: 'Freelance'
+  },
+  {
+    position: 'QA Engineer',
+    company: 'Vandelay',
+    salary: 68000,
+    workType: 'On-site',
+    jobType: 'Full time'
+  },
+  {
+    position: 'Data Engineer',
+    company: 'Northwind',
+    salary: 105000,
+    workType: 'Hybrid',
+    jobType: 'Full time'
+  },
+  {
+    position: 'iOS Developer',
+    company: 'Piedmont',
+    salary: 99000,
+    workType: 'Remote',
+    jobType: 'Part-time'
+  },
+  {
+    position: 'Java Intern',
+    company: 'Contoso',
+    salary: 38000,
+    workType: 'On-site',
+    jobType: 'Internship'
+  },
+  {
+    position: 'Security Analyst',
+    company: 'Umbrella',
+    salary: 101000,
+    workType: 'Hybrid',
+    jobType: 'Full time'
+  }
+];
+
 // `from` and `to` say when the step is active, in percent of the scrolled section. The
 // first step is active before it starts and the last one stays active until the end
 export const JOURNEY_STEPS = [

@@ -48,7 +48,7 @@ export function JobPostsGrid() {
         </dl>
       </div>
 
-      <div aria-hidden className="grid grid-cols-10 gap-1.5 md:gap-2 w-full max-w-lg mx-auto">
+      <div aria-hidden className="scroll-rise grid grid-cols-10 gap-1.5 md:gap-2 w-full max-w-lg mx-auto">
         {TILES.map(({ planId, from }, index) => (
           <span key={index} className="aspect-square rounded-md bg-secondary">
             <span

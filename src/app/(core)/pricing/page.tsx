@@ -18,7 +18,7 @@ export default function PricingPage() {
       <FreeStatement />
       <JobPostsGrid />
 
-      <div id="plans" className="relative isolate max-w-6xl mx-auto px-4 md:px-10 pt-16 pb-8 md:pb-12">
+      <div id="plans" className="scene relative isolate max-w-6xl mx-auto px-4 md:px-10 pt-16 pb-8 md:pb-12">
         <div
           aria-hidden
           className="absolute top-0 inset-x-0 -z-10 h-80 bg-linear-to-r from-primary to-cyan-400 opacity-15 blur-[6rem] dark:opacity-25"
@@ -26,7 +26,7 @@ export default function PricingPage() {
 
         {/* On large screens the plans and the comparison share the columns of one table,
             and this box is the background of the recommended plan */}
-        <div className="relative isolate lg:pb-3 lg:rounded-2xl lg:bg-background/75 lg:shadow-raised">
+        <div className="scene-[rise] [--phase:cover] [--from:4%] [--to:20%] relative isolate lg:pb-3 lg:rounded-2xl lg:bg-background/75 lg:shadow-raised">
           <div
             aria-hidden
             className="absolute -inset-y-3 left-[54%] -z-10 w-[23%] rounded-2xl bg-card shadow-raised hidden lg:block"
