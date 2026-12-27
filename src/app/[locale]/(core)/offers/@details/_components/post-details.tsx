@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import {
   BriefcaseIcon,
@@ -9,8 +8,8 @@ import {
   MapPinIcon
 } from 'lucide-react';
 
+import { getViewer } from '@/lib/application/get-viewer';
 import { getPostById } from '@/lib/post/get-post-by-id';
-import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { ExperienceLevel } from '../../_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../_components/job-card/job-tag-badge';
@@ -23,7 +22,9 @@ import { OfferLanguage } from '../../_components/job-card/offer-language';
 export async function PostDetails({ postId }: { postId: string }) {
   const t = await getTranslations('Offers');
   const format = await getFormatter();
-  const savedJob = await getPostById(postId);
+  // Loaded together, without a separate <Suspense> for the button. React waits about 300 ms before
+  // it replaces another skeleton, so the button would always show up after the text
+  const [savedJob, viewer] = await Promise.all([getPostById(postId), getViewer()]);
   // notFound() would keep its message on screen after another offer is selected,
   // because Next.js clears it only when the pathname changes
   if (!savedJob) return <PostNotFound />;
@@ -50,9 +51,7 @@ export async function PostDetails({ postId }: { postId: string }) {
 
         <p className="text-sm text-muted-foreground text-pretty">{post.description}</p>
 
-        <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
-          <DetailsApplyButton post={post} company={company} />
-        </Suspense>
+        <DetailsApplyButton post={post} company={company} viewer={viewer} />
       </header>
 
       <dl className="flex flex-col py-2 -mx-5 px-5 border-y">

@@ -5,7 +5,6 @@ import { posts, companies, type JobPost, type Company } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 
 import { cacheLife, cacheTag } from 'next/cache';
-import { delay } from '@/lib/utils';
 
 export type JobPostWithCompany = {
   post: JobPost;
@@ -23,8 +22,6 @@ export async function getPostById(postId: string): Promise<JobPostWithCompany | 
       .from(posts)
       .innerJoin(companies, eq(posts.companyId, companies.id))
       .where(eq(posts.id, postId));
-
-    await delay(2000);
 
     return jobPost;
   } catch {
