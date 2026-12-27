@@ -53,7 +53,10 @@ export function ActivityChart({ activity }: { activity: DayActivity[] }) {
   return (
     <div className="flex flex-col gap-5 px-4 @2xl:px-5 py-4">
       <div className="flex flex-wrap justify-between items-center gap-3">
-        <h2 className="text-sm font-medium">{t('chart.title', { days: activity.length })} <span className="font-normal text-muted-foreground"> · {formatCount(total)}</span></h2>
+        <h2 className="text-sm font-medium">
+          {t('chart.title', { days: activity.length })}{' '}
+          <span className="font-normal text-muted-foreground"> · {formatCount(total)}</span>
+        </h2>
 
         <Tabs value={metric} onValueChange={value => setMetric(value as Metric)}>
           <SlidingTabsList tabs={METRICS} selected={metric} getLabel={tab => t(`numbers.${tab}`)} />
@@ -93,10 +96,7 @@ export function ActivityChart({ activity }: { activity: DayActivity[] }) {
 
             <ul className="relative flex h-full">
               {activity.map(({ day }, idx) => (
-                <li
-                  key={day}
-                  className="flex flex-1 justify-center items-end px-px"
-                >
+                <li key={day} className="flex flex-1 justify-center items-end px-px">
                   <span className="sr-only">
                     {formatDay(day)}: {formatCount(values[idx])}
                   </span>
@@ -122,9 +122,7 @@ export function ActivityChart({ activity }: { activity: DayActivity[] }) {
                 }}
                 className="absolute -top-2 z-10 flex flex-col px-3 py-2 text-xs whitespace-nowrap rounded-lg bg-popover shadow-raised pointer-events-none"
               >
-                <span className="text-sm font-semibold">
-                  {formatCount(values[activeIdx])}
-                </span>
+                <span className="text-sm font-semibold">{formatCount(values[activeIdx])}</span>
                 <span className="text-muted-foreground">{formatDay(activeDay.day)}</span>
               </div>
             ) : undefined}

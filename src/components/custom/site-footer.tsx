@@ -21,9 +21,7 @@ export function SiteFooter() {
             <Link href="/" className="font-flavors text-2xl tracking-wider uppercase">
               MakeITJob
             </Link>
-            <p className="max-w-64 text-muted-foreground text-pretty">
-              {t('about')}
-            </p>
+            <p className="max-w-64 text-muted-foreground text-pretty">{t('about')}</p>
           </div>
 
           <nav aria-label={t('label')} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">

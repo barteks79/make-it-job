@@ -72,7 +72,10 @@ export function OfferPreview({ control, companyName, language }: OfferPreviewPro
       </dl>
 
       <PreviewList title={t('preview.about')} items={splitLines(texts?.information ?? '')} />
-      <PreviewList title={t('preview.requirements')} items={splitLines(texts?.requirements ?? '')} />
+      <PreviewList
+        title={t('preview.requirements')}
+        items={splitLines(texts?.requirements ?? '')}
+      />
     </aside>
   );
 }

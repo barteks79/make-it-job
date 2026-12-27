@@ -48,11 +48,7 @@ export function DetailsPanel({ children }: { children: React.ReactNode }) {
           : 'transition-[width] duration-300 ease-out motion-reduce:transition-none'
       )}
     >
-      <ResizeHandle
-        size={size}
-        onResize={setCustomWidth}
-        onResizingChange={setIsResizing}
-      />
+      <ResizeHandle size={size} onResize={setCustomWidth} onResizingChange={setIsResizing} />
 
       <div
         ref={contentRef}

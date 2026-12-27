@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 // and from 75rem the stack. Each breakpoint is the width at which all its columns fit next to
 // the 12rem reserved for the offer name, so recount it after changing a column.
 export const OFFER_ROW_GRID =
-  '@min-[40rem]:grid @min-[40rem]:items-center @min-[40rem]:gap-x-5 @min-[40rem]:grid-cols-[minmax(12rem,1fr)_4.5rem_4.5rem_auto] @min-[52.5rem]:grid-cols-[minmax(12rem,1fr)_10rem_5.5rem_4.5rem_auto] @min-[59rem]:grid-cols-[minmax(12rem,1fr)_10rem_5.5rem_4.5rem_5rem_auto] @min-[75rem]:grid-cols-[minmax(12rem,1.2fr)_10rem_5.5rem_minmax(15rem,1fr)_4.5rem_5rem_auto]';
+  '@min-[40rem]:grid @min-[40rem]:items-center @min-[40rem]:gap-x-5 @min-[40rem]:grid-cols-[minmax(12rem,1fr)_5.5rem_4.5rem_auto] @min-[52.5rem]:grid-cols-[minmax(12rem,1fr)_11rem_5.5rem_4.5rem_auto] @min-[59rem]:grid-cols-[minmax(12rem,1fr)_11rem_5.5rem_4.5rem_5.5rem_auto] @min-[75rem]:grid-cols-[minmax(12rem,1.2fr)_11rem_5.5rem_minmax(15rem,1fr)_4.5rem_5.5rem_auto]';
 
 export function OffersListHeader() {
   const t = useTranslations('Offers');
@@ -25,7 +25,7 @@ export function OffersListHeader() {
       <span className="hidden @min-[75rem]:block">{t('columns.stack')}</span>
       <span className="text-right">{t('columns.salary')}</span>
       <span className="hidden @min-[59rem]:block">{t('columns.posted')}</span>
-      <span className="w-45" />
+      <span className="w-52" />
     </div>
   );
 }

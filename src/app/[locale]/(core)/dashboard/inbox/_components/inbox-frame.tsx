@@ -8,12 +8,7 @@ type InboxFrameProps = React.PropsWithChildren<{
 }>;
 
 // Shows the list next to the conversation, or only one of them when there is no room for both
-export function InboxFrame({
-  list,
-  isConversationOpen,
-  labels,
-  children
-}: InboxFrameProps) {
+export function InboxFrame({ list, isConversationOpen, labels, children }: InboxFrameProps) {
   const t = useTranslations('Inbox');
 
   return (

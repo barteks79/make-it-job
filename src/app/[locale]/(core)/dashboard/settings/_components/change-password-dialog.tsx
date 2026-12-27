@@ -95,9 +95,7 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
       <DialogContent>
         <DialogHeader className="gap-1.5">
           <DialogTitle>{t('changePassword.title')}</DialogTitle>
-          <DialogDescription>
-            {t('changePassword.text')}
-          </DialogDescription>
+          <DialogDescription>{t('changePassword.text')}</DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -148,7 +146,9 @@ export function ChangePasswordDialog({ children }: React.PropsWithChildren) {
               <Alert variant="destructive">
                 <AlertCircleIcon />
                 <AlertTitle>{t('changePassword.error')}</AlertTitle>
-                <AlertDescription>{getMessage(form.formState.errors.root.message)}</AlertDescription>
+                <AlertDescription>
+                  {getMessage(form.formState.errors.root.message)}
+                </AlertDescription>
               </Alert>
             ) : undefined}
 

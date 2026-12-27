@@ -9,11 +9,7 @@ export function NoOffers() {
   const t = useTranslations('MyOffers');
 
   return (
-    <InboxNotice
-      icon={ClipboardListIcon}
-      title={t('empty.title')}
-      description={t('empty.text')}
-    >
+    <InboxNotice icon={ClipboardListIcon} title={t('empty.title')} description={t('empty.text')}>
       <Button asChild>
         <Link href="/dashboard/new-offer">
           <PlusIcon />

@@ -117,7 +117,9 @@ export function OfferMenu({ offerId, position, isClosed, className }: OfferMenuP
 
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isPending}>{t('cancel')}</AlertDialogCancel>
-            <Button disabled={isPending} onClick={() => handleChange(true)}>{isPending ? <Spinner /> : undefined} {t('menu.close')}</Button>
+            <Button disabled={isPending} onClick={() => handleChange(true)}>
+              {isPending ? <Spinner /> : undefined} {t('menu.close')}
+            </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

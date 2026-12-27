@@ -17,8 +17,7 @@ const COLUMN_WIDTHS: Readonly<number[]> = [5_000, 10_000, 20_000, 25_000, 50_000
 // Each column is a range of salaries and holds the offers that pay that much
 export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
   const t = useTranslations('Landing');
-  if (offers.length === 0)
-    return <p className="text-muted-foreground">{t('salaries.empty')}</p>;
+  if (offers.length === 0) return <p className="text-muted-foreground">{t('salaries.empty')}</p>;
 
   const columns = getSalaryColumns(offers);
 
@@ -57,7 +56,9 @@ export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
             <p
               aria-hidden
               className="py-3 pl-1.5 border-t border-input bg-background font-code text-2xs text-muted-foreground tabular-nums md:pl-2 md:text-xs"
-            >{t('salaries.thousands', { amount: from / 1000 })}</p>
+            >
+              {t('salaries.thousands', { amount: from / 1000 })}
+            </p>
           </li>
         ))}
       </ol>

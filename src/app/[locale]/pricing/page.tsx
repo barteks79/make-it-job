@@ -57,9 +57,7 @@ export default function PricingPage() {
                 <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-balance">
                   {t('plans.title')}
                 </h2>
-                <p className="text-muted-foreground text-pretty">
-                  {t('plans.text')}
-                </p>
+                <p className="text-muted-foreground text-pretty">{t('plans.text')}</p>
               </header>
 
               {PLANS.map((plan, index) => (

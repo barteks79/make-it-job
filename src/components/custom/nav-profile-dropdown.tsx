@@ -47,11 +47,7 @@ export default function NavProfileDropdown() {
       <DropdownMenuContent className="min-w-60" align="end" sideOffset={6}>
         <DropdownMenuLabel className="p-0 font-normal">
           <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <UserAvatar
-              src={getProfileImage(user)}
-              className="size-10"
-              alt={t('profilePicture')}
-            />
+            <UserAvatar src={getProfileImage(user)} className="size-10" alt={t('profilePicture')} />
             <div className="grid flex-1 text-sm">
               <span className="truncate font-semibold">{user.name}</span>
               <span className="truncate text-foreground/80">{user.email}</span>

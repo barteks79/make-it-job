@@ -191,7 +191,10 @@ type RibbonFrame = {
   width: number;
 };
 
-function drawRibbon(context: CanvasRenderingContext2D, { spine, colors, time, width }: RibbonFrame) {
+function drawRibbon(
+  context: CanvasRenderingContext2D,
+  { spine, colors, time, width }: RibbonFrame
+) {
   context.clearRect(0, 0, context.canvas.width, context.canvas.height);
   if (spine.length === 0) return;
 
@@ -205,7 +208,8 @@ function drawRibbon(context: CanvasRenderingContext2D, { spine, colors, time, wi
   function getPoint(sample: number, side: number) {
     const current = spine[Math.floor(sample)];
     const next = spine[Math.ceil(sample)];
-    const mix = (key: keyof typeof current) => current[key] + (next[key] - current[key]) * (sample % 1);
+    const mix = (key: keyof typeof current) =>
+      current[key] + (next[key] - current[key]) * (sample % 1);
     const turn = (sample / SAMPLES) * 7 + time * 0.22;
     const offset = halfWidth * (side * Math.cos(turn) + 0.45 * Math.sin(turn + side * 1.7));
     return [mix('x') + mix('acrossX') * offset, mix('y') + mix('acrossY') * offset] as const;

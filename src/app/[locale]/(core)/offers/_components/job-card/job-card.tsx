@@ -67,7 +67,9 @@ export function JobPostCard({
           <CardFact label={t('columns.experience')}>
             <ExperienceLevel experience={post.experience} />
           </CardFact>
-          <CardFact label={t('columns.posted')}><RelativeDate date={post.createdAt} /></CardFact>
+          <CardFact label={t('columns.posted')}>
+            <RelativeDate date={post.createdAt} />
+          </CardFact>
         </dl>
 
         <footer className="flex gap-2 p-3 border-t">

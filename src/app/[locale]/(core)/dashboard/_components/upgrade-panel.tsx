@@ -48,8 +48,15 @@ export function UpgradePanel({ plan, jobPosts }: Pick<PlanUsage, 'plan' | 'jobPo
             <h2
               id="upgrade-title"
               className="text-2xl @md:text-3xl font-bold tracking-tight text-balance"
-            >{t('upgrade.title', { count: nextLimit })}</h2>
-            <p className="max-w-lg text-muted-foreground text-pretty">{message} {t(jobPosts.remaining > 0 ? 'upgrade.beforeRunningOut' : 'upgrade.postToday', { plan: nextPlan.name })}</p>
+            >
+              {t('upgrade.title', { count: nextLimit })}
+            </h2>
+            <p className="max-w-lg text-muted-foreground text-pretty">
+              {message}{' '}
+              {t(jobPosts.remaining > 0 ? 'upgrade.beforeRunningOut' : 'upgrade.postToday', {
+                plan: nextPlan.name
+              })}
+            </p>
           </header>
 
           {otherFeatures.length > 0 ? (
@@ -67,7 +74,9 @@ export function UpgradePanel({ plan, jobPosts }: Pick<PlanUsage, 'plan' | 'jobPo
           ) : undefined}
 
           <div className="flex flex-wrap gap-2">
-            <ChangePlanButton plan={nextPlan} currentPlan={plan} size="lg"><ZapIcon /> {t('upgrade.action', { price: nextPlan.price })}</ChangePlanButton>
+            <ChangePlanButton plan={nextPlan} currentPlan={plan} size="lg">
+              <ZapIcon /> {t('upgrade.action', { price: nextPlan.price })}
+            </ChangePlanButton>
             <Button asChild variant="outline" size="lg">
               <Link href="/pricing#plans">{t('comparePlans')}</Link>
             </Button>
@@ -118,8 +127,14 @@ function JobPostTiles({ limit, nextLimit, nextPlanName, currentColor }: JobPostT
       </div>
 
       <figcaption className="flex justify-between gap-4 text-sm">
-        <span className="flex items-center gap-2 text-muted-foreground"><span aria-hidden className={cn('size-2.5 rounded-[3px]', currentColor)} /> {t('upgrade.now', { limit })}</span>
-        <span className="flex items-center gap-2 font-medium"><span aria-hidden className="size-2.5 rounded-[3px] bg-primary" /> {t('upgrade.next', { plan: nextPlanName, limit: nextLimit })}</span>
+        <span className="flex items-center gap-2 text-muted-foreground">
+          <span aria-hidden className={cn('size-2.5 rounded-[3px]', currentColor)} />{' '}
+          {t('upgrade.now', { limit })}
+        </span>
+        <span className="flex items-center gap-2 font-medium">
+          <span aria-hidden className="size-2.5 rounded-[3px] bg-primary" />{' '}
+          {t('upgrade.next', { plan: nextPlanName, limit: nextLimit })}
+        </span>
       </figcaption>
     </figure>
   );

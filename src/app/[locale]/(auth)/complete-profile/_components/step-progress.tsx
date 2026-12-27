@@ -19,7 +19,9 @@ export function StepProgress({ current, total }: { current: number; total: numbe
         ))}
       </div>
 
-      <p className="text-sm text-muted-foreground tabular-nums">{t('completeProfile.step', { current, total })}</p>
+      <p className="text-sm text-muted-foreground tabular-nums">
+        {t('completeProfile.step', { current, total })}
+      </p>
     </div>
   );
 }

@@ -10,8 +10,7 @@ export type Plan = {
 // `true` and `false` mean included or not, an object is a limit. Its `key` is a key of the
 // translations, like the ids below
 export type PlanFeatureLimit =
-  | { key: 'unlimited' }
-  | { key: 'jobPostsTotal' | 'jobPostsPerMonth'; count: number };
+  { key: 'unlimited' } | { key: 'jobPostsTotal' | 'jobPostsPerMonth'; count: number };
 
 export type PlanFeatureValue = boolean | PlanFeatureLimit;
 

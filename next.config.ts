@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
   // links prefetch only the static shell of a route
   partialPrefetching: true,
   experimental: {
-    authInterrupts: true
+    authInterrupts: true,
+    // English addresses have no language in them, so the router would guess their routes wrong
+    optimisticRouting: false
   },
   images: {
     remotePatterns: [

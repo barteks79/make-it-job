@@ -65,7 +65,9 @@ function OfferLink({ offer }: { offer: LatestPost }) {
       </span>
 
       <span className="flex flex-col items-end gap-1 shrink-0">
-        <span className="text-sm font-medium tabular-nums">{format.number(offer.salary, 'salary')}</span>
+        <span className="text-sm font-medium tabular-nums">
+          {format.number(offer.salary, 'salary')}
+        </span>
         <Badge variant="outline" className={cn('font-normal', TAG_TONES[offer.workType])}>
           <OptionLabel group="workType" value={offer.workType} />
         </Badge>

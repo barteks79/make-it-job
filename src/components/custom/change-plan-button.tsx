@@ -79,12 +79,12 @@ export function ChangePlanButton({ plan, currentPlan, children, ...props }: Chan
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {isUpgrade ? t('change.upgrade', { plan: plan.name }) : t('change.switch', { plan: plan.name })}
+            {isUpgrade
+              ? t('change.upgrade', { plan: plan.name })
+              : t('change.switch', { plan: plan.name })}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {isUpgrade
-              ? t('change.price', { price: plan.price })
-              : t('change.loss')}
+            {isUpgrade ? t('change.price', { price: plan.price }) : t('change.loss')}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

@@ -31,11 +31,15 @@ export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) 
             </Badge>
           ) : undefined}
         </div>
-        <p className="text-sm text-muted-foreground text-pretty">{tPlans(`descriptions.${plan.id}`)}</p>
+        <p className="text-sm text-muted-foreground text-pretty">
+          {tPlans(`descriptions.${plan.id}`)}
+        </p>
       </header>
 
       <p className="flex items-baseline gap-1.5">
-        <span className="font-display text-4xl font-medium tracking-tight tabular-nums">{format.number(plan.price, 'salary')}</span>
+        <span className="font-display text-4xl font-medium tracking-tight tabular-nums">
+          {format.number(plan.price, 'salary')}
+        </span>
         <span className="text-sm text-muted-foreground">{t('perMonth')}</span>
       </p>
 

@@ -22,11 +22,7 @@ export function NoBookmarks({ query }: { query: string }) {
         <EmptyTitle className="max-w-full wrap-break-word">
           {query ? t('noMatches', { query }) : t('empty')}
         </EmptyTitle>
-        <EmptyDescription>
-          {query
-            ? t('noMatchesHint')
-            : t('emptyHint')}
-        </EmptyDescription>
+        <EmptyDescription>{query ? t('noMatchesHint') : t('emptyHint')}</EmptyDescription>
       </EmptyHeader>
 
       {query ? undefined : (

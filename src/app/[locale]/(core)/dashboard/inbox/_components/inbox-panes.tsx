@@ -55,11 +55,7 @@ export async function InboxPanes({ searchParams }: { searchParams: InboxSearchPa
           <Conversation conversationId={selectedId} filter={filter} user={data.user} />
         </Suspense>
       ) : (
-        <InboxNotice
-          icon={MailOpenIcon}
-          title={t('none.title')}
-          description={t('none.text')}
-        />
+        <InboxNotice icon={MailOpenIcon} title={t('none.title')} description={t('none.text')} />
       )}
     </InboxFrame>
   );

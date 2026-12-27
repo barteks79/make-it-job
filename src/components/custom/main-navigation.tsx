@@ -87,12 +87,12 @@ export default function MainNavigation() {
               <li className="row-span-3">
                 <NavigationMenuLink asChild className="grid place-items-center h-full">
                   <Link href="/offers">
-                  <div className="flex flex-col gap-1 text-center">
-                    <span className="text-base leading-none font-medium">{t('allOffers')}</span>
-                    <p className="text-muted-foreground text-sm leading-snug">
-                      {t('menu.allOffers')}
-                    </p>
-                  </div>
+                    <div className="flex flex-col gap-1 text-center">
+                      <span className="text-base leading-none font-medium">{t('allOffers')}</span>
+                      <p className="text-muted-foreground text-sm leading-snug">
+                        {t('menu.allOffers')}
+                      </p>
+                    </div>
                   </Link>
                 </NavigationMenuLink>
               </li>

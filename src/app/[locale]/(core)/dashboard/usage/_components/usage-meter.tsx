@@ -21,7 +21,9 @@ export function UsageMeter({ label, used, limit, status }: UsageMeterProps) {
           >
             {used}
           </span>
-          <span className="text-sm text-muted-foreground tabular-nums">{t('meter.ofLimit', { limit })}</span>
+          <span className="text-sm text-muted-foreground tabular-nums">
+            {t('meter.ofLimit', { limit })}
+          </span>
         </p>
 
         <UsageBadge status={status} />

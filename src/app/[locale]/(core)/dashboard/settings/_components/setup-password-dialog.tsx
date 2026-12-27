@@ -117,7 +117,9 @@ export function SetupPasswordDialog({
               <Alert variant="destructive">
                 <AlertCircleIcon />
                 <AlertTitle>{t('setPassword.error')}</AlertTitle>
-                <AlertDescription>{getMessage(form.formState.errors.root.message)}</AlertDescription>
+                <AlertDescription>
+                  {getMessage(form.formState.errors.root.message)}
+                </AlertDescription>
               </Alert>
             ) : undefined}
 

@@ -54,7 +54,9 @@ async function NewOffer() {
       saveOffer={postOffer}
       labels={{ submit: t('new.submit'), pending: t('new.pending'), error: t('new.error') }}
       footer={
-        <p className="text-sm text-muted-foreground text-pretty">{t('new.left', { remaining: jobPosts.remaining, limit: jobPosts.limit })}</p>
+        <p className="text-sm text-muted-foreground text-pretty">
+          {t('new.left', { remaining: jobPosts.remaining, limit: jobPosts.limit })}
+        </p>
       }
     />
   );

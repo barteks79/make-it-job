@@ -15,7 +15,9 @@ type FilterOptionProps = {
 };
 
 export function FilterOption({ group, option }: FilterOptionProps) {
-  const paramName = slugify(group === 'language' ? `lang-${option.type}` : option.type, { lower: true });
+  const paramName = slugify(group === 'language' ? `lang-${option.type}` : option.type, {
+    lower: true
+  });
   const [optimisticValue, setOptimisticValue] = useOptimisticFilter<boolean>(paramName, false);
   const isEnabled = option.count > 0;
   const isChecked = !!optimisticValue;

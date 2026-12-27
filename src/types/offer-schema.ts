@@ -3,11 +3,7 @@ import { EXPERIENCES, JOB_TYPES, OFFER_LIMITS, WORK_TYPES } from '@/config/offer
 import { errorMessage } from '@/lib/error-message';
 import { routing, type AppLocale } from '@/i18n/routing';
 
-const SALARY_ERROR = errorMessage(
-  'salaryRange',
-  OFFER_LIMITS.minSalary,
-  OFFER_LIMITS.maxSalary
-);
+const SALARY_ERROR = errorMessage('salaryRange', OFFER_LIMITS.minSalary, OFFER_LIMITS.maxSalary);
 
 // Written separately in each language of the offer
 const offerTexts = z.object({
@@ -97,7 +93,10 @@ function lines(error: string) {
     .string()
     .transform(splitLines)
     .refine(items => items.length > 0, error)
-    .refine(items => items.length <= OFFER_LIMITS.lines, errorMessage('tooManyLines', OFFER_LIMITS.lines))
+    .refine(
+      items => items.length <= OFFER_LIMITS.lines,
+      errorMessage('tooManyLines', OFFER_LIMITS.lines)
+    )
     .refine(
       items => items.every(item => item.length <= OFFER_LIMITS.line),
       errorMessage('lineTooLong', OFFER_LIMITS.line)

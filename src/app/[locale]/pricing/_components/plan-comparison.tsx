@@ -42,7 +42,10 @@ export function PlanComparison() {
 
           {group.features.map(({ id, values }) => (
             <tr key={id} className="border-t">
-              <th scope="row" className="py-3 pr-4 pl-8 text-left font-normal text-muted-foreground">
+              <th
+                scope="row"
+                className="py-3 pr-4 pl-8 text-left font-normal text-muted-foreground"
+              >
                 {tPlans(`features.${id}`)}
               </th>
               {PLANS.map(plan => (

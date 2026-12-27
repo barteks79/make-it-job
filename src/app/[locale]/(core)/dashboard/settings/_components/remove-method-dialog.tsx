@@ -72,16 +72,18 @@ export function RemoveMethodDialog({ accountId, method }: RemoveMethodDialogProp
   return (
     <AlertDialog open={isOpen} onOpenChange={handleOpenChange}>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={t(`removeMethod.${kind}.title`, { provider })}>
+        <Button
+          variant="ghost"
+          size="sm"
+          aria-label={t(`removeMethod.${kind}.title`, { provider })}
+        >
           {t(`removeMethod.${kind}.action`)}
         </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            {t(`removeMethod.${kind}.question`, { provider })}
-          </AlertDialogTitle>
+          <AlertDialogTitle>{t(`removeMethod.${kind}.question`, { provider })}</AlertDialogTitle>
           <AlertDialogDescription>
             {t(`removeMethod.${kind}.text`, { provider })}
           </AlertDialogDescription>
@@ -90,11 +92,11 @@ export function RemoveMethodDialog({ accountId, method }: RemoveMethodDialogProp
         {errorCode ? (
           <Alert variant="destructive">
             <AlertCircleIcon />
-            <AlertTitle>{isSessionTooOld ? t('signInAgain.title') : t('removeMethod.retry')}</AlertTitle>
+            <AlertTitle>
+              {isSessionTooOld ? t('signInAgain.title') : t('removeMethod.retry')}
+            </AlertTitle>
             <AlertDescription>
-              {isSessionTooOld
-                ? t('signInAgain.change')
-                : t('removeMethod.error')}
+              {isSessionTooOld ? t('signInAgain.change') : t('removeMethod.error')}
             </AlertDescription>
           </Alert>
         ) : undefined}
@@ -103,7 +105,9 @@ export function RemoveMethodDialog({ accountId, method }: RemoveMethodDialogProp
           <AlertDialogCancel disabled={isLoading}>{t('cancel')}</AlertDialogCancel>
 
           {isSessionTooOld ? (
-            <Button disabled={isLoading} onClick={handleSignInAgain}>{isLoading ? <Spinner /> : undefined} {t('signInAgain.action')}</Button>
+            <Button disabled={isLoading} onClick={handleSignInAgain}>
+              {isLoading ? <Spinner /> : undefined} {t('signInAgain.action')}
+            </Button>
           ) : (
             <Button variant="destructive" disabled={isLoading} onClick={handleRemove}>
               {isLoading ? <Spinner /> : undefined}

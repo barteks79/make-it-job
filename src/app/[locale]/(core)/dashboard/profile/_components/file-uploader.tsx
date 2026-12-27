@@ -61,14 +61,7 @@ export function FileUploader({
 
   const [
     { errors, isDragging },
-    {
-      handleDragEnter,
-      handleDragLeave,
-      handleDragOver,
-      handleDrop,
-      openFileDialog,
-      getInputProps
-    }
+    { handleDragEnter, handleDragLeave, handleDragOver, handleDrop, openFileDialog, getInputProps }
   ] = useFileUpload({
     maxSize,
     accept: Object.keys(contentTypes).join(','),
@@ -212,7 +205,12 @@ function UploadProgress({ file, progress }: Upload) {
       </div>
 
       <p className="flex justify-between text-xs text-muted-foreground tabular-nums">
-        <span>{t('uploads.progress', { sent: formatBytes(Math.round(file.size * (progress / 100))), total: formatBytes(file.size) })}</span>
+        <span>
+          {t('uploads.progress', {
+            sent: formatBytes(Math.round(file.size * (progress / 100))),
+            total: formatBytes(file.size)
+          })}
+        </span>
         <span>{Math.round(progress)}%</span>
       </p>
     </div>

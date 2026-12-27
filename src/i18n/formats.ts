@@ -2,7 +2,12 @@ import type { Formats } from 'next-intl';
 
 export const formats = {
   number: {
-    salary: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }
+    salary: {
+      style: 'currency',
+      currency: 'USD',
+      currencyDisplay: 'narrowSymbol', // "$" also in Polish, where the default is "USD"
+      maximumFractionDigits: 0
+    }
   },
   dateTime: {
     // The limits of the plans start over at midnight UTC, so their days are also given in UTC

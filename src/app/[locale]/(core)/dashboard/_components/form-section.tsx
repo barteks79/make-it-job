@@ -7,7 +7,10 @@ type FormSectionProps = React.PropsWithChildren<{
 }>;
 
 // Holds the sections of a dashboard page. The sections adjust to its width, not to the screen
-export function FormSections({ children, className }: React.PropsWithChildren<{ className?: string }>) {
+export function FormSections({
+  children,
+  className
+}: React.PropsWithChildren<{ className?: string }>) {
   return (
     <div
       className={cn(

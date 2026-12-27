@@ -93,17 +93,17 @@
       "openThese": "Otwórz te oferty",
       "browseAll": "Przeglądaj wszystkie oferty",
       "noMatches": "Nikt dziś nie szuka dokładnie takiej osoby. Spróbuj innego trybu pracy albo niższej pensji.",
-      "sentence": "Szukam <experience></experience>, <workType></workType>, <jobType></jobType>, z pensją <minSalary></minSalary>.",
+      "sentence": "Szukam pracy <experience></experience>, <workType></workType>, <jobType></jobType>, z pensją <minSalary></minSalary>.",
       "experienceLabel": "Doświadczenie",
       "workTypeLabel": "Tryb pracy",
       "jobTypeLabel": "Wymiar pracy",
       "minSalaryLabel": "Roczna pensja",
       "matches": "{count, plural, one {pasująca oferta} few {pasujące oferty} other {pasujących ofert}}",
       "options": {
-        "anyExperience": "stanowiska na dowolnym poziomie",
-        "junior": "stanowiska juniorskiego",
-        "mid": "stanowiska na poziomie mid",
-        "senior": "stanowiska seniorskiego",
+        "anyExperience": "na każdym poziomie",
+        "junior": "jako junior",
+        "mid": "jako mid",
+        "senior": "jako senior",
         "anywhere": "gdziekolwiek",
         "remote": "zdalnie",
         "onSite": "stacjonarnie",
@@ -120,7 +120,7 @@
     "salaries": {
       "empty": "Nie ma teraz otwartych ofert.",
       "from": "Od {amount, number, salary}",
-      "thousands": "{amount}k $",
+      "thousands": "{amount} tys. $",
       "offer": "{position} w {company}, {salary, number, salary}",
       "title": "Każda oferta pokazuje pensję.",
       "text": "Firma nie może dodać oferty bez kwoty. Oto otwarte teraz oferty, ułożone według rocznej pensji."
@@ -310,7 +310,7 @@
     "today": "dzisiaj",
     "daysAgo": "{count, plural, one {wczoraj} few {# dni temu} other {# dni temu}}",
     "weeksAgo": "{count, plural, one {tydzień temu} few {# tygodnie temu} other {# tygodni temu}}",
-    "monthAgo": "ponad miesiąc temu"
+    "monthAgo": "miesiąc temu"
   },
   "Options": {
     "all": "Wszystkie",
@@ -950,7 +950,7 @@
       "clearJob": "Wyczyść wyszukiwanie pracy",
       "clearLocation": "Wyczyść wyszukiwanie lokalizacji",
       "job": "Szukaj pracy",
-      "location": "Szukaj lokalizacji"
+      "location": "Lokalizacja"
     },
     "title": "Oferty",
     "apply": {

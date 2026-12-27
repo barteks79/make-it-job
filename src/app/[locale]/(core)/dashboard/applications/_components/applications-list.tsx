@@ -35,7 +35,9 @@ function ApplicationListItem({ entry }: { entry: ApplicationEntry }) {
 
         <div className="flex flex-col min-w-0">
           <h2 className="text-sm font-medium truncate">{post.position}</h2>
-          <p className="text-sm text-muted-foreground truncate">{company.name} · {t('applied')} <RelativeDate date={application.createdAt} /></p>
+          <p className="text-sm text-muted-foreground truncate">
+            {company.name} · {t('applied')} <RelativeDate date={application.createdAt} />
+          </p>
         </div>
       </div>
 
@@ -50,10 +52,7 @@ function ApplicationListItem({ entry }: { entry: ApplicationEntry }) {
         </p>
 
         <div className="flex lg:justify-end lg:w-20">
-          <Badge
-            variant="outline"
-            className={APPLICATION_STATUS_TONES[application.status]}
-          >
+          <Badge variant="outline" className={APPLICATION_STATUS_TONES[application.status]}>
             <OptionLabel group="status" value={application.status} />
           </Badge>
         </div>

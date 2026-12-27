@@ -76,10 +76,7 @@ export function DeleteAccountDialog({ email, companyNames }: DeleteAccountDialog
     if (error) {
       form.setError('root', {
         type: error.code ?? 'UNKNOWN',
-        message:
-          error.status === 429
-            ? errorMessage('tooManyAttempts')
-            : errorMessage('unknown')
+        message: error.status === 429 ? errorMessage('tooManyAttempts') : errorMessage('unknown')
       });
       return;
     }
@@ -105,16 +102,19 @@ export function DeleteAccountDialog({ email, companyNames }: DeleteAccountDialog
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('deleteAccount.question')}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t('deleteAccount.text')}
-          </AlertDialogDescription>
+          <AlertDialogDescription>{t('deleteAccount.text')}</AlertDialogDescription>
         </AlertDialogHeader>
 
         <ul className="flex flex-col gap-1.5 pl-5 text-sm list-disc marker:text-muted-foreground">
           <li>{t('deleteAccount.profile')}</li>
           <li>{t('deleteAccount.applications')}</li>
           {companyNames.length ? (
-            <li className="wrap-anywhere">{t.rich('deleteAccount.companies', { names: companyNames.join(', '), strong: chunks => <span className="font-medium">{chunks}</span> })}</li>
+            <li className="wrap-anywhere">
+              {t.rich('deleteAccount.companies', {
+                names: companyNames.join(', '),
+                strong: chunks => <span className="font-medium">{chunks}</span>
+              })}
+            </li>
           ) : undefined}
         </ul>
 
@@ -125,7 +125,16 @@ export function DeleteAccountDialog({ email, companyNames }: DeleteAccountDialog
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block leading-normal font-normal">{t.rich('deleteAccount.confirm', { email, strong: chunks => <span className="inline-block max-w-full font-semibold wrap-anywhere select-all">{chunks}</span> })}</FormLabel>
+                  <FormLabel className="block leading-normal font-normal">
+                    {t.rich('deleteAccount.confirm', {
+                      email,
+                      strong: chunks => (
+                        <span className="inline-block max-w-full font-semibold wrap-anywhere select-all">
+                          {chunks}
+                        </span>
+                      )
+                    })}
+                  </FormLabel>
                   <FormControl>
                     <Input
                       inputMode="email"
@@ -148,20 +157,24 @@ export function DeleteAccountDialog({ email, companyNames }: DeleteAccountDialog
                   {isSessionTooOld ? t('signInAgain.title') : t('deleteAccount.error')}
                 </AlertTitle>
                 <AlertDescription>
-                  {isSessionTooOld
-                    ? t('signInAgain.delete')
-                    : getMessage(errors.root.message)}
+                  {isSessionTooOld ? t('signInAgain.delete') : getMessage(errors.root.message)}
                 </AlertDescription>
               </Alert>
             ) : undefined}
 
             <AlertDialogFooter>
-              <AlertDialogCancel disabled={isDeleting || isSigningOut}>{t('cancel')}</AlertDialogCancel>
+              <AlertDialogCancel disabled={isDeleting || isSigningOut}>
+                {t('cancel')}
+              </AlertDialogCancel>
 
               {isSessionTooOld ? (
-                <Button type="button" disabled={isSigningOut} onClick={handleSignInAgain}>{isSigningOut ? <Spinner /> : undefined} {t('signInAgain.action')}</Button>
+                <Button type="button" disabled={isSigningOut} onClick={handleSignInAgain}>
+                  {isSigningOut ? <Spinner /> : undefined} {t('signInAgain.action')}
+                </Button>
               ) : (
-                <Button type="submit" variant="destructive" disabled={!isConfirmed || isDeleting}>{isDeleting ? <Spinner /> : undefined} {t('deleteAccount.title')}</Button>
+                <Button type="submit" variant="destructive" disabled={!isConfirmed || isDeleting}>
+                  {isDeleting ? <Spinner /> : undefined} {t('deleteAccount.title')}
+                </Button>
               )}
             </AlertDialogFooter>
           </form>

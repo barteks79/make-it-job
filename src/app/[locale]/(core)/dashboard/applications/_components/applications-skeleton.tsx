@@ -4,7 +4,6 @@ export function ApplicationsSkeleton() {
   return (
     <>
       <Skeleton className="w-full h-9 rounded-lg sm:w-75" /> {/* status tabs */}
-
       <ul className="flex flex-col rounded-xl bg-card shadow-raised divide-y divide-border">
         {Array.from({ length: 3 }).map((_, idx) => (
           <li key={idx} className="flex justify-between items-center gap-5 px-4 md:px-5 py-3.5">

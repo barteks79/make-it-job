@@ -78,11 +78,7 @@ export function NoApplicants({ isClosed }: { isClosed: boolean }) {
       <InboxNotice
         icon={UsersRoundIcon}
         title={t('noApplicants.title')}
-        description={
-          isClosed
-            ? t('noApplicants.closed')
-            : t('noApplicants.open')
-        }
+        description={isClosed ? t('noApplicants.closed') : t('noApplicants.open')}
       />
     </div>
   );

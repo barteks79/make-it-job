@@ -82,7 +82,10 @@ async function MyOffers({ searchParams }: MyOffersProps) {
           {
             label: t('numbers.open'),
             value: openOffers.length,
-            hint: closedOffers.length > 0 ? t('numbers.closed', { count: closedOffers.length }) : t('numbers.noneClosed')
+            hint:
+              closedOffers.length > 0
+                ? t('numbers.closed', { count: closedOffers.length })
+                : t('numbers.noneClosed')
           },
           {
             label: t('numbers.views'),

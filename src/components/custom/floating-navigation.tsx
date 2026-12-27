@@ -53,31 +53,31 @@ export function FloatingNavigation() {
         <div className="flex justify-end items-center gap-2">
           <LanguageSwitch className="hidden md:flex" />
 
-        {/* Hidden until the session is known, so the buttons don't change after loading */}
-        <div
-          className={cn(
-            'flex items-center gap-1 transition-opacity',
-            isPending ? 'invisible opacity-0' : 'opacity-100'
-          )}
-        >
-          {auth ? (
-            <>
-              <Button asChild variant="ghost" className="hidden lg:inline-flex">
-                <Link href="/dashboard/applications">{t('myApplications')}</Link>
-              </Button>
-              <NavProfileDropdown />
-            </>
-          ) : (
-            <>
-              <Button asChild variant="ghost" className="hidden lg:inline-flex">
-                <Link href="/sign-in">{t('signIn')}</Link>
-              </Button>
-              <Button asChild>
-                <Link href="/sign-up">{t('createAccount')}</Link>
-              </Button>
-            </>
-          )}
-        </div>
+          {/* Hidden until the session is known, so the buttons don't change after loading */}
+          <div
+            className={cn(
+              'flex items-center gap-1 transition-opacity',
+              isPending ? 'invisible opacity-0' : 'opacity-100'
+            )}
+          >
+            {auth ? (
+              <>
+                <Button asChild variant="ghost" className="hidden lg:inline-flex">
+                  <Link href="/dashboard/applications">{t('myApplications')}</Link>
+                </Button>
+                <NavProfileDropdown />
+              </>
+            ) : (
+              <>
+                <Button asChild variant="ghost" className="hidden lg:inline-flex">
+                  <Link href="/sign-in">{t('signIn')}</Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/sign-up">{t('createAccount')}</Link>
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </nav>
     </header>

@@ -24,9 +24,7 @@ export default function NotFoundPage() {
         <h1 className="font-display text-3xl font-medium tracking-[-0.03em] text-balance">
           {t('title')}
         </h1>
-        <p className="max-w-sm text-muted-foreground text-pretty">
-          {t('text')}
-        </p>
+        <p className="max-w-sm text-muted-foreground text-pretty">{t('text')}</p>
         <Button asChild size="lg">
           <Link href="/offers">{t('browseOffers')}</Link>
         </Button>

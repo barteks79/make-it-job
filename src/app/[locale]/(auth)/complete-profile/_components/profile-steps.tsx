@@ -14,7 +14,10 @@ import { BiographyInput } from '@/app/[locale]/(core)/dashboard/profile/_compone
 import { ImageUploader } from '@/app/[locale]/(core)/dashboard/profile/_components/image-uploader';
 import { NameFields } from '@/app/[locale]/(core)/dashboard/profile/_components/name-fields';
 import { ResumeUploader } from '@/app/[locale]/(core)/dashboard/profile/_components/resume-uploader';
-import { SkillsInput, addSkill } from '@/app/[locale]/(core)/dashboard/profile/_components/skills-input';
+import {
+  SkillsInput,
+  addSkill
+} from '@/app/[locale]/(core)/dashboard/profile/_components/skills-input';
 import { AuthPanel } from '../../_components/auth-screen';
 import { ProfileShowcase } from './profile-showcase';
 import { StepProgress } from './step-progress';
@@ -123,7 +126,9 @@ export function ProfileSteps({ initialResumeName }: { initialResumeName: string 
             >
               {t(`completeProfile.steps.${step}.title`)}
             </h1>
-            <p className="text-muted-foreground text-pretty">{t(`completeProfile.steps.${step}.description`)}</p>
+            <p className="text-muted-foreground text-pretty">
+              {t(`completeProfile.steps.${step}.description`)}
+            </p>
           </header>
 
           {step === 'name' ? <NameFields /> : undefined}

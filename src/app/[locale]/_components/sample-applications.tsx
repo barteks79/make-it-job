@@ -43,9 +43,12 @@ export function SampleApplications() {
 
         <div className="flex flex-wrap justify-between items-center gap-3 p-4 md:px-6 md:py-5">
           <figcaption className="text-sm text-muted-foreground">{t('applying.caption')}</figcaption>
-          <SlidingTabsList tabs={TABS}
+          <SlidingTabsList
+            tabs={TABS}
             getLabel={value => tOptions(value === 'All' ? 'all' : `status.${value}`)}
-            selected={tab} className="w-full sm:w-fit" />
+            selected={tab}
+            className="w-full sm:w-fit"
+          />
         </div>
 
         <TabsContent value={tab}>
@@ -102,7 +105,9 @@ function SampleApplicationRow({
 
       <div className="flex flex-col flex-1 min-w-0">
         <p className="font-medium truncate">{jobPosition}</p>
-        <p className="text-sm text-muted-foreground truncate">{company} · {t('applying.applied')} <RelativeDate daysAgo={daysAgo} /></p>
+        <p className="text-sm text-muted-foreground truncate">
+          {company} · {t('applying.applied')} <RelativeDate daysAgo={daysAgo} />
+        </p>
       </div>
 
       <Badge

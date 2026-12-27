@@ -16,8 +16,7 @@ export function ApplySalaryButton() {
 
   const minDiffers = (salaryMin?.toString() ?? '') !== minParam;
   const maxDiffers = (salaryMax?.toString() ?? '') !== maxParam;
-  const isRangeValid =
-    salaryMin === undefined || salaryMax === undefined || salaryMin < salaryMax;
+  const isRangeValid = salaryMin === undefined || salaryMax === undefined || salaryMin < salaryMax;
 
   const isEnabled = (minDiffers || maxDiffers) && isRangeValid;
 

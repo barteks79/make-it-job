@@ -30,9 +30,7 @@ export function JobPostsGrid() {
           <h2 className="font-display text-3xl md:text-5xl font-medium tracking-[-0.035em] text-balance">
             {t('jobPosts.title')}
           </h2>
-          <p className="max-w-md text-lg text-muted-foreground text-pretty">
-            {t('jobPosts.text')}
-          </p>
+          <p className="max-w-md text-lg text-muted-foreground text-pretty">{t('jobPosts.text')}</p>
         </header>
 
         <dl className="flex flex-col divide-y divide-border">
@@ -44,13 +42,20 @@ export function JobPostsGrid() {
             >
               <span aria-hidden className={cn('size-3 rounded-[4px]', TILE_COLORS[id])} />
               <dt className="flex-1">{name}</dt>
-              <dd className="font-medium tabular-nums">{t(id === 'free' ? 'jobPosts.total' : 'jobPosts.perMonth', { count: JOB_POST_LIMITS[id] })}</dd>
+              <dd className="font-medium tabular-nums">
+                {t(id === 'free' ? 'jobPosts.total' : 'jobPosts.perMonth', {
+                  count: JOB_POST_LIMITS[id]
+                })}
+              </dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div aria-hidden className="scroll-rise grid grid-cols-10 gap-1.5 md:gap-2 w-full max-w-lg mx-auto">
+      <div
+        aria-hidden
+        className="scroll-rise grid grid-cols-10 gap-1.5 md:gap-2 w-full max-w-lg mx-auto"
+      >
         {TILES.map(({ planId, from }, index) => (
           <span key={index} className="aspect-square rounded-md bg-secondary">
             <span

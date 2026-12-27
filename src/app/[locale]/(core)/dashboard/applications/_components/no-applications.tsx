@@ -22,14 +22,8 @@ export function NoApplications({ status }: { status: Application['status'] | und
         <EmptyMedia variant="icon">
           <BriefcaseBusinessIcon />
         </EmptyMedia>
-        <EmptyTitle>
-          {status ? t(`emptyWithStatus.${status}`) : t('empty')}
-        </EmptyTitle>
-        <EmptyDescription>
-          {status
-            ? t('emptyWithStatusHint')
-            : t('emptyHint')}
-        </EmptyDescription>
+        <EmptyTitle>{status ? t(`emptyWithStatus.${status}`) : t('empty')}</EmptyTitle>
+        <EmptyDescription>{status ? t('emptyWithStatusHint') : t('emptyHint')}</EmptyDescription>
       </EmptyHeader>
 
       {status ? undefined : (

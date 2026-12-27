@@ -112,7 +112,10 @@ function OfferHeader({ offer }: { offer: OwnedOffer }) {
           <h1 className="text-3xl font-bold tracking-tight wrap-anywhere">{post.position}</h1>
           <OfferState isClosed={Boolean(post.closedAt)} />
         </div>
-        <p className="text-muted-foreground">{companyName} · {format.number(post.salary, 'salary')} · {t('posted')} <RelativeDate date={post.createdAt} /></p>
+        <p className="text-muted-foreground">
+          {companyName} · {format.number(post.salary, 'salary')} · {t('posted')}{' '}
+          <RelativeDate date={post.createdAt} />
+        </p>
       </div>
 
       <div className="flex items-center gap-2">

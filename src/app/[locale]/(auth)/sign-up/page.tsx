@@ -23,10 +23,7 @@ export default function SignUpPage() {
         </div>
       </AuthScreen>
 
-      <AuthShowcase
-        title={t('signUp.showcaseTitle')}
-        description={t('signUp.showcaseText')}
-      >
+      <AuthShowcase title={t('signUp.showcaseTitle')} description={t('signUp.showcaseText')}>
         <ApplicationPath />
       </AuthShowcase>
     </>

@@ -30,7 +30,10 @@ export function AuthScreen({ title, description, switchPage, children }: AuthScr
 }
 
 // The first half of the screen. `action` goes to its top right corner
-export function AuthPanel({ action, children }: React.PropsWithChildren<{ action?: React.ReactNode }>) {
+export function AuthPanel({
+  action,
+  children
+}: React.PropsWithChildren<{ action?: React.ReactNode }>) {
   return (
     <main className="flex flex-col w-full px-5 py-6 overflow-y-auto scrollbar-thin sm:px-10 lg:w-[45%] lg:shrink-0">
       <div className="flex justify-between items-center gap-4">

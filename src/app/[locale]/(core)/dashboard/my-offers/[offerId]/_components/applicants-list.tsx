@@ -23,9 +23,7 @@ export function ApplicantsList({ applicants, offerId, selectedId, status }: Appl
   const t = useTranslations('MyOffers');
   if (applicants.length === 0)
     return (
-      <p className="px-4 py-10 text-sm text-center text-muted-foreground">
-        {t('noneWithStatus')}
-      </p>
+      <p className="px-4 py-10 text-sm text-center text-muted-foreground">{t('noneWithStatus')}</p>
     );
 
   return (

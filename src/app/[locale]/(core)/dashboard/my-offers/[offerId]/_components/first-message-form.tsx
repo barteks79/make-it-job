@@ -135,7 +135,9 @@ export function FirstMessageForm({
               {getMessage(errors.root.message)}
             </p>
           ) : (
-            <p className="text-sm text-muted-foreground text-pretty">{t('message.hint', { name: candidateName })}</p>
+            <p className="text-sm text-muted-foreground text-pretty">
+              {t('message.hint', { name: candidateName })}
+            </p>
           )}
 
           <Button type="submit" size="sm" disabled={isSubmitting} className="cursor-pointer">

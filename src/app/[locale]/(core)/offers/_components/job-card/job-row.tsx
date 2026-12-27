@@ -90,7 +90,7 @@ export function JobPostRow({
         <RelativeDate date={post.createdAt} />
       </p>
 
-      <footer className="flex justify-end items-center gap-2 @min-[40rem]:w-45">
+      <footer className="flex justify-end items-center gap-2 @min-[40rem]:w-52">
         {isSignedIn ? (
           <BookmarkButton
             postId={post.id}
@@ -106,7 +106,7 @@ export function JobPostRow({
 
         <ApplyButton
           size="sm"
-          className="relative z-10 flex-1 @min-[40rem]:flex-none @min-[40rem]:w-17 @min-[40rem]:[&_svg]:hidden"
+          className="relative z-10 flex-1 @min-[40rem]:flex-none @min-[40rem]:min-w-17 @min-[40rem]:[&_svg]:hidden"
           post={post}
           company={company}
           isApplied={isApplied}
@@ -143,7 +143,7 @@ export function JobPostRowSkeleton() {
       <Skeleton className="w-14 h-3.5 @min-[40rem]:justify-self-end" /> {/* salary */}
       <Skeleton className="hidden w-16 h-3.5 @min-[59rem]:block" /> {/* post date */}
 
-      <div className="flex justify-end gap-2 @min-[40rem]:w-45">
+      <div className="flex justify-end gap-2 @min-[40rem]:w-52">
         <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-16" />
         <Skeleton className="flex-1 h-7.5 rounded-full @min-[40rem]:flex-none @min-[40rem]:w-17" />
       </div>

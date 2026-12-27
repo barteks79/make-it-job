@@ -11,8 +11,7 @@ import { createPostValues } from './create-post-values';
 export type CreatePostError = 'LIMIT_REACHED' | 'COMPANY_NAME_TAKEN';
 
 type CreatePostResult =
-  | { postId: string; error?: undefined }
-  | { postId?: undefined; error: CreatePostError };
+  { postId: string; error?: undefined } | { postId?: undefined; error: CreatePostError };
 
 // Saves the offer, and the company when it is the first offer of the user
 export async function createPost(userId: string, offer: TOffer): Promise<CreatePostResult> {

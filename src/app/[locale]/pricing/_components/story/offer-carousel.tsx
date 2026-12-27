@@ -49,7 +49,9 @@ function CarouselCard({ offer }: { offer: DemoOffer }) {
       <div className="flex flex-col">
         <p className="text-[0.8125rem] md:text-base font-medium truncate">{offer.position}</p>
         <p className="text-sm text-muted-foreground truncate">{offer.company}</p>
-        <p className="pt-2 text-sm font-medium tabular-nums">{format.number(offer.salary, 'salary')}</p>
+        <p className="pt-2 text-sm font-medium tabular-nums">
+          {format.number(offer.salary, 'salary')}
+        </p>
       </div>
 
       <ul className="flex gap-1.5">

@@ -65,13 +65,7 @@ type OfferFormProps = {
   footer: React.ReactNode;
 };
 
-export function OfferForm({
-  companyName,
-  savedOffer,
-  saveOffer,
-  labels,
-  footer
-}: OfferFormProps) {
+export function OfferForm({ companyName, savedOffer, saveOffer, labels, footer }: OfferFormProps) {
   const t = useTranslations('OfferForm');
   const getMessage = useErrorMessage();
   const locale = useLocale();
@@ -141,10 +135,7 @@ export function OfferForm({
         <form onSubmit={handleSubmit} noValidate>
           <FormSections>
             {companyName ? undefined : (
-              <FormSection
-                title={t('company.title')}
-                description={t('company.description')}
-              >
+              <FormSection title={t('company.title')} description={t('company.description')}>
                 <TextField
                   control={control}
                   name="companyName"
@@ -204,7 +195,12 @@ export function OfferForm({
                   label={t('conditions.experience')}
                   options={EXPERIENCES}
                 />
-                <SelectField control={control} name="jobType" label={t('conditions.jobType')} options={JOB_TYPES} />
+                <SelectField
+                  control={control}
+                  name="jobType"
+                  label={t('conditions.jobType')}
+                  options={JOB_TYPES}
+                />
                 <SelectField
                   control={control}
                   name="workType"

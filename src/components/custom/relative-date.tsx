@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl';
 import { countDaysAgo, getRelativeDay } from '@/lib/date';
 
-type RelativeDateProps = { date: Date; daysAgo?: undefined } | { date?: undefined; daysAgo: number };
+type RelativeDateProps =
+  { date: Date; daysAgo?: undefined } | { date?: undefined; daysAgo: number };
 
 export function RelativeDate({ date, daysAgo }: RelativeDateProps) {
   const t = useTranslations('Dates');

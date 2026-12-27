@@ -17,11 +17,7 @@ import { SignInMethod } from './sign-in-method';
 import { GithubLogo, GoogleIcon } from '@/app/[locale]/(auth)/sign-in/_components/auth-icons';
 import { AlertCircleIcon, KeyRoundIcon } from 'lucide-react';
 
-import {
-  LINK_ERRORS,
-  SOCIAL_PROVIDERS,
-  type SocialProvider
-} from '@/config/auth';
+import { LINK_ERRORS, SOCIAL_PROVIDERS, type SocialProvider } from '@/config/auth';
 
 const PROVIDER_ICONS = { github: GithubLogo, google: GoogleIcon } as const;
 
@@ -51,22 +47,15 @@ export async function AccountSections({ searchParams }: AccountSectionsProps) {
         </div>
       </FormSection>
 
-      <FormSection
-        title={t('methods.title')}
-        description={t('methods.description')}
-      >
+      <FormSection title={t('methods.title')} description={t('methods.description')}>
         {error ? <LinkError code={String(error)} /> : undefined}
 
         <ul className="flex flex-col rounded-lg shadow-raised divide-y divide-border">
           <SignInMethod
             icon={<KeyRoundIcon />}
-            name="Password"
+            name={t('setPassword.password')}
             isActive={!!passwordAccount}
-            description={
-              passwordAccount
-                ? t('password.active')
-                : t('password.inactive')
-            }
+            description={passwordAccount ? t('password.active') : t('password.inactive')}
           >
             {passwordAccount ? (
               <>

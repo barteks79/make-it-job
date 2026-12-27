@@ -36,6 +36,8 @@ export function ConnectButton({ provider }: { provider: SocialProvider }) {
       aria-label={t('methods.connectTo', { provider: SOCIAL_PROVIDERS[provider] })}
       disabled={isLoading}
       onClick={handleConnect}
-    >{isLoading ? <Spinner /> : undefined} {t('methods.connect')}</Button>
+    >
+      {isLoading ? <Spinner /> : undefined} {t('methods.connect')}
+    </Button>
   );
 }

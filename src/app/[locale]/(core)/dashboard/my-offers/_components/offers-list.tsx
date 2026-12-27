@@ -43,11 +43,17 @@ function OffersListItem({ offer }: { offer: OwnedOffer }) {
           <OfferState isClosed={isClosed} />
         </div>
 
-        <p className="text-sm text-muted-foreground truncate">{companyName} · <OptionLabel group="workType" value={post.workType} /> · {t('posted')} <RelativeDate date={post.createdAt} /></p>
+        <p className="text-sm text-muted-foreground truncate">
+          {companyName} · <OptionLabel group="workType" value={post.workType} /> · {t('posted')}{' '}
+          <RelativeDate date={post.createdAt} />
+        </p>
       </div>
 
       {unreadReplies > 0 ? (
-        <p className="flex items-center gap-1.5 text-xs font-medium"><MessageSquareIcon aria-hidden className="size-3.5 text-primary dark:text-ring" /> {t('newReplies', { count: unreadReplies })}</p>
+        <p className="flex items-center gap-1.5 text-xs font-medium">
+          <MessageSquareIcon aria-hidden className="size-3.5 text-primary dark:text-ring" />{' '}
+          {t('newReplies', { count: unreadReplies })}
+        </p>
       ) : undefined}
 
       <dl className="grid grid-cols-3 @3xl:w-72 gap-3">

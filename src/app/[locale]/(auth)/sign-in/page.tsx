@@ -29,10 +29,7 @@ export default function SignInPage() {
         </div>
       </AuthScreen>
 
-      <AuthShowcase
-        title={t('signIn.showcaseTitle')}
-        description={t('signIn.showcaseText')}
-      >
+      <AuthShowcase title={t('signIn.showcaseTitle')} description={t('signIn.showcaseText')}>
         <Suspense>
           <LatestOffers />
         </Suspense>

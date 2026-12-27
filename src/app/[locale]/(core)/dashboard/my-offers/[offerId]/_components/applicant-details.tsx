@@ -102,9 +102,7 @@ export async function ApplicantDetails({
           className="flex flex-col min-h-0 animate-in fade-in-0 duration-300 data-[state=inactive]:hidden"
         >
           {/* Shown only while this tab is open, so replies stay unread until then */}
-          {hasUnread ? (
-            <MarkAsRead id={applicationId} markAsRead={markRepliesAsRead} />
-          ) : undefined}
+          {hasUnread ? <MarkAsRead id={applicationId} markAsRead={markRepliesAsRead} /> : undefined}
 
           <CandidateMessages applicant={applicant} messages={messages} />
         </TabsContent>

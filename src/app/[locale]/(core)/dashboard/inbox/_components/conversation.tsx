@@ -88,12 +88,7 @@ function ConversationHeader({ conversation, listUrl }: ConversationHeaderProps) 
 
   return (
     <header className="flex items-center gap-3 shrink-0 px-4 @2xl:px-6 py-3 border-b">
-      <Button
-        asChild
-        variant="ghost"
-        size="icon"
-        className="size-8 -ml-1.5 @2xl:hidden"
-      >
+      <Button asChild variant="ghost" size="icon" className="size-8 -ml-1.5 @2xl:hidden">
         <Link href={listUrl} aria-label={t('back')}>
           <ArrowLeftIcon />
         </Link>

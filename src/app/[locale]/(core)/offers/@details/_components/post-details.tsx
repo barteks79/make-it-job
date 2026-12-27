@@ -40,9 +40,7 @@ export async function PostDetails({ postId }: { postId: string }) {
           <CompanyMark name={company.name} className="size-12 text-lg rounded-xl" />
 
           <div className="flex flex-col min-w-0">
-            <h3 className="text-lg font-semibold tracking-tight text-balance">
-              {post.position}
-            </h3>
+            <h3 className="text-lg font-semibold tracking-tight text-balance">{post.position}</h3>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               {company.name}
               <OfferLanguage language={post.language} />
@@ -80,7 +78,9 @@ export async function PostDetails({ postId }: { postId: string }) {
           </Property>
         ) : undefined}
         <Property icon={CalendarIcon} label={t('details.posted')}>
-          <span className="tabular-nums">{format.dateTime(post.createdAt, { dateStyle: 'medium' })}</span>
+          <span className="tabular-nums">
+            {format.dateTime(post.createdAt, { dateStyle: 'medium' })}
+          </span>
         </Property>
       </dl>
 

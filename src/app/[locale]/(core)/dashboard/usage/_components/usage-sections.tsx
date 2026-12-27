@@ -25,9 +25,14 @@ export function UsageSections({ usage }: { usage: PlanUsage }) {
           <div className="flex flex-col gap-0.5 min-w-0">
             <p className="font-medium">
               {plan.name}
-              <span className="font-normal text-muted-foreground">{' · '}{t('plan.price', { price: plan.price })}</span>
+              <span className="font-normal text-muted-foreground">
+                {' · '}
+                {t('plan.price', { price: plan.price })}
+              </span>
             </p>
-            <p className="text-sm text-muted-foreground text-pretty">{tPlans(`descriptions.${plan.id}`)}</p>
+            <p className="text-sm text-muted-foreground text-pretty">
+              {tPlans(`descriptions.${plan.id}`)}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -48,7 +53,9 @@ export function UsageSections({ usage }: { usage: PlanUsage }) {
               </Button>
             )}
             {nextPlan && !isPanelVisible ? (
-              <ChangePlanButton plan={nextPlan} currentPlan={plan} size="sm"><ZapIcon /> {t('plan.upgrade', { plan: nextPlan.name })}</ChangePlanButton>
+              <ChangePlanButton plan={nextPlan} currentPlan={plan} size="sm">
+                <ZapIcon /> {t('plan.upgrade', { plan: nextPlan.name })}
+              </ChangePlanButton>
             ) : undefined}
           </div>
         </div>
@@ -56,13 +63,14 @@ export function UsageSections({ usage }: { usage: PlanUsage }) {
 
       <FormSection
         title={t('jobPosts.title')}
-        description={
-          resetsAt
-            ? t('jobPosts.monthly', { date: resetsAt })
-            : t('jobPosts.total')
-        }
+        description={resetsAt ? t('jobPosts.monthly', { date: resetsAt }) : t('jobPosts.total')}
       >
-        <UsageMeter label={t('jobPosts.title')} used={offers.length} limit={limit} status={status} />
+        <UsageMeter
+          label={t('jobPosts.title')}
+          used={offers.length}
+          limit={limit}
+          status={status}
+        />
 
         <div className="flex flex-wrap justify-between items-center gap-x-6 gap-y-3">
           <p className="text-sm text-muted-foreground">
@@ -110,7 +118,9 @@ function CountedOffers({ offers }: Pick<PlanUsage['jobPosts'], 'offers'>) {
         <li key={id} className="flex items-center gap-4 px-4 py-3">
           <div className="flex flex-col flex-1 min-w-0">
             <h3 className="text-sm font-medium truncate">{position}</h3>
-            <p className="text-sm text-muted-foreground truncate">{companyName} · {t('counted.posted')} <RelativeDate date={createdAt} /></p>
+            <p className="text-sm text-muted-foreground truncate">
+              {companyName} · {t('counted.posted')} <RelativeDate date={createdAt} />
+            </p>
           </div>
 
           {/* The offer details are visible only on screens this wide */}

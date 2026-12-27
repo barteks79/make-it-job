@@ -24,8 +24,12 @@ export function ApplyingSection() {
               className="reveal flex flex-col gap-1"
               style={{ '--delay': `${(index + 1) * 120}ms` } as React.CSSProperties}
             >
-              <dt className="text-lg font-medium tracking-tight">{t(`applying.features.${id}.title`)}</dt>
-              <dd className="max-w-md text-muted-foreground text-pretty">{t(`applying.features.${id}.text`)}</dd>
+              <dt className="text-lg font-medium tracking-tight">
+                {t(`applying.features.${id}.title`)}
+              </dt>
+              <dd className="max-w-md text-muted-foreground text-pretty">
+                {t(`applying.features.${id}.text`)}
+              </dd>
             </div>
           ))}
         </dl>

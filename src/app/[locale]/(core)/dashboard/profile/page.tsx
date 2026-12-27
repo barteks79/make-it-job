@@ -36,5 +36,7 @@ async function ProfileFormWithResume() {
   if (!data) unauthorized();
 
   const resume = await getResumeByUserId(data.user.id);
-  return <ProfileForm initialResumeName={resume ? `${resume.fileName}${resume.extension}` : null} />;
+  return (
+    <ProfileForm initialResumeName={resume ? `${resume.fileName}${resume.extension}` : null} />
+  );
 }

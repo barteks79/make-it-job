@@ -1,12 +1,6 @@
 import { useId } from 'react';
 
-export function FilterGroup({
-  label,
-  children
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+export function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   const labelId = useId();
 
   return (

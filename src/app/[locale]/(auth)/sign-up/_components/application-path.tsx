@@ -41,11 +41,7 @@ export function ApplicationPath() {
   const t = useTranslations('Auth');
 
   return (
-    <div
-      role="img"
-      aria-label={t('signUp.pathLabel')}
-      className="absolute inset-0"
-    >
+    <div role="img" aria-label={t('signUp.pathLabel')} className="absolute inset-0">
       <Strands
         paths={getIncomingPaths()}
         area={{ x: 0, y: 0, width: PROFILE_CENTER, height: 100 }}
@@ -125,7 +121,9 @@ function SampleApplicationCard({
     >
       <span className="flex flex-col w-full">
         <span className="text-sm font-medium truncate">{position}</span>
-        <span className="text-sm text-muted-foreground"><OptionLabel group="workType" value={workType} /></span>
+        <span className="text-sm text-muted-foreground">
+          <OptionLabel group="workType" value={workType} />
+        </span>
       </span>
       <Badge variant="outline" className={cn('font-normal', APPLICATION_STATUS_TONES[status])}>
         <OptionLabel group="status" value={status} />

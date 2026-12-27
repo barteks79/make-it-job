@@ -25,5 +25,7 @@ async function ProfileStepsWithResume() {
   if (!data) unauthorized();
 
   const resume = await getResumeByUserId(data.user.id);
-  return <ProfileSteps initialResumeName={resume ? `${resume.fileName}${resume.extension}` : null} />;
+  return (
+    <ProfileSteps initialResumeName={resume ? `${resume.fileName}${resume.extension}` : null} />
+  );
 }

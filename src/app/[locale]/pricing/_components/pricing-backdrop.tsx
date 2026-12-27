@@ -29,10 +29,7 @@ export function PricingBackdrop() {
           </linearGradient>
         </defs>
 
-        <g
-          stroke="url(#pricing-ribbon)"
-          className="opacity-70 dark:opacity-80"
-        >
+        <g stroke="url(#pricing-ribbon)" className="opacity-70 dark:opacity-80">
           {Array.from({ length: RIBBON_LINES }, (_, index) => (
             <path key={index} d={getRibbonLine(index / (RIBBON_LINES - 1))} />
           ))}

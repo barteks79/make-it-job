@@ -11,10 +11,7 @@ export function AccountSectionsSkeleton() {
         <Skeleton className="w-56 h-5.5" />
       </FormSection>
 
-      <FormSection
-        title={t('methods.title')}
-        description={t('methods.description')}
-      >
+      <FormSection title={t('methods.title')} description={t('methods.description')}>
         <ul className="flex flex-col rounded-lg shadow-raised divide-y divide-border">
           {Array.from({ length: 3 }).map((_, index) => (
             <li key={index} className="flex items-center gap-4 h-17.5 px-4">

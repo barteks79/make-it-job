@@ -27,7 +27,10 @@ export function PostDetailsSkeleton() {
       </section>
 
       {Array.from({ length: 2 }).map((_, idx) => (
-        <section key={idx} className="flex flex-col gap-2.5 py-5 -mx-5 px-5 border-b last:border-none">
+        <section
+          key={idx}
+          className="flex flex-col gap-2.5 py-5 -mx-5 px-5 border-b last:border-none"
+        >
           <Skeleton className="w-28 h-4" />
           {LINE_WIDTHS.map(width => (
             <Skeleton key={width} className={`${width} h-3.5`} />
