@@ -1,13 +1,12 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 
-const databaseUrl = process.env.DATABASE_URL;
-if (!databaseUrl) throw new Error('Database URL is not set.');
+import { env } from '@/env';
 
-const client = postgres(databaseUrl, { prepare: false });
+const client = postgres(env.DATABASE_URL, { prepare: false });
 export const db = drizzle(client, {
   logger:
-    process.env.NODE_ENV === 'development'
+    env.NODE_ENV === 'development'
       ? {
           logQuery(query: string, params: unknown[]) {
             console.log('='.repeat(25));

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { auth } from '@/lib/auth';
 import { cookies, headers } from 'next/headers';
 
+import { env } from '@/env';
 import { createPostView } from '@/lib/post/create-post-view';
 import { VISITOR_COOKIE, VISITOR_COOKIE_LIFETIME } from '@/config/hiring';
 
@@ -24,7 +25,7 @@ export async function recordPostView(postId: string) {
       cookieStore.set(VISITOR_COOKIE, visitorId, {
         httpOnly: true,
         sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
+        secure: env.NODE_ENV === 'production',
         maxAge: VISITOR_COOKIE_LIFETIME
       });
 
