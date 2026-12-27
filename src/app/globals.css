@@ -16,6 +16,28 @@
 
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
+
+  /* Lines on the sign-in and sign-up pages, drawn from one side to the other */
+  --animate-reveal-right: reveal-right 1.1s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  --animate-reveal-down: reveal-down 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.5s backwards;
+
+  @keyframes reveal-right {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes reveal-down {
+    from {
+      clip-path: inset(0 0 60% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
 }
 
 @theme inline {

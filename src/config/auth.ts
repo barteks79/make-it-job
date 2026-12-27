@@ -5,6 +5,8 @@ export const PASSWORD_LENGTH_ERRORS = {
   max: `Password must be at most ${PASSWORD_LENGTH.max} characters long.`
 } as const;
 
+export const UNKNOWN_AUTH_ERROR = 'Something went wrong. Please try again in a moment.';
+
 export const SOCIAL_PROVIDERS = { github: 'GitHub', google: 'Google' } as const;
 
 export type SocialProvider = keyof typeof SOCIAL_PROVIDERS;

@@ -1,9 +1,7 @@
 export function ContinueWithSeparator() {
   return (
-    <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-      <span className="bg-background text-muted-foreground relative z-10 px-2 text-base">
-        Or continue with
-      </span>
-    </div>
+    <p className="flex items-center gap-3 text-sm text-muted-foreground before:flex-1 before:border-t before:border-border after:flex-1 after:border-t after:border-border">
+      or with email
+    </p>
   );
 }

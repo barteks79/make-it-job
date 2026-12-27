@@ -1,6 +1,10 @@
 import { z } from 'zod';
+import { PASSWORD_LENGTH, PASSWORD_LENGTH_ERRORS } from '@/config/auth';
 
 export const SignInSchema = z.object({
-  email: z.email('Provided value is not an email.'),
-  password: z.string('Password is required.').min(8).max(100)
+  email: z.email('Enter a valid email address.'),
+  password: z
+    .string()
+    .min(PASSWORD_LENGTH.min, PASSWORD_LENGTH_ERRORS.min)
+    .max(PASSWORD_LENGTH.max, PASSWORD_LENGTH_ERRORS.max)
 });
