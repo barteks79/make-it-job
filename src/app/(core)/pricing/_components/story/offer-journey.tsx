@@ -15,7 +15,7 @@ export function OfferJourney() {
     <section className="scene scroll-motion:h-[340svh]">
       <div className="flex flex-col justify-center gap-8 max-w-6xl mx-auto px-4 py-20 md:px-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-20 scroll-motion:sticky scroll-motion:top-0 scroll-motion:h-[calc(100svh-3.5rem)] scroll-motion:py-6">
         <div className="contents lg:flex lg:flex-col lg:gap-10">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-balance">
+          <h2 className="scene-enter text-3xl md:text-5xl font-bold tracking-tighter text-balance">
             From an offer to an answer
           </h2>
           <JourneySteps />
@@ -29,7 +29,7 @@ export function OfferJourney() {
 
 function JourneySteps() {
   return (
-    <div className="relative order-1 lg:order-none lg:pl-7">
+    <div className="scene-enter relative order-1 lg:order-none lg:pl-7">
       <span aria-hidden className="absolute inset-y-0 left-0 w-0.5 rounded-full bg-border hidden lg:block">
         <span className="block h-full rounded-full bg-primary origin-top scene-[grow]" />
       </span>
@@ -53,7 +53,7 @@ function JourneySteps() {
 
 function JourneyPicture() {
   return (
-    <div aria-hidden className="relative isolate w-full max-w-md lg:max-w-lg mx-auto md:mx-0 lg:mx-auto">
+    <div aria-hidden className="scene-enter relative isolate w-full max-w-md lg:max-w-lg mx-auto md:mx-0 lg:mx-auto">
       <div className="absolute inset-0 -z-10 rounded-full bg-primary/20 opacity-0 blur-[5rem] scene-[vanish] [--from:80%] [--to:92%]" />
       <div className="absolute inset-0 -z-10 rounded-full bg-emerald-500/20 blur-[5rem] scene-[appear] [--from:80%] [--to:92%]" />
 

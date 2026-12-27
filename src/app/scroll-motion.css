@@ -28,12 +28,37 @@
   }
 }
 
+/* Plays while the scene slides onto the screen. It has no settings, because descendants with
+   their own `scene-[...]` would inherit them */
+@utility scene-enter {
+  @variant scroll-motion {
+    animation: rise linear both;
+    animation-timeline: --scene;
+    animation-range: entry 45% entry 95%;
+  }
+}
+
 /* Plays while the element itself comes into view */
 @utility scroll-rise {
   @variant scroll-motion {
     animation: rise linear both;
     animation-timeline: view();
     animation-range: entry 10% cover 32%;
+  }
+}
+
+/* Comes in right after the page opens, without scrolling. `--delay` puts elements one after another */
+@utility arrive {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 2rem;
   }
 }
 
@@ -104,12 +129,6 @@
 @keyframes light-up {
   from {
     opacity: 0.16;
-  }
-}
-
-@keyframes spread {
-  to {
-    transform: translate(var(--spread-x, 0), var(--spread-y, 0)) rotate(0deg);
   }
 }
 
