@@ -1,5 +1,3 @@
-import './src/load-env'; // has to stay first, src/env.ts checks the variables as soon as it is imported
-
 import { type Config } from 'drizzle-kit';
 import { env } from './src/env';
 
