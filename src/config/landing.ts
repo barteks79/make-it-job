@@ -5,9 +5,9 @@ export type LandingLink = { label: string; href: string };
 
 export const LANDING_LINKS: Readonly<LandingLink[]> = [
   { label: 'Offers', href: '/offers' },
-  { label: 'Salaries', href: '#salaries' },
-  { label: 'Applying', href: '#applying' },
-  { label: 'For companies', href: '#companies' },
+  { label: 'Salaries', href: '/#salaries' },
+  { label: 'Applying', href: '/#applying' },
+  { label: 'For companies', href: '/#companies' },
   { label: 'Pricing', href: '/pricing' }
 ];
 
