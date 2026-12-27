@@ -31,3 +31,14 @@
   mask-size: auto, 12px 12px;
   mask-composite: intersect;
 }
+
+/* Letters that light up around the cursor. Needs `text-transparent` */
+@utility spotlight-text {
+  background-image: radial-gradient(
+    22rem circle at var(--x) var(--y),
+    var(--spotlight),
+    var(--primary) 45%,
+    transparent
+  );
+  background-clip: text;
+}
