@@ -71,6 +71,9 @@
   --color-foreground: var(--foreground);
   --font-geist: var(--font-geist);
   --font-flavors: var(--font-flavors);
+  /* Loaded only on the landing page */
+  --font-code: var(--font-geist-mono);
+  --font-pixel: var(--font-geist-pixel-square);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -101,6 +104,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-raised: var(--raised);
+  --color-ribbon-end: var(--ribbon-end);
 
   /* Outlined surfaces: a hairline ring with a lit top edge */
   --shadow-raised: 0 0 0 1px var(--raised-ring), inset 0 1px 0 0 var(--raised-highlight),
@@ -145,6 +149,7 @@
   --raised-ring: oklch(0.2 0.01 264 / 12%);
   --raised-highlight: oklch(1 0 0);
   --raised-shade: oklch(0.2 0.01 264 / 7%);
+  --ribbon-end: oklch(0.72 0.14 215);
   --chart-1: oklch(0.646 0.222 41.116); /* not changed yet */
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -186,6 +191,7 @@
   --raised-ring: oklch(1 0 0 / 10%);
   --raised-highlight: oklch(1 0 0 / 7%);
   --raised-shade: oklch(0 0 0 / 40%);
+  --ribbon-end: oklch(0.79 0.15 212);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
