@@ -30,8 +30,10 @@ export default function Navigation() {
       <div className="flex items-center gap-2 md:gap-3">
         {auth ? (
           <>
-            <Button className="size-8" variant="outline" size="icon">
-              <Plus />
+            <Button asChild className="size-8" variant="outline" size="icon">
+              <Link href="/dashboard/new-offer" aria-label="New offer">
+                <Plus />
+              </Link>
             </Button>
 
             <NavProfileDropdown />

@@ -18,7 +18,14 @@ import DropdownLink from '@/components/custom/dropdown-link';
 import DropdownLogout from './dropdown-logout';
 import { getProfileImage } from '@/lib/storage/get-profile-image';
 
-import { BriefcaseBusinessIcon, InboxIcon, UserIcon, SettingsIcon } from 'lucide-react';
+import {
+  BriefcaseBusinessIcon,
+  ChartNoAxesColumnIcon,
+  InboxIcon,
+  PlusIcon,
+  UserIcon,
+  SettingsIcon
+} from 'lucide-react';
 
 export default function NavProfileDropdown() {
   const { data } = authClient.useSession();
@@ -61,6 +68,11 @@ export default function NavProfileDropdown() {
             <InboxIcon />
             Inbox
           </DropdownLink>
+
+          <DropdownLink href="/dashboard/new-offer">
+            <PlusIcon />
+            New offer
+          </DropdownLink>
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
@@ -69,6 +81,11 @@ export default function NavProfileDropdown() {
           <DropdownLink href="/dashboard/profile">
             <UserIcon />
             Profile
+          </DropdownLink>
+
+          <DropdownLink href="/dashboard/usage">
+            <ChartNoAxesColumnIcon />
+            Usage
           </DropdownLink>
 
           <DropdownLink href="/dashboard/settings">

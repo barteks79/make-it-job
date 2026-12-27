@@ -53,6 +53,9 @@ export const JOB_POST_LIMITS: Readonly<Record<PlanId, number>> = {
   business: 100
 };
 
+// The free limit counts all offers ever posted, the paid ones start over every month
+export const hasMonthlyLimit = (planId: PlanId) => planId !== 'free';
+
 const IN_ALL_PLANS = { free: true, premium: true, business: true } as const;
 const IN_PAID_PLANS = { free: false, premium: true, business: true } as const;
 const IN_BUSINESS = { free: false, premium: false, business: true } as const;

@@ -29,6 +29,7 @@ export const applicationStatusEnum = pgEnum('applicationStatus', [
   'Accepted',
   'Rejected'
 ]);
+export const planEnum = pgEnum('plan', ['free', 'premium', 'business']);
 export const messageSenderEnum = pgEnum('messageSender', ['Company', 'Candidate']);
 export const resumeExtensionEnum = pgEnum('resumeExtension', ['.pdf', '.doc', '.docx']);
 
@@ -47,6 +48,7 @@ export const users = pgTable('user', {
   image: text('image'), // object key in the "avatars" bucket
   profile: jsonb('profile').$type<Profile>().default({}).notNull(),
   providerImage: text('providerImage'),
+  plan: planEnum('plan').default('free').notNull(), // changed only in the database until payments are built
   ...timestamps
 });
 
@@ -106,6 +108,7 @@ export const posts = pgTable('post', {
   jobType: jobTypeEnum('jobType').notNull(),
   workType: workTypeEnum('workType').notNull(),
   salary: doublePrecision('salary').notNull(),
+  location: text('location'), // remote offers may not have one
   description: text('description').notNull(),
   tags: text('tags').array().notNull(),
   information: text('information').array().notNull(),

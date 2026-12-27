@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
 
 import { db } from '@/db';
@@ -46,7 +47,12 @@ export const auth = betterAuth({
     // Needs a session less than a day old. The user's rows go with the user (cascade), files do not
     deleteUser: {
       enabled: true,
-      afterDelete: user => deleteUserFiles(user.id)
+      afterDelete: async user => {
+        // Offers of the user's company are gone too, so they can't stay in the cached lists
+        revalidateTag('posts', { expire: 0 });
+        revalidateTag('filter-categories', { expire: 0 });
+        await deleteUserFiles(user.id);
+      }
     }
   },
   // email & password config

@@ -14,7 +14,7 @@ import {
 
 export function DashboardBreadcrumb() {
   const pathname = usePathname();
-  const dashboardPage = pathname.split('/').at(-1) as string;
+  const dashboardPage = (pathname.split('/').at(-1) as string).replaceAll('-', ' ');
 
   function capitalize(string: string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
