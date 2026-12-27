@@ -1,7 +1,6 @@
-import { PLAN_FEATURE_GROUPS, type Plan } from '@/config/pricing';
+import { getAddedFeatures, type Plan } from '@/config/pricing';
 
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Spotlight } from '@/components/custom/spotlight';
 import { FeatureValue } from './feature-value';
 
@@ -35,13 +34,7 @@ export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) 
         <span className="text-sm text-muted-foreground">per month</span>
       </p>
 
-      {plan.isAvailable ? (
-        children
-      ) : (
-        <Button variant="outline" className="w-full" disabled>
-          Coming soon
-        </Button>
-      )}
+      {children}
 
       <PlanHighlights plan={plan} previousPlan={previousPlan} />
     </article>
@@ -50,9 +43,7 @@ export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) 
 
 // Replaces the comparison on small screens: only what the plan adds to the previous one
 function PlanHighlights({ plan, previousPlan }: { plan: Plan; previousPlan?: Plan }) {
-  const addedFeatures = PLAN_FEATURE_GROUPS.flatMap(group => group.features).filter(({ values }) =>
-    previousPlan ? values[plan.id] !== values[previousPlan.id] : values[plan.id]
-  );
+  const addedFeatures = getAddedFeatures(plan.id, previousPlan?.id);
 
   return (
     <section className="flex flex-col gap-3 pt-5 border-t text-sm lg:hidden">

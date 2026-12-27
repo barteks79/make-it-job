@@ -1,16 +1,20 @@
 import type { PlanUsage } from '@/lib/plan/get-plan-usage';
 import Link from 'next/link';
-import { PlusIcon } from 'lucide-react';
+import { PlusIcon, ZapIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { ChangePlanButton } from '@/components/custom/change-plan-button';
 import { FormSection } from '../../_components/form-section';
 import { UsageMeter } from './usage-meter';
+import { FREE_PLAN, getNextPlan } from '@/config/pricing';
 import { formatResetDate, pluralizeJobPosts } from '@/lib/plan/format-usage';
 import { createRelativeDate } from '@/lib/utils';
 
 export function UsageSections({ usage }: { usage: PlanUsage }) {
   const { plan, jobPosts, sentApplications } = usage;
-  const { offers, limit, remaining, resetsAt } = jobPosts;
+  const { offers, limit, remaining, resetsAt, status } = jobPosts;
+  const nextPlan = getNextPlan(plan.id);
+  const isPanelVisible = nextPlan && status !== 'ok'; // UpgradePanel has the same buttons
 
   return (
     <>
@@ -24,9 +28,30 @@ export function UsageSections({ usage }: { usage: PlanUsage }) {
             <p className="text-sm text-muted-foreground text-pretty">{plan.description}</p>
           </div>
 
-          <Button asChild variant="outline" size="sm">
-            <Link href="/pricing#plans">Compare plans</Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {plan.id === 'free' ? undefined : (
+              <ChangePlanButton
+                plan={FREE_PLAN}
+                currentPlan={plan}
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground"
+              >
+                Cancel plan
+              </ChangePlanButton>
+            )}
+            {isPanelVisible ? undefined : (
+              <Button asChild variant="outline" size="sm">
+                <Link href="/pricing#plans">Compare plans</Link>
+              </Button>
+            )}
+            {nextPlan && !isPanelVisible ? (
+              <ChangePlanButton plan={nextPlan} currentPlan={plan} size="sm">
+                <ZapIcon />
+                Upgrade to {nextPlan.name}
+              </ChangePlanButton>
+            ) : undefined}
+          </div>
         </div>
       </FormSection>
 
@@ -38,17 +63,19 @@ export function UsageSections({ usage }: { usage: PlanUsage }) {
             : 'All offers you have ever posted.'
         }
       >
-        <UsageMeter label="Job posts" used={offers.length} limit={limit} />
+        <UsageMeter label="Job posts" used={offers.length} limit={limit} status={status} />
 
         <div className="flex flex-wrap justify-between items-center gap-x-6 gap-y-3">
           <p className="text-sm text-muted-foreground">
             {remaining > 0
               ? `You can still post ${pluralizeJobPosts(remaining).replace('job post', 'offer')}.`
-              : 'You have used all job posts of your plan.'}
+              : resetsAt
+                ? `You can post again on ${formatResetDate(resetsAt)}.`
+                : 'You have used all job posts of your plan.'}
           </p>
 
           {remaining > 0 ? (
-            <Button asChild size="sm">
+            <Button asChild size="sm" variant="outline">
               <Link href="/dashboard/new-offer">
                 <PlusIcon />
                 New offer

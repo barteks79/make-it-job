@@ -1,15 +1,16 @@
 import 'server-only';
 
 import { db } from '@/db';
-import { applications, companies, posts, users } from '@/db/schema';
+import { applications, companies, posts } from '@/db/schema';
 import { count, desc, eq } from 'drizzle-orm';
 import { getCountedPostsClause, getUsagePeriod } from './count-job-posts';
-import { JOB_POST_LIMITS, PLANS, type Plan } from '@/config/pricing';
+import { getUserPlan } from './get-user-plan';
+import { getUsageStatus } from '@/config/usage-status';
+import { JOB_POST_LIMITS } from '@/config/pricing';
 
-// Not cached, because the plan can change outside of the app
 export async function getPlanUsage(userId: string) {
-  const [user] = await db.select({ planId: users.plan }).from(users).where(eq(users.id, userId));
-  const planId = user?.planId ?? 'free';
+  const plan = await getUserPlan(userId);
+  const planId = plan.id;
 
   const [offers, [{ sentApplications }]] = await Promise.all([
     db
@@ -32,10 +33,11 @@ export async function getPlanUsage(userId: string) {
   const limit = JOB_POST_LIMITS[planId];
 
   return {
-    plan: PLANS.find(({ id }) => id === planId) as Plan,
+    plan,
     jobPosts: {
       offers,
       limit,
+      status: getUsageStatus(offers.length, limit),
       remaining: Math.max(limit - offers.length, 0),
       resetsAt: getUsagePeriod(planId)?.endsAt ?? null
     },

@@ -50,7 +50,7 @@ export const users = pgTable('user', {
   image: text('image'), // object key in the "avatars" bucket
   profile: jsonb('profile').$type<Profile>().default({}).notNull(),
   providerImage: text('providerImage'),
-  plan: planEnum('plan').default('free').notNull(), // changed only in the database until payments are built
+  plan: planEnum('plan').default('free').notNull(),
   ...timestamps
 });
 

@@ -5,7 +5,6 @@ export type Plan = {
   name: string;
   description: string;
   price: number; // US dollars per month
-  isAvailable: boolean;
   isRecommended?: boolean;
 };
 
@@ -26,25 +25,24 @@ export const PLANS: Readonly<Plan[]> = [
     id: 'free',
     name: 'Free',
     description: 'Everything you need to find a job in IT.',
-    price: 0,
-    isAvailable: true
+    price: 0
   },
   {
     id: 'premium',
     name: 'Premium',
     description: 'For professionals who want a faster, more precise search.',
     price: 5,
-    isAvailable: false,
     isRecommended: true
   },
   {
     id: 'business',
     name: 'Business',
     description: 'For companies and recruiters who hire regularly.',
-    price: 15,
-    isAvailable: false
+    price: 15
   }
 ];
+
+export const FREE_PLAN = PLANS[0];
 
 // How many offers a company can post, per month on the paid plans
 export const JOB_POST_LIMITS: Readonly<Record<PlanId, number>> = {
@@ -95,3 +93,13 @@ export const PLAN_FEATURE_GROUPS: Readonly<PlanFeatureGroup[]> = [
     features: [{ label: 'Priority support', values: IN_PAID_PLANS }]
   }
 ];
+
+// The next, more expensive plan
+export const getNextPlan = (planId: PlanId): Plan | undefined =>
+  PLANS[PLANS.findIndex(({ id }) => id === planId) + 1];
+
+// What a plan has and the other one does not, or has less of
+export const getAddedFeatures = (planId: PlanId, otherPlanId: PlanId | undefined) =>
+  PLAN_FEATURE_GROUPS.flatMap(group => group.features).filter(({ values }) =>
+    otherPlanId ? values[planId] !== values[otherPlanId] : values[planId]
+  );
