@@ -1,0 +1,122 @@
+/* A pinned scene with stages. An element with `data-stage` (0 before the scene starts, then 1,
+   2 and 3) decides what its descendants look like:
+
+   `until-2:` applies in all stages before the second one, `at-2:` only in the second one.
+
+   The changes are transitions, so a stage always plays to its end. The plain styles are the
+   last stage: with reduced motion, without JavaScript or on a very low screen nothing is
+   pinned and nothing moves (`staged:` is off). The order here matters, later ones win. */
+
+@custom-variant staged {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (scripting: enabled) {
+    @slot;
+  }
+}
+
+@custom-variant until-3 {
+  @variant staged {
+    :where([data-stage='0'], [data-stage='1'], [data-stage='2']) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant until-2 {
+  @variant staged {
+    :where([data-stage='0'], [data-stage='1']) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant until-1 {
+  @variant staged {
+    :where([data-stage='0']) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant at-1 {
+  @variant staged {
+    :where([data-stage='1']) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant at-2 {
+  @variant staged {
+    :where([data-stage='2']) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant at-3 {
+  @variant staged {
+    :where([data-stage='3']) & {
+      @slot;
+    }
+  }
+}
+
+/* How everything in the scene moves: fast at first, then it settles slowly */
+@utility glide {
+  transition-property: opacity, translate, scale, rotate, filter, color, background-color,
+    border-color, grid-template-rows;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Goes a little too far and comes back */
+@utility glide-spring {
+  transition-property: opacity, translate, scale, rotate, filter;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+@keyframes tap {
+  50% {
+    scale: 0.86;
+  }
+}
+
+/* Is there for a moment, then flips away */
+@keyframes flip-away {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+  15%,
+  85% {
+    opacity: 1;
+    transform: none;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotateX(90deg);
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.8;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.12 1.5;
+  }
+}
+
+/* A light running up a line */
+@keyframes run-up {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 -100%;
+  }
+}
