@@ -8,7 +8,7 @@ import { OfferCarousel } from './offer-carousel';
 
 export function PricingHero() {
   return (
-    <section className="scene relative isolate flex flex-col items-center gap-8 min-h-svh -mt-14 px-4 pt-50 pb-16 md:pt-58 overflow-x-clip">
+    <section className="scene relative isolate flex flex-col items-center gap-8 -mt-14 px-4 pt-50 pb-6 md:pt-58 overflow-x-clip">
       <PricingBackdrop />
 
       <header className="flex flex-col items-center gap-5 max-w-3xl text-center">
