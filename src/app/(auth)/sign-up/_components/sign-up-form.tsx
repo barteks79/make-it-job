@@ -19,7 +19,8 @@ import {
   FormMessage
 } from '@/components/ui/form';
 
-import { PASSWORD_LENGTH, UNKNOWN_AUTH_ERROR } from '@/config/auth';
+import { COMPLETE_PROFILE_URL, PASSWORD_LENGTH, UNKNOWN_AUTH_ERROR } from '@/config/auth';
+import { PROFILE_LIMITS } from '@/config/profile';
 import { PasswordInput } from '../../_components/password-input';
 import { SubmitButton } from '../../_components/submit-button';
 
@@ -44,12 +45,12 @@ export function SignUpForm() {
       {
         email: data.email,
         password: data.password,
-        name: 'Static Name',
-        callbackURL: '/dashboard/profile'
+        name: createUsername(data.email),
+        callbackURL: COMPLETE_PROFILE_URL
       },
       {
         onSuccess: () => {
-          router.push('/dashboard/profile');
+          router.push(COMPLETE_PROFILE_URL);
         },
         onError: ({ error }) => {
           if (error.status === 422) {
@@ -127,4 +128,9 @@ export function SignUpForm() {
       </form>
     </Form>
   );
+}
+
+// The account needs a username before the user is asked for one on the next page
+function createUsername(email: string) {
+  return email.split('@')[0].slice(0, PROFILE_LIMITS.username);
 }

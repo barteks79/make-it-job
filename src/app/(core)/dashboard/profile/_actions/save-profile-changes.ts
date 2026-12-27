@@ -6,6 +6,7 @@ import { headers } from 'next/headers';
 
 import { updateProfile, updateUsername } from './update-db-profile';
 import { shallowCompare } from '@/lib/utils';
+import { ProfileSchema, UsernameSchema } from '@/types/profile-schema';
 import { type ProfileFormT } from '@/store/profile-form';
 
 type ProfileChanges = Pick<
@@ -21,9 +22,9 @@ export const saveProfileChanges = async (profileData: ProfileChanges) => {
 
   // update username if changed
   if (profileData.username !== profileData.initialUsername)
-    await updateUsername(profileData.username, userId);
+    await updateUsername(UsernameSchema.parse(profileData.username), userId);
 
   // update profile if changed
   if (!shallowCompare(profileData.profile, profileData.initialProfile))
-    await updateProfile(profileData.profile, userId);
+    await updateProfile(ProfileSchema.parse(profileData.profile), userId);
 };

@@ -30,7 +30,12 @@ export const applicationStatusEnum = pgEnum('applicationStatus', [
 ]);
 export const resumeExtensionEnum = pgEnum('resumeExtension', ['.pdf', '.doc', '.docx']);
 
-export type Profile = { biography?: string; skills?: string[] };
+export type Profile = {
+  firstName?: string;
+  lastName?: string;
+  biography?: string;
+  skills?: string[];
+};
 
 export const users = pgTable('user', {
   id: uuid('id').defaultRandom().primaryKey(),

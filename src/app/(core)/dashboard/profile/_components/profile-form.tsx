@@ -5,13 +5,12 @@ import { useProfileForm } from '@/store/profile-form';
 import { saveProfileChanges } from '../_actions/save-profile-changes';
 
 import { toast } from 'sonner';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
 import { FormSection, FormSections } from '../../_components/form-section';
+import { BiographyInput } from './biography-input';
 import { ImageUploader } from './image-uploader';
+import { NameFields } from './name-fields';
 import { ProfileLayout } from './profile-layout';
 import { ProfilePreview } from './profile-preview';
 import { ResumeUploader } from './resume-uploader';
@@ -19,7 +18,7 @@ import { SkillsInput } from './skills-input';
 
 export function ProfileForm({ initialResumeName }: { initialResumeName: string | null }) {
   const profileData = useProfileForm();
-  const { username, setUsername, profile, setProfile, hasChanges } = profileData;
+  const { username, profile, hasChanges } = profileData;
 
   const [resumeName, setResumeName] = useState(initialResumeName);
 
@@ -37,41 +36,11 @@ export function ProfileForm({ initialResumeName }: { initialResumeName: string |
           <FormSection title="Basics" description="Your picture and the name employers see.">
             <ImageUploader />
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="username">Username</Label>
-              <Input
-                id="username"
-                value={username}
-                onChange={e => setUsername(e.target.value)}
-                placeholder="Enter your username"
-                autoComplete="username"
-                className="md:text-sm"
-                required
-              />
-            </div>
-
-            {/* The names have no place in the database yet, so they can't be edited */}
-            <div className="grid @md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="first-name">First name</Label>
-                <Input id="first-name" placeholder="Coming soon" className="md:text-sm" disabled />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="last-name">Last name</Label>
-                <Input id="last-name" placeholder="Coming soon" className="md:text-sm" disabled />
-              </div>
-            </div>
+            <NameFields />
           </FormSection>
 
           <FormSection title="Biography" description="A few sentences about you and your work.">
-            <Textarea
-              aria-label="Biography"
-              className="min-h-28 resize-none"
-              placeholder="Tell us about yourself"
-              value={profile.biography ?? ''}
-              onChange={e => setProfile({ ...profile, biography: e.target.value })}
-            />
+            <BiographyInput />
           </FormSection>
 
           <FormSection title="Skills" description="Technologies and tools you work with.">

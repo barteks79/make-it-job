@@ -44,6 +44,8 @@ export function useProfileForm() {
 type SessionResult = ReturnType<typeof authClient.useSession>;
 type SessionUser = NonNullable<SessionResult['data']>['user'];
 
+const TEXT_FIELDS = ['firstName', 'lastName', 'biography'] as const;
+
 function isSameList(a: string[] = [], b: string[] = []) {
   return a.length === b.length && a.every((item, idx) => item === b[idx]);
 }
@@ -91,8 +93,12 @@ function ProfileFormState({
     if (username === prevUser.name) setUsername(user.name);
     setProfile({
       ...profile,
-      biography:
-        profile.biography === prevProfile.biography ? initialProfile.biography : profile.biography,
+      ...Object.fromEntries(
+        TEXT_FIELDS.map(field => [
+          field,
+          profile[field] === prevProfile[field] ? initialProfile[field] : profile[field]
+        ])
+      ),
       skills: isSameList(profile.skills, prevProfile.skills)
         ? initialProfile.skills
         : profile.skills
@@ -101,7 +107,7 @@ function ProfileFormState({
 
   const hasChanges =
     username !== user.name ||
-    (profile.biography ?? '') !== (initialProfile.biography ?? '') ||
+    TEXT_FIELDS.some(field => (profile[field] ?? '') !== (initialProfile[field] ?? '')) ||
     !isSameList(profile.skills, initialProfile.skills);
 
   return (
