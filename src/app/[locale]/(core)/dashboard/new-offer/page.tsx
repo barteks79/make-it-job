@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { auth } from '@/lib/auth';
-import { getOwnedCompanies } from '@/lib/company/get-owned-companies';
+import { getCompanyUsage } from '@/lib/company/get-company-usage';
 import { getPlanUsage } from '@/lib/plan/get-plan-usage';
 import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
@@ -9,6 +9,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 import { Toaster } from '@/components/ui/sonner';
+import { FirstCompany } from './_components/first-company';
 import { LimitReached } from './_components/limit-reached';
 import { OfferForm } from '../_components/offer-form';
 import { OfferFormSkeleton } from '../_components/offer-form-skeleton';
@@ -39,20 +40,20 @@ async function NewOffer() {
   const data = await auth.api.getSession({ headers: await headers() });
   if (!data) unauthorized();
 
-  const [{ plan, jobPosts }, [company]] = await Promise.all([
+  const [{ plan, jobPosts }, { activeCompanies }] = await Promise.all([
     getPlanUsage(data.user.id, await getLocale()),
-    getOwnedCompanies(data.user.id)
+    getCompanyUsage(data.user.id)
   ]);
 
   if (jobPosts.remaining === 0) return <LimitReached plan={plan} jobPosts={jobPosts} />;
 
+  if (activeCompanies.length === 0) return <FirstCompany />;
+
   // Next.js keeps the form of a hidden page, the key clears it after an offer is posted
-  // or the company is renamed
   return (
     <OfferForm
-      key={`${jobPosts.offers[0]?.id} ${company?.name}`}
-      companyName={company?.name}
-      companyLogo={company?.logo}
+      key={jobPosts.offers[0]?.id}
+      companies={activeCompanies}
       saveOffer={postOffer}
       labels={{ submit: t('new.submit'), pending: t('new.pending'), error: t('new.error') }}
       footer={

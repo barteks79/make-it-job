@@ -6,8 +6,6 @@ import { unauthorized } from 'next/navigation';
 import { redirect } from '@/i18n/navigation';
 import { updateTag } from 'next/cache';
 
-import { isLogoUploaded } from '@/lib/company/company-logo';
-import { getOwnedCompanies } from '@/lib/company/get-owned-companies';
 import { createPost, type CreatePostError } from '@/lib/post/create-post';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
 import type { SaveOfferError } from '../../_components/offer-form';
@@ -16,10 +14,7 @@ import { getActionLocale } from '@/i18n/get-action-locale';
 
 const CREATE_POST_ERRORS: Readonly<Record<CreatePostError, SaveOfferError>> = {
   LIMIT_REACHED: { message: errorMessage('jobPostsUsedUp') },
-  COMPANY_NAME_TAKEN: {
-    message: errorMessage('companyNameTaken'),
-    field: 'companyName'
-  }
+  COMPANY_NOT_ACTIVE: { message: errorMessage('companyNotActive'), field: 'companyId' }
 };
 
 // Opens the new offer when it is saved, otherwise says what went wrong
@@ -27,28 +22,16 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) unauthorized();
 
-  const { id: userId } = session.user;
+  const { data, error: validationError } = createOfferSchema(values?.languages).safeParse(values);
+  if (validationError) return { error: { message: validationError.issues[0].message } };
+
   let postId: string;
-  let companyId: string;
 
   try {
-    const ownedCompanies = await getOwnedCompanies(userId);
-    const schema = createOfferSchema({
-      needsCompany: ownedCompanies.length === 0,
-      languages: values?.languages
-    });
-
-    const { data, error: validationError } = schema.safeParse(values);
-    if (validationError) return { error: { message: validationError.issues[0].message } };
-
-    if (data.companyLogo && !(await isLogoUploaded(data.companyLogo, userId)))
-      return { error: { message: errorMessage('logoMissing') } };
-
-    const result = await createPost(userId, data);
-
+    const result = await createPost(session.user.id, data);
     if (result.error) return { error: CREATE_POST_ERRORS[result.error] };
 
-    ({ postId, companyId } = result);
+    ({ postId } = result);
   } catch (error) {
     console.error('Saving an offer failed', error);
     return { error: { message: errorMessage('offerNotPosted') } };
@@ -56,6 +39,5 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
 
   updateTag('posts');
   updateTag('filter-categories');
-  updateTag(`company:${companyId}`); // its name or logo could change
   return redirect({ href: `/offers?job=${postId}`, locale: await getActionLocale() });
 }

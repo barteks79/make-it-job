@@ -20,6 +20,7 @@ import {
   User,
   Inbox,
   BriefcaseBusiness,
+  Building2,
   ChartNoAxesColumn,
   ClipboardList,
   Plus
@@ -69,6 +70,10 @@ export default function MainNavigation() {
 
                 <ListItem title={t('newOffer')} href="/dashboard/new-offer" icon={Plus}>
                   {t('menu.newOffer')}
+                </ListItem>
+
+                <ListItem title={t('myCompanies')} href="/dashboard/my-companies" icon={Building2}>
+                  {t('menu.myCompanies')}
                 </ListItem>
 
                 <ListItem title={t('usage')} href="/dashboard/usage" icon={ChartNoAxesColumn}>

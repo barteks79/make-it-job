@@ -10,7 +10,7 @@ export type Plan = {
 // `true` and `false` mean included or not, an object is a limit. Its `key` is a key of the
 // translations, like the ids below
 export type PlanFeatureLimit =
-  { key: 'unlimited' } | { key: 'jobPostsTotal' | 'jobPostsPerMonth'; count: number };
+  { key: 'unlimited' } | { key: 'jobPostsTotal' | 'jobPostsPerMonth' | 'companies'; count: number };
 
 export type PlanFeatureValue = boolean | PlanFeatureLimit;
 
@@ -23,6 +23,7 @@ type PlanFeature = {
     | 'sorting'
     | 'filters'
     | 'jobPosts'
+    | 'companies'
     | 'analytics'
     | 'team'
     | 'support';
@@ -63,6 +64,13 @@ export const JOB_POST_LIMITS: Readonly<Record<PlanId, number>> = {
   business: 100
 };
 
+// How many companies a user can have
+export const COMPANY_LIMITS: Readonly<Record<PlanId, number>> = {
+  free: 1,
+  premium: 1,
+  business: 3
+};
+
 // The free limit counts all offers ever posted, the paid ones start over every month
 export const hasMonthlyLimit = (planId: PlanId) => planId !== 'free';
 
@@ -70,6 +78,9 @@ const UNLIMITED = { key: 'unlimited' } as const;
 const IN_ALL_PLANS = { free: true, premium: true, business: true } as const;
 const IN_PAID_PLANS = { free: false, premium: true, business: true } as const;
 const IN_BUSINESS = { free: false, premium: false, business: true } as const;
+
+// Shared by two plans, so getAddedFeatures sees no difference between them
+const ONE_COMPANY = { key: 'companies', count: COMPANY_LIMITS.free } as const;
 
 export const PLAN_FEATURE_GROUPS: Readonly<PlanFeatureGroup[]> = [
   {
@@ -95,6 +106,14 @@ export const PLAN_FEATURE_GROUPS: Readonly<PlanFeatureGroup[]> = [
           free: { key: 'jobPostsTotal', count: JOB_POST_LIMITS.free },
           premium: { key: 'jobPostsPerMonth', count: JOB_POST_LIMITS.premium },
           business: { key: 'jobPostsPerMonth', count: JOB_POST_LIMITS.business }
+        }
+      },
+      {
+        id: 'companies',
+        values: {
+          free: ONE_COMPANY,
+          premium: ONE_COMPANY,
+          business: { key: 'companies', count: COMPANY_LIMITS.business }
         }
       },
       { id: 'analytics', values: IN_BUSINESS },
