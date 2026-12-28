@@ -105,6 +105,8 @@ export const SAMPLE_APPLICATIONS: Readonly<SampleApplication[]> = [
 
 export const SAMPLE_CANDIDATE = {
   name: 'Maya Lindqvist',
+  // by Vitaly Gariev, Unsplash License: https://unsplash.com/photos/TrFzLftMEms
+  photo: '/images/maya-lindqvist.webp',
   skills: ['React', 'TypeScript', 'Next.js', 'Accessibility', 'Figma'],
   resume: 'maya-lindqvist.pdf'
 } as const;

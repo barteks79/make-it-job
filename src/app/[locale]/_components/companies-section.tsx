@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/custom/reveal';
 import { Spotlight } from '@/components/custom/spotlight';
+import { UserAvatar } from '@/components/custom/user-avatar';
 import { FileTextIcon } from 'lucide-react';
 
 import { SAMPLE_CANDIDATE } from '@/config/landing';
@@ -47,7 +48,7 @@ export function CompaniesSection() {
 
 function CandidateCard() {
   const t = useTranslations('Landing');
-  const { name, skills, resume } = SAMPLE_CANDIDATE;
+  const { name, photo, skills, resume } = SAMPLE_CANDIDATE;
 
   return (
     <figure
@@ -60,15 +61,7 @@ function CandidateCard() {
       </figcaption>
 
       <div className="flex flex-col gap-4 p-5">
-        <span
-          aria-hidden
-          className="grid place-items-center size-16 rounded-xl font-pixel text-2xl text-white bg-primary"
-        >
-          {name
-            .split(' ')
-            .map(word => word.charAt(0))
-            .join('')}
-        </span>
+        <UserAvatar src={photo} alt="" className="size-16 rounded-xl" />
         <div className="flex flex-col gap-1.5">
           <p className="text-lg font-semibold tracking-tight">{name}</p>
           <p className="text-sm text-muted-foreground text-pretty">{t('candidate.biography')}</p>
