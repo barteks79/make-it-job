@@ -14,6 +14,7 @@ import { OfferFormSkeleton } from '../../../_components/offer-form-skeleton';
 import { OfferNotFound } from '../../_components/offer-not-found';
 import { EMPTY_TEXTS } from '@/config/offer-form';
 import { updateOffer } from './_actions/update-offer';
+import type { OwnedOffer } from '@/lib/hiring/get-owned-offers';
 import type { JobPost, PostTranslation } from '@/db/schema';
 import type { TOfferInput, TOfferTextsInput } from '@/types/offer-schema';
 
@@ -49,10 +50,10 @@ async function EditOffer({ params }: EditOfferProps) {
   // Next.js keeps the form of a hidden page, the key brings back the saved values after a change
   return (
     <OfferForm
-      key={offer.post.updatedAt.getTime()}
+      key={`${offer.post.updatedAt.getTime()} ${offer.companyName}`}
       companyName={offer.companyName}
       companyLogo={offer.companyLogo}
-      savedOffer={createFormValues(offer.post)}
+      savedOffer={createFormValues(offer)}
       saveOffer={updateOffer.bind(null, offerId)}
       labels={{ submit: t('edit.submit'), pending: t('edit.pending'), error: t('edit.error') }}
       footer={
@@ -64,7 +65,7 @@ async function EditOffer({ params }: EditOfferProps) {
   );
 }
 
-function createFormValues(post: JobPost): TOfferInput {
+function createFormValues({ post, companyName }: OwnedOffer): TOfferInput {
   const { experience, jobType, workType, tags, language, translation } = post;
 
   return {
@@ -80,7 +81,7 @@ function createFormValues(post: JobPost): TOfferInput {
     tags,
     location: post.location ?? '',
     salary: String(post.salary),
-    companyName: '',
+    companyName,
     companyDescription: ''
   };
 }

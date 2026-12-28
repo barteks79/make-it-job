@@ -456,7 +456,8 @@
       "name": "Nazwa",
       "namePlaceholder": "Wpisz nazwę firmy",
       "about": "O firmie",
-      "aboutPlaceholder": "Co robicie i dla kogo"
+      "aboutPlaceholder": "Co robicie i dla kogo",
+      "shared": "Nazwa i logo są wspólne dla wszystkich Twoich ofert."
     },
     "choose": "Wybierz",
     "preview": {
@@ -496,7 +497,6 @@
     },
     "logo": {
       "title": "Logo firmy",
-      "description": "Kandydaci widzą je przy wszystkich Twoich ofertach.",
       "hint": "PNG, JPG lub WebP, do 3 MB"
     }
   },

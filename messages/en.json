@@ -456,7 +456,8 @@
       "name": "Name",
       "namePlaceholder": "Enter the name of your company",
       "about": "About the company",
-      "aboutPlaceholder": "What you do and who you do it for"
+      "aboutPlaceholder": "What you do and who you do it for",
+      "shared": "All your offers share this name and logo."
     },
     "choose": "Choose",
     "preview": {
@@ -496,7 +497,6 @@
     },
     "logo": {
       "title": "Company logo",
-      "description": "Candidates see it next to all your offers.",
       "hint": "PNG, JPG or WebP, up to 3 MB"
     }
   },

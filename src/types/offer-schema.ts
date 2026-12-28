@@ -37,7 +37,7 @@ const offerFields = z.object({
     .max(OFFER_LIMITS.tags, errorMessage('tooManyTags', OFFER_LIMITS.tags))
     .transform(tags => [...new Set(tags)]),
   companyLogo: z.string().max(255).nullable().optional(), // key of a new file, null removes the logo
-  companyName: optionalText(OFFER_LIMITS.companyName),
+  companyName: requiredText(errorMessage('companyNameRequired'), OFFER_LIMITS.companyName),
   companyDescription: optionalText(OFFER_LIMITS.companyDescription)
 });
 
@@ -61,7 +61,6 @@ export function createOfferSchema({ needsCompany, languages }: OfferSchemaOption
 
   const schema = needsCompany
     ? fields.extend({
-        companyName: requiredText(errorMessage('companyNameRequired'), OFFER_LIMITS.companyName),
         companyDescription: requiredText(
           errorMessage('companyDescriptionRequired'),
           OFFER_LIMITS.companyDescription

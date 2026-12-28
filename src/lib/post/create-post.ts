@@ -4,7 +4,7 @@ import { db } from '@/db';
 import { companies, posts, users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { countJobPosts } from '@/lib/plan/count-job-posts';
-import { replaceCompanyLogo } from '@/lib/company/company-logo';
+import { updateCompany } from '@/lib/company/update-company';
 import { deleteFile } from '@/lib/storage';
 import { JOB_POST_LIMITS } from '@/config/pricing';
 import type { TOffer } from '@/types/offer-schema';
@@ -55,8 +55,12 @@ export async function createPost(userId: string, offer: TOffer): Promise<CreateP
           .returning({ id: companies.id });
     if (!company) return { error: 'COMPANY_NAME_TAKEN' };
 
-    if (ownedCompany)
-      oldLogo = await replaceCompanyLogo({ companyId: company.id, userId, logo: companyLogo }, tx);
+    if (ownedCompany) {
+      const changes = { companyId: company.id, userId, name: companyName, logo: companyLogo };
+      const updated = await updateCompany(changes, tx);
+      if (updated.error) return { error: updated.error };
+      oldLogo = updated.oldLogo;
+    }
 
     const [{ postId }] = await tx
       .insert(posts)

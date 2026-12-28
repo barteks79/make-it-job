@@ -9,8 +9,9 @@ export function OfferFormSkeleton() {
   return (
     <PreviewLayout>
       <FormSections>
-        <FormSection title={t('logo.title')} description={t('logo.description')}>
+        <FormSection title={t('company.title')} description={t('company.shared')}>
           <Skeleton className="h-18 rounded-xl" />
+          <Skeleton className="h-15" />
         </FormSection>
 
         <FormSection title={t('language.title')} description={t('language.description')}>

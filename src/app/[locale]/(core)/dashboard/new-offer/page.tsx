@@ -47,9 +47,10 @@ async function NewOffer() {
   if (jobPosts.remaining === 0) return <LimitReached plan={plan} jobPosts={jobPosts} />;
 
   // Next.js keeps the form of a hidden page, the key clears it after an offer is posted
+  // or the company is renamed
   return (
     <OfferForm
-      key={jobPosts.offers[0]?.id}
+      key={`${jobPosts.offers[0]?.id} ${company?.name}`}
       companyName={company?.name}
       companyLogo={company?.logo}
       saveOffer={postOffer}
