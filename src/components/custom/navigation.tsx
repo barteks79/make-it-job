@@ -12,6 +12,7 @@ import MainNavigation from './main-navigation';
 import NavProfileDropdown from './nav-profile-dropdown';
 import MobileNav from './mobile-nav';
 import { LanguageSwitch } from './language-switch';
+import { ThemeSwitch } from './theme-switch';
 
 export default function Navigation() {
   const t = useTranslations('Navigation');
@@ -33,6 +34,7 @@ export default function Navigation() {
 
       <div className="flex items-center gap-2 md:gap-3">
         <LanguageSwitch className="hidden md:flex" />
+        <ThemeSwitch className="hidden size-7.5 md:inline-flex" />
 
         {auth ? (
           <>

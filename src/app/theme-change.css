@@ -1,0 +1,31 @@
+/* The new theme spreads in a circle from the button that was pressed, see use-theme-change.ts.
+   `--theme-x` and `--theme-y` are the middle of the button. */
+
+[data-theme-change]::view-transition-old(root) {
+  animation: none;
+}
+
+[data-theme-change]::view-transition-new(root) {
+  animation: theme-spread 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  mix-blend-mode: normal;
+}
+
+[data-theme-change] .theme-icon {
+  animation: theme-icon 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-spread {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes theme-icon {
+  from {
+    rotate: -90deg;
+    scale: 0.4;
+  }
+}

@@ -5,6 +5,7 @@
 @import './reveal.css';
 @import './journey.css';
 @import './spotlight.css';
+@import './theme-change.css';
 
 @custom-variant dark (&:is(.dark *));
 

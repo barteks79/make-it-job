@@ -7,6 +7,7 @@ import { Drawer, DrawerContent, DrawerTrigger, DrawerTitle } from '@/components/
 import { MenuIcon } from 'lucide-react';
 import NavItem from './nav-item';
 import { LanguageSwitch } from './language-switch';
+import { ThemeSwitch } from './theme-switch';
 
 export default function MobileNav() {
   const t = useTranslations('Navigation');
@@ -98,7 +99,10 @@ export default function MobileNav() {
             )}
           </div>
 
-          <LanguageSwitch variant="full" />
+          <div className="flex items-center gap-3">
+            <LanguageSwitch variant="full" />
+            <ThemeSwitch />
+          </div>
         </div>
       </DrawerContent>
     </Drawer>
