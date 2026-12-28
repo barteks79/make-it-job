@@ -453,7 +453,9 @@
     "companyNotAdded": "Nie udało się dodać firmy. Spróbuj ponownie.",
     "emailsOff": "Wysyłanie e-maili jest teraz wyłączone. Spróbuj ponownie później.",
     "tooManyEmails": "Za dużo e-maili w krótkim czasie. Spróbuj ponownie za godzinę.",
-    "sameEmail": "To już jest adres Twojego konta."
+    "sameEmail": "To już jest adres Twojego konta.",
+    "emailsUsedUp": "Dziś nie możemy wysłać więcej e-maili. Spróbuj ponownie jutro.",
+    "noAnswerYet": "Możesz wysłać najwyżej {limit} wiadomości z rzędu. Poczekaj na odpowiedź, aby napisać ponownie."
   },
   "Bookmarks": {
     "title": "Zapisane oferty",
@@ -666,7 +668,11 @@
     "title": "Wiadomości",
     "text": "Wiadomości od firm, do których aplikujesz.",
     "list": "Wiadomości",
-    "content": "Rozmowa"
+    "content": "Rozmowa",
+    "allowance": {
+      "left": "Jeszcze {count, plural, one {# wiadomość} few {# wiadomości} other {# wiadomości}}, zanim {name} odpowie",
+      "none": "To już {limit} wiadomości z rzędu. Znowu możesz pisać, gdy {name} odpowie."
+    }
   },
   "MyOffers": {
     "missingApplicant": {

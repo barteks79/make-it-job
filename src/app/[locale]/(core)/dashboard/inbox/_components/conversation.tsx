@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { getConversation, type ConversationDetails } from '@/lib/inbox/get-conversation';
+import { countUnansweredMessages } from '@/lib/inbox/unanswered-messages';
 import { getProfileImage } from '@/lib/storage/get-profile-image';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeftIcon, MailQuestionMarkIcon } from 'lucide-react';
@@ -75,7 +76,11 @@ export async function Conversation({ conversationId, filter, user }: Conversatio
         ))}
       </MessageScroller>
 
-      <ReplyForm recipient={companyName} sendReply={sendReply.bind(null, conversationId)} />
+      <ReplyForm
+        recipient={companyName}
+        unansweredCount={countUnansweredMessages(messages, 'Candidate')}
+        sendReply={sendReply.bind(null, conversationId)}
+      />
     </article>
   );
 }

@@ -453,7 +453,9 @@
     "companyNotAdded": "Your company was not added. Please try again.",
     "emailsOff": "Emails are turned off right now. Please try again later.",
     "tooManyEmails": "Too many emails in a short time. Please try again in an hour.",
-    "sameEmail": "This is already the email of your account."
+    "sameEmail": "This is already the email of your account.",
+    "emailsUsedUp": "We can’t send more emails today. Please try again tomorrow.",
+    "noAnswerYet": "You can send up to {limit} messages in a row. Wait for an answer to write again."
   },
   "Bookmarks": {
     "title": "Bookmarks",
@@ -666,7 +668,11 @@
     "title": "Inbox",
     "text": "Messages from companies you applied to.",
     "list": "Messages",
-    "content": "Conversation"
+    "content": "Conversation",
+    "allowance": {
+      "left": "{count, plural, one {# more message} other {# more messages}} until {name} answers",
+      "none": "You’ve sent {limit} messages in a row. You can write again once {name} answers."
+    }
   },
   "MyOffers": {
     "missingApplicant": {

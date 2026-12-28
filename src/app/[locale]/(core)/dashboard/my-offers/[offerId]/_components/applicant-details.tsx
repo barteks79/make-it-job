@@ -7,6 +7,7 @@ import {
   type Applicant,
   type ApplicationMessage
 } from '@/lib/hiring/get-applicant';
+import { countUnansweredMessages } from '@/lib/inbox/unanswered-messages';
 import { getProfileImage } from '@/lib/storage/get-profile-image';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeftIcon, FileTextIcon, UserSearchIcon } from 'lucide-react';
@@ -217,6 +218,10 @@ function CandidateMessages({ applicant, messages }: CandidateMessagesProps) {
       />
     );
 
+  // New messages go to this one
+  const newestId = messages.at(-1)?.conversationId;
+  const newestConversation = messages.filter(({ conversationId }) => conversationId === newestId);
+
   return (
     <>
       <MessageScroller messageCount={messages.length}>
@@ -243,7 +248,11 @@ function CandidateMessages({ applicant, messages }: CandidateMessagesProps) {
         ))}
       </MessageScroller>
 
-      <ReplyForm recipient={candidateName} sendReply={sendMessage.bind(null, applicationId)} />
+      <ReplyForm
+        recipient={candidateName}
+        unansweredCount={countUnansweredMessages(newestConversation, 'Company')}
+        sendReply={sendMessage.bind(null, applicationId)}
+      />
     </>
   );
 }

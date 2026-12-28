@@ -1,14 +1,15 @@
 import 'server-only';
 
 import { db } from '@/db';
-import { applications, conversations, messages } from '@/db/schema';
+import { applications, conversations } from '@/db/schema';
 import { desc, eq } from 'drizzle-orm';
+import { createMessage } from '@/lib/inbox/create-message';
 
 type CompanyMessage = { applicationId: string; body: string; subject?: string };
 
 // Continues the newest conversation about the application. The first message needs a subject
 export async function createCompanyMessage({ applicationId, body, subject }: CompanyMessage) {
-  await db.transaction(async tx => {
+  return db.transaction(async tx => {
     // The lock stops two first messages sent at once from starting two conversations
     await tx
       .select({ id: applications.id })
@@ -32,6 +33,6 @@ export async function createCompanyMessage({ applicationId, body, subject }: Com
           .values({ applicationId, subject: subject as string })
           .returning({ id: conversations.id });
 
-    await tx.insert(messages).values({ conversationId: conversation.id, body, sender: 'Company' });
+    return createMessage(tx, { conversationId: conversation.id, body, sender: 'Company' });
   });
 }

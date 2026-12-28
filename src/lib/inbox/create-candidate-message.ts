@@ -1,10 +1,10 @@
 import 'server-only';
 
 import { db } from '@/db';
-import { messages } from '@/db/schema';
+import { createMessage } from './create-message';
 
 type CandidateMessage = { conversationId: string; body: string };
 
-export const createCandidateMessage = async ({ conversationId, body }: CandidateMessage) => {
-  await db.insert(messages).values({ conversationId, body, sender: 'Candidate' });
-};
+export async function createCandidateMessage(message: CandidateMessage) {
+  return db.transaction(tx => createMessage(tx, { ...message, sender: 'Candidate' }));
+}
