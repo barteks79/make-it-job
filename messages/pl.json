@@ -753,7 +753,7 @@
         "removeError": "Nie udało się usunąć zdjęcia. Spróbuj ponownie."
       },
       "resume": {
-        "hint": "PDF, DOC lub DOCX, do 10 MB",
+        "hint": "PDF, DOC lub DOCX, do 5 MB",
         "choose": "Wybierz CV",
         "drop": "Upuść tu CV albo wybierz plik",
         "saveError": "Nie udało się zapisać CV. Spróbuj ponownie.",

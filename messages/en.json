@@ -753,7 +753,7 @@
         "removeError": "Your profile picture could not be removed. Please try again."
       },
       "resume": {
-        "hint": "PDF, DOC or DOCX, up to 10 MB",
+        "hint": "PDF, DOC or DOCX, up to 5 MB",
         "choose": "Choose your resume",
         "drop": "Drop your resume here or browse files",
         "saveError": "Your resume could not be saved. Please try again.",

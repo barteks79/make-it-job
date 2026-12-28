@@ -33,8 +33,8 @@ export const UPLOAD_RULES: Readonly<Record<UploadKind, UploadRules>> = {
   resume: {
     bucket: 'resumes', // private
     folder: '',
-    maxSize: 10 * 1024 * 1024, // 10MB
-    maxStoredSize: 10 * 1024 * 1024, // sent as it is
+    maxSize: 5 * 1024 * 1024, // 5MB
+    maxStoredSize: 5 * 1024 * 1024, // sent as it is
     contentTypes: {
       '.pdf': 'application/pdf',
       '.doc': 'application/msword',
