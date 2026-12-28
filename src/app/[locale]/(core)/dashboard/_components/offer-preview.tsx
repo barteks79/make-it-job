@@ -10,23 +10,20 @@ import { JobTagBadge, JobTypeBadge } from '../../offers/_components/job-card/job
 import { parseSalary } from '@/lib/salary';
 import { splitLines, type TOfferInput } from '@/types/offer-schema';
 import type { AppLocale } from '@/i18n/routing';
+import type { OfferCompany } from './company-field';
 
 type OfferPreviewProps = {
   control: Control<TOfferInput>;
-  companyLogo: string | null | undefined;
+  company: OfferCompany | undefined; // not chosen yet
   language: AppLocale;
 };
 
-export function OfferPreview({
-  control,
-  companyLogo,
-  language
-}: OfferPreviewProps) {
+export function OfferPreview({ control, company, language }: OfferPreviewProps) {
   const t = useTranslations('OfferForm');
   const format = useFormatter();
   const offer = useWatch({ control });
 
-  const company = offer.companyName?.trim() || t('preview.company');
+  const companyName = company?.name ?? t('preview.company');
   // Typed the way the page shows it, so it needs no conversion
   const salary = parseSalary(offer.salary ?? '');
   const texts = offer.texts?.[language];
@@ -41,12 +38,16 @@ export function OfferPreview({
 
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center gap-3.5">
-          <CompanyMark name={company} logo={companyLogo} className="size-12 text-lg rounded-xl" />
+          <CompanyMark
+            name={companyName}
+            logo={company?.logo}
+            className="size-12 text-lg rounded-xl"
+          />
           <div className="flex flex-col min-w-0">
             <h2 className="text-lg font-semibold tracking-tight wrap-anywhere">
               {texts?.position?.trim() || t('preview.position')}
             </h2>
-            <p className="text-sm text-muted-foreground wrap-anywhere">{company}</p>
+            <p className="text-sm text-muted-foreground wrap-anywhere">{companyName}</p>
           </div>
         </div>
 

@@ -12,15 +12,15 @@ type LogoFieldProps = {
   onUploadingChange: (isUploading: boolean) => void;
 };
 
-// The file is sent right away, but the company gets it together with the offer
+// The file is sent right away, but the company gets it when the form is saved
 export function LogoField({ companyName, logo, onLogoChange, onUploadingChange }: LogoFieldProps) {
-  const t = useTranslations('OfferForm');
+  const t = useTranslations('MyCompanies');
 
   return (
     <FileUploader
       kind="logo"
       hint={t('logo.hint')}
-      savedFile={logo ? { name: t('logo.title'), isRemovable: true } : null}
+      savedFile={logo ? { name: t('logo.file'), isRemovable: true } : null}
       renderThumbnail={preview =>
         preview ? (
           <CompanyLogo src={preview} className="size-12" />

@@ -39,7 +39,7 @@ import { TagsInput, addTag } from '@/components/custom/tags-input';
 import { FormSection, FormSections } from './form-section';
 import { PreviewLayout } from './preview-layout';
 import { OfferPreview } from './offer-preview';
-import { LogoField } from './logo-field';
+import { CompanyField, type OfferCompany } from './company-field';
 import { LanguageField, LanguageTabs } from './offer-languages';
 
 import {
@@ -58,8 +58,7 @@ import type { AppLocale } from '@/i18n/routing';
 export type SaveOfferError = { message: string; field?: keyof TOfferInput };
 
 type OfferFormProps = {
-  companyName: string | undefined; // without a company the form also asks what it does
-  companyLogo: string | null | undefined;
+  companies: OfferCompany[]; // to choose from, at least one
   savedOffer?: TOfferInput;
   // Opens another page when the offer is saved, so only errors come back
   saveOffer: (values: TOfferInput) => Promise<{ error: SaveOfferError }>;
@@ -67,45 +66,36 @@ type OfferFormProps = {
   footer: React.ReactNode;
 };
 
-export function OfferForm({
-  companyName,
-  companyLogo,
-  savedOffer,
-  saveOffer,
-  labels,
-  footer
-}: OfferFormProps) {
+export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: OfferFormProps) {
   const t = useTranslations('OfferForm');
   const getMessage = useErrorMessage();
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
-  const [isUploading, setIsUploading] = useState(false);
+
+  // The only company is chosen from the start
+  const getCompanyId = (chosenId: string) => (companies.length === 1 ? companies[0].id : chosenId);
 
   const form = useForm<TOfferInput>({
     // `raw` keeps the values as they were typed, the server parses them again
     resolver: (values, context, options) => {
-      const { languages, salaryLanguage } = values; // only the texts in the chosen languages are checked
-      const schema = createOfferSchema({ needsCompany: !companyName, languages, salaryLanguage });
+      const schema = createOfferSchema(values.languages, values.salaryLanguage);
       const resolve = zodResolver(schema, undefined, { raw: true }) as Resolver<TOfferInput>;
-      return resolve(values, context, options);
+      return resolve({ ...values, companyId: getCompanyId(values.companyId) }, context, options);
     },
     defaultValues: savedOffer ?? {
+      companyId: '',
       languages: [locale],
       texts: EMPTY_TEXTS,
       location: '',
       salary: '',
       salaryLanguage: locale,
-      tags: [],
-      companyName: companyName ?? '',
-      companyDescription: ''
+      tags: []
     }
   });
 
   const { control, formState } = form;
   const languages = useWatch({ control, name: 'languages' });
-  const newName = useWatch({ control, name: 'companyName' });
-  const newLogo = useWatch({ control, name: 'companyLogo' });
-  const logo = newLogo === undefined ? companyLogo : newLogo;
+  const companyId = getCompanyId(useWatch({ control, name: 'companyId' }));
 
   // With two languages one of them is open in the tabs, together with its preview
   const [openedLanguage, setOpenedLanguage] = useState<AppLocale>(locale);
@@ -148,33 +138,8 @@ export function OfferForm({
       <Form {...form}>
         <form onSubmit={handleSubmit} noValidate>
           <FormSections>
-            <FormSection
-              title={t('company.title')}
-              description={companyName ? t('company.shared') : t('company.description')}
-            >
-              <LogoField
-                companyName={newName}
-                logo={logo}
-                onLogoChange={value => form.setValue('companyLogo', value)}
-                onUploadingChange={setIsUploading}
-              />
-              <TextField
-                control={control}
-                name="companyName"
-                label={t('company.name')}
-                maxLength={OFFER_LIMITS.companyName}
-                placeholder={t('company.namePlaceholder')}
-                autoComplete="organization"
-              />
-              {companyName ? undefined : (
-                <TextAreaField
-                  control={control}
-                  name="companyDescription"
-                  label={t('company.about')}
-                  maxLength={OFFER_LIMITS.companyDescription}
-                  placeholder={t('company.aboutPlaceholder')}
-                />
-              )}
+            <FormSection title={t('company.title')} description={t('company.description')}>
+              <CompanyField control={control} companies={companies} />
             </FormSection>
 
             <FormSection title={t('language.title')} description={t('language.description')}>
@@ -301,7 +266,7 @@ export function OfferForm({
               <div className="flex justify-between items-center gap-4">
                 {footer}
 
-                <Button type="submit" disabled={isPending || isUploading}>
+                <Button type="submit" disabled={isPending}>
                   {isPending ? labels.pending : labels.submit}
                 </Button>
               </div>
@@ -312,7 +277,7 @@ export function OfferForm({
 
       <OfferPreview
         control={control}
-        companyLogo={logo}
+        company={companies.find(({ id }) => id === companyId)}
         language={language}
       />
     </PreviewLayout>
@@ -324,7 +289,7 @@ type FieldProps = {
   // Fields that hold one text
   name: Exclude<
     FieldPath<TOfferInput>,
-    | 'companyLogo'
+    | 'companyId'
     | 'tags'
     | `tags.${number}`
     | 'languages'

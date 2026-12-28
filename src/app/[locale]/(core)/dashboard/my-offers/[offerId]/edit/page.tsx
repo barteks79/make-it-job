@@ -49,12 +49,14 @@ async function EditOffer({ params }: EditOfferProps) {
   const offer = await getOwnedOffer({ offerId, userId: data.user.id });
   if (!offer) return <OfferNotFound />;
 
+  // An offer stays with its company, because candidates have applied to it
+  const company = { id: offer.post.companyId, name: offer.companyName, logo: offer.companyLogo };
+
   // Next.js keeps the form of a hidden page, the key brings back the saved values after a change
   return (
     <OfferForm
-      key={`${offer.post.updatedAt.getTime()} ${offer.companyName}`}
-      companyName={offer.companyName}
-      companyLogo={offer.companyLogo}
+      key={offer.post.updatedAt.getTime()}
+      companies={[company]}
       savedOffer={createFormValues(offer, await getLocale())}
       saveOffer={updateOffer.bind(null, offerId)}
       labels={{ submit: t('edit.submit'), pending: t('edit.pending'), error: t('edit.error') }}
@@ -67,10 +69,11 @@ async function EditOffer({ params }: EditOfferProps) {
   );
 }
 
-function createFormValues({ post, companyName }: OwnedOffer, locale: AppLocale): TOfferInput {
+function createFormValues({ post }: OwnedOffer, locale: AppLocale): TOfferInput {
   const { experience, jobType, workType, tags, language, translation } = post;
 
   return {
+    companyId: post.companyId,
     languages: translation ? [language, translation.language] : [language],
     texts: {
       ...EMPTY_TEXTS,
@@ -83,9 +86,7 @@ function createFormValues({ post, companyName }: OwnedOffer, locale: AppLocale):
     tags,
     location: post.location ?? '',
     salary: String(toLocalSalary(post.salary, locale)),
-    salaryLanguage: locale,
-    companyName,
-    companyDescription: ''
+    salaryLanguage: locale
   };
 }
 

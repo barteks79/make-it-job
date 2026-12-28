@@ -8,6 +8,9 @@
     "inbox": "Inbox",
     "myOffers": "My offers",
     "newOffer": "New offer",
+    "myCompanies": "My companies",
+    "company": "Company",
+    "new": "New",
     "account": "Account",
     "profile": "Profile",
     "usage": "Usage",
@@ -25,6 +28,7 @@
       "applications": "Track your job applications and their status.",
       "myOffers": "See statistics of your offers and who applied.",
       "newOffer": "Post a job offer of your company.",
+      "myCompanies": "Change the name, logo and description of your company.",
       "usage": "See your plan and how much of it you have used.",
       "allOffers": "Surf all available offers and adjust filters with your preferences.",
       "web": "Building and maintaining web applications.",
@@ -152,6 +156,7 @@
       "sorting": "Sorting by your preferences",
       "filters": "Advanced search filters",
       "jobPosts": "Job posts",
+      "companies": "Companies",
       "analytics": "Analytics",
       "team": "Team collaboration",
       "support": "Priority support"
@@ -159,11 +164,12 @@
     "limits": {
       "unlimited": "Unlimited",
       "jobPostsTotal": "{count}",
-      "jobPostsPerMonth": "{count} per month"
+      "jobPostsPerMonth": "{count} per month",
+      "companies": "{count}"
     },
     "change": {
       "newOffer": "New offer",
-      "loss": "Your offers stay online. You will lose:",
+      "loss": "Your companies and offers stay online. You will lose:",
       "demo": "This is a demo, so no payment is taken.",
       "notNow": "Not now",
       "confirmUpgrade": "Upgrade now",
@@ -394,7 +400,12 @@
     "fileTypeNotAccepted": "This type of file is not accepted.",
     "tooManyFiles": "You can upload up to {limit, plural, one {# file} other {# files}}.",
     "tooManyUploads": "Too many files in a short time. Please try again in 15 minutes.",
-    "logoMissing": "The logo is no longer available. Please choose it again."
+    "logoMissing": "The logo is no longer available. Please choose it again.",
+    "companyRequired": "Choose the company.",
+    "companyMissing": "This company does not exist.",
+    "companyNotActive": "Your plan does not include offers for this company.",
+    "companiesUsedUp": "You already have all companies of your plan.",
+    "companyNotAdded": "Your company was not added. Please try again."
   },
   "Bookmarks": {
     "title": "Bookmarks",
@@ -452,13 +463,10 @@
       "requirementsPlaceholder": "2 years of experience with React\nGood English"
     },
     "company": {
-      "title": "Your company",
-      "description": "Only this time. Your next offers will use it too.",
-      "name": "Name",
-      "namePlaceholder": "Enter the name of your company",
-      "about": "About the company",
-      "aboutPlaceholder": "What you do and who you do it for",
-      "shared": "All your offers share this name and logo."
+      "title": "Company",
+      "description": "Candidates see its name, logo and description.",
+      "label": "Company of the offer",
+      "hint": "Change its name, logo and description in <link>My companies</link>."
     },
     "choose": "Choose",
     "preview": {
@@ -495,10 +503,6 @@
       "description": "Choose both to write the texts in each of them. It is still one job post.",
       "tabs": "Language of the texts",
       "hasErrors": "Something is missing here"
-    },
-    "logo": {
-      "title": "Company logo",
-      "hint": "PNG, JPG or WebP, up to 3 MB"
     }
   },
   "Usage": {
@@ -734,6 +738,79 @@
         "subject": "Your application",
         "body": "Hi {name},\n\nthank you for your interest in the {position} role and the time you put into applying. This time we decided to go on with other candidates.\n\nWe wish you good luck and hope you will apply to us again.\n\nBest regards,\n{company}"
       }
+    }
+  },
+  "MyCompanies": {
+    "title": "My companies",
+    "text": "Candidates see this data in every offer of the company.",
+    "used": "{used, number} of {limit, plural, one {# company} other {# companies}}",
+    "overLimit": "{used} companies, {limit} in your plan",
+    "add": "Add company",
+    "cancel": "Cancel",
+    "noDescription": "No description yet.",
+    "noOffers": "No offers yet",
+    "offers": "{count, plural, one {# offer} other {# offers}}, {open} open",
+    "inactive": {
+      "badge": "No new offers",
+      "text": "The {plan} plan includes {limit, plural, one {# company} other {# companies}}. The other ones keep their offers and you can still edit them, but you can’t post new offers for them."
+    },
+    "empty": {
+      "title": "No companies yet",
+      "text": "Add your company to post offers. You can change its data at any time."
+    },
+    "missing": {
+      "title": "Company not found",
+      "text": "It does not exist or belongs to another account.",
+      "back": "Back to your companies"
+    },
+    "more": {
+      "title": "Do you hire for more companies?",
+      "text": "With the {plan} plan you can have up to {limit} companies.",
+      "limit": "You can have up to {limit} companies, and all of them are added.",
+      "compare": "Compare plans",
+      "upgrade": "Upgrade to {plan}"
+    },
+    "new": {
+      "title": "New company",
+      "text": "Then you can choose it in a new offer.",
+      "submit": "Add company",
+      "pending": "Saving...",
+      "error": "Company not added"
+    },
+    "first": {
+      "title": "First, add your company",
+      "text": "You do it once. The form of the offer opens right after, with this company already chosen.",
+      "submit": "Save and continue"
+    },
+    "edit": {
+      "action": "Edit",
+      "title": "Edit company",
+      "text": "The changes show up in all offers of this company.",
+      "submit": "Save changes",
+      "pending": "Saving...",
+      "error": "Changes not saved"
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "Shown next to every offer.",
+      "file": "Company logo",
+      "hint": "PNG, JPG or WebP, up to 3 MB"
+    },
+    "about": {
+      "title": "About the company",
+      "description": "Helps candidates decide if they want to work with you.",
+      "name": "Name",
+      "namePlaceholder": "Enter the name of your company",
+      "text": "Description",
+      "textPlaceholder": "What you do and who you do it for"
+    },
+    "preview": {
+      "label": "Company preview",
+      "title": "Preview for candidates",
+      "name": "Your company",
+      "position": "Position",
+      "about": "About {company}",
+      "description": "The description of your company will show up here."
     }
   },
   "Profile": {
