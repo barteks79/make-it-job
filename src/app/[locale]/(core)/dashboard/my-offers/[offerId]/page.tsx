@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { PencilIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
+import { Salary } from '@/components/custom/salary';
 import { ActivityPanel, ActivityPanelSkeleton } from '../_components/activity-panel';
 import { OfferMenu } from '../_components/offer-menu';
 import { OfferNotFound } from '../_components/offer-not-found';
@@ -103,7 +104,6 @@ async function Offer({ params, searchParams }: OfferPageProps) {
 
 function OfferHeader({ offer }: { offer: OwnedOffer }) {
   const t = useTranslations('MyOffers');
-  const format = useFormatter();
   const { post, companyName, companyLogo } = offer;
 
   return (
@@ -121,7 +121,7 @@ function OfferHeader({ offer }: { offer: OwnedOffer }) {
             <OfferState isClosed={Boolean(post.closedAt)} />
           </div>
           <p className="text-muted-foreground">
-            {companyName} · {format.number(post.salary, 'salary')} · {t('posted')}{' '}
+            {companyName} · <Salary value={post.salary} /> · {t('posted')}{' '}
             <RelativeDate date={post.createdAt} />
           </p>
         </div>

@@ -7,7 +7,8 @@ import { CompanyMark } from '@/components/custom/company-mark';
 import { ExperienceLevel } from '../../offers/_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
 
-import { parseSalary, splitLines, type TOfferInput } from '@/types/offer-schema';
+import { parseSalary } from '@/lib/salary';
+import { splitLines, type TOfferInput } from '@/types/offer-schema';
 import type { AppLocale } from '@/i18n/routing';
 
 type OfferPreviewProps = {
@@ -26,6 +27,7 @@ export function OfferPreview({
   const offer = useWatch({ control });
 
   const company = offer.companyName?.trim() || t('preview.company');
+  // Typed the way the page shows it, so it needs no conversion
   const salary = parseSalary(offer.salary ?? '');
   const texts = offer.texts?.[language];
   const tags = offer.tags ?? [];

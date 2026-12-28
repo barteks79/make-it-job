@@ -5,6 +5,7 @@ import { companies, posts } from '@/db/schema';
 import { and, eq, inArray } from 'drizzle-orm';
 import { updateCompany } from '@/lib/company/update-company';
 import { deleteFile } from '@/lib/storage';
+import { toLocalSalary } from '@/lib/salary';
 import type { TOffer } from '@/types/offer-schema';
 import { createPostValues } from './create-post-values';
 
@@ -31,7 +32,7 @@ export async function updatePost(owner: PostOwner, offer: TOffer): Promise<Updat
 
   const result = await db.transaction(async (tx): Promise<UpdatePostResult> => {
     const [post] = await tx
-      .select({ companyId: posts.companyId })
+      .select({ companyId: posts.companyId, salary: posts.salary })
       .from(posts)
       .where(isOwnPost(owner));
     if (!post) return { error: 'OFFER_MISSING' };
@@ -42,7 +43,16 @@ export async function updatePost(owner: PostOwner, offer: TOffer): Promise<Updat
     if (updated.error) return { error: updated.error };
     oldLogo = updated.oldLogo;
 
-    await tx.update(posts).set(createPostValues(offer)).where(isOwnPost(owner));
+    // The form shows a rounded amount. When nobody changed it, the exact one stays
+    const isSalaryKept =
+      toLocalSalary(post.salary, offer.salaryLanguage) ===
+      toLocalSalary(offer.salary, offer.salaryLanguage);
+    const salary = isSalaryKept ? post.salary : offer.salary;
+
+    await tx
+      .update(posts)
+      .set(createPostValues({ ...offer, salary }))
+      .where(isOwnPost(owner));
     return { companyId };
   });
 

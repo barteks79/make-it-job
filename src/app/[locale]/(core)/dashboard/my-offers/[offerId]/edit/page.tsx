@@ -5,7 +5,7 @@ import { headers } from 'next/headers';
 import { Link } from '@/i18n/navigation';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
@@ -13,10 +13,12 @@ import { OfferForm } from '../../../_components/offer-form';
 import { OfferFormSkeleton } from '../../../_components/offer-form-skeleton';
 import { OfferNotFound } from '../../_components/offer-not-found';
 import { EMPTY_TEXTS } from '@/config/offer-form';
+import { toLocalSalary } from '@/lib/salary';
 import { updateOffer } from './_actions/update-offer';
 import type { OwnedOffer } from '@/lib/hiring/get-owned-offers';
 import type { JobPost, PostTranslation } from '@/db/schema';
 import type { TOfferInput, TOfferTextsInput } from '@/types/offer-schema';
+import type { AppLocale } from '@/i18n/routing';
 
 type EditOfferProps = { params: Promise<{ offerId: string }> };
 
@@ -53,7 +55,7 @@ async function EditOffer({ params }: EditOfferProps) {
       key={`${offer.post.updatedAt.getTime()} ${offer.companyName}`}
       companyName={offer.companyName}
       companyLogo={offer.companyLogo}
-      savedOffer={createFormValues(offer)}
+      savedOffer={createFormValues(offer, await getLocale())}
       saveOffer={updateOffer.bind(null, offerId)}
       labels={{ submit: t('edit.submit'), pending: t('edit.pending'), error: t('edit.error') }}
       footer={
@@ -65,7 +67,7 @@ async function EditOffer({ params }: EditOfferProps) {
   );
 }
 
-function createFormValues({ post, companyName }: OwnedOffer): TOfferInput {
+function createFormValues({ post, companyName }: OwnedOffer, locale: AppLocale): TOfferInput {
   const { experience, jobType, workType, tags, language, translation } = post;
 
   return {
@@ -80,7 +82,8 @@ function createFormValues({ post, companyName }: OwnedOffer): TOfferInput {
     workType,
     tags,
     location: post.location ?? '',
-    salary: String(post.salary),
+    salary: String(toLocalSalary(post.salary, locale)),
+    salaryLanguage: locale,
     companyName,
     companyDescription: ''
   };

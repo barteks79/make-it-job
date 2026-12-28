@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { applyForJob } from '@/lib/application/apply-for-job';
 import { recordPostView } from '@/lib/post/record-post-view';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -20,6 +20,7 @@ import {
   DialogTrigger
 } from '@/components/ui/dialog';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Salary } from '@/components/custom/salary';
 import { ExperienceLevel } from './experience-level';
 import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
 import { cn } from '@/lib/utils';
@@ -44,7 +45,6 @@ export function ApplyButton({
 }: ApplyButtonProps) {
   const t = useTranslations('Offers');
   const getMessage = useErrorMessage();
-  const format = useFormatter();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -118,7 +118,7 @@ export function ApplyButton({
 
         <dl className="flex flex-col py-2 -mx-6 px-6 border-y">
           <SummaryRow label={t('details.salary')}>
-            <span className="font-medium tabular-nums">{format.number(post.salary, 'salary')}</span>
+            <span className="font-medium tabular-nums"><Salary value={post.salary} /></span>
           </SummaryRow>
           <SummaryRow label={t('details.type')}>
             <ul className="flex gap-1.5">

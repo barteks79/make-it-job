@@ -35,7 +35,8 @@ export async function updateOffer(
 
   const { data, error: validationError } = createOfferSchema({
     needsCompany: false,
-    languages: values?.languages
+    languages: values?.languages,
+    salaryLanguage: values?.salaryLanguage
   }).safeParse(values);
   if (validationError) return { error: { message: validationError.issues[0].message } };
 

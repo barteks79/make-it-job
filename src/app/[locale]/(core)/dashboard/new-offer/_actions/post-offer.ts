@@ -35,7 +35,8 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
     const ownedCompanies = await getOwnedCompanies(userId);
     const schema = createOfferSchema({
       needsCompany: ownedCompanies.length === 0,
-      languages: values?.languages
+      languages: values?.languages,
+      salaryLanguage: values?.salaryLanguage
     });
 
     const { data, error: validationError } = schema.safeParse(values);

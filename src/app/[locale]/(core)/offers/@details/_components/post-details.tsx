@@ -11,6 +11,7 @@ import {
 import { getViewer } from '@/lib/application/get-viewer';
 import { getPostById } from '@/lib/post/get-post-by-id';
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Salary } from '@/components/custom/salary';
 import { ExperienceLevel } from '../../_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../_components/job-card/job-tag-badge';
 import { OfferButton } from '../../_components/job-card/offer-button';
@@ -63,7 +64,7 @@ export async function PostDetails({ postId }: { postId: string }) {
 
       <dl className="flex flex-col py-2 -mx-5 px-5 border-y">
         <Property icon={DollarSignIcon} label={t('details.salary')}>
-          <span className="font-medium tabular-nums">{format.number(post.salary, 'salary')}</span>
+          <span className="font-medium tabular-nums"><Salary value={post.salary} /></span>
         </Property>
         <Property icon={HouseIcon} label={t('details.workType')}>
           <ul>

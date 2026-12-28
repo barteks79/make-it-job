@@ -8,7 +8,10 @@ import {
 } from 'react';
 
 import { useSearchParams } from 'next/navigation';
+import { useLocale } from 'next-intl';
+import { parseSalaryParam } from '@/lib/salary';
 
+// In the currency of the page, the address keeps US dollars per year
 type SalaryInputsContextType = {
 	salaryMin: number | undefined;
 	setSalaryMin: (value: number | undefined) => void;
@@ -36,21 +39,14 @@ export default function SalaryInputsProvider({
 	children
 }: PropsWithChildren) {
 	const searchParams = useSearchParams();
-
-	function getInitialValue(param: string) {
-		const value = searchParams.get(param);
-		if (!value) return undefined;
-
-		const parsed = parseInt(value, 10);
-		return isNaN(parsed) ? undefined : parsed;
-	}
+	const locale = useLocale();
 
 	const [salaryMin, setSalaryMin] = useState(
-		getInitialValue('salary-min')
+		parseSalaryParam(searchParams.get('salary-min'), locale)
 	);
 
 	const [salaryMax, setSalaryMax] = useState(
-		getInitialValue('salary-max')
+		parseSalaryParam(searchParams.get('salary-max'), locale)
 	);
 
 	return (

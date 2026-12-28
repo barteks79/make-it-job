@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { OptionLabel } from '@/components/custom/option-label';
 import { RelativeDate } from '@/components/custom/relative-date';
+import { Salary } from '@/components/custom/salary';
 import { SlidingTabsList } from '@/components/custom/sliding-tabs-list';
 import { Spotlight } from '@/components/custom/spotlight';
 
@@ -83,7 +84,6 @@ function SampleApplicationRow({
   position,
   delay
 }: SampleApplicationRowProps) {
-  const format = useFormatter();
   const t = useTranslations('Landing');
   const { position: jobPosition, company, salary, workType, daysAgo, status } = application;
 
@@ -117,7 +117,7 @@ function SampleApplicationRow({
         <OptionLabel group="workType" value={workType} />
       </Badge>
       <p className="hidden w-18 text-sm font-medium text-right tabular-nums sm:block">
-        {format.number(salary, 'salary')}
+        <Salary value={salary} />
       </p>
       {/* The status comes last, like the answer of a company */}
       <p

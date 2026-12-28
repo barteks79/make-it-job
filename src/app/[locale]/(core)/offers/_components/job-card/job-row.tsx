@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
+import { Salary } from '@/components/custom/salary';
 import { BookmarkButton } from './bookmark-button';
 import { DetailsButton } from './details-button';
 import { ExperienceLevel } from './experience-level';
@@ -10,7 +11,6 @@ import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
 import { OfferButton } from './offer-button';
 import { OFFER_ROW_GRID } from './offers-list-header';
 import { type OfferItemProps } from './offer-item';
-import { useFormatter } from 'next-intl';
 import { OfferLanguage } from './offer-language';
 
 const VISIBLE_TAGS = 2;
@@ -24,7 +24,6 @@ export function JobPostRow({
   isOwn,
   detailsClassName
 }: OfferItemProps) {
-  const format = useFormatter();
   const hiddenTags = post.tags.slice(VISIBLE_TAGS);
 
   return (
@@ -84,7 +83,7 @@ export function JobPostRow({
           ) : undefined}
         </ul>
 
-        <p className="text-sm font-medium text-right tabular-nums">{format.number(post.salary, 'salary')}</p>
+        <p className="text-sm font-medium text-right tabular-nums"><Salary value={post.salary} /></p>
       </div>
 
       <p className="hidden text-sm text-muted-foreground whitespace-nowrap @min-[59rem]:block">

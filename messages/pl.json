@@ -97,7 +97,7 @@
       "experienceLabel": "Doświadczenie",
       "workTypeLabel": "Tryb pracy",
       "jobTypeLabel": "Wymiar pracy",
-      "minSalaryLabel": "Roczna pensja",
+      "minSalaryLabel": "Miesięczna pensja",
       "matches": "{count, plural, one {pasująca oferta} few {pasujące oferty} other {pasujących ofert}}",
       "options": {
         "anyExperience": "na każdym poziomie",
@@ -120,10 +120,10 @@
     "salaries": {
       "empty": "Nie ma teraz otwartych ofert.",
       "from": "Od {amount, number, salary}",
-      "thousands": "{amount} tys. $",
+      "thousands": "{amount, number} tys. zł",
       "offer": "{position} w {company}, {salary, number, salary}",
       "title": "Każda oferta pokazuje pensję.",
-      "text": "Firma nie może dodać oferty bez kwoty. Oto otwarte teraz oferty, ułożone według rocznej pensji."
+      "text": "Firma nie może dodać oferty bez kwoty. Oto otwarte teraz oferty, ułożone według miesięcznej pensji."
     },
     "hero": {
       "beforeIt": "Praca w",
@@ -170,7 +170,7 @@
       "done": "Masz teraz plan {plan}",
       "upgrade": "Przejdź na {plan}",
       "switch": "Wróć do planu {plan}",
-      "price": "{price, number, salary} miesięcznie. Nowy limit działa od razu.",
+      "price": "{price, number, price} miesięcznie. Nowy limit działa od razu.",
       "keep": "Zostaw {plan}"
     }
   },
@@ -216,7 +216,7 @@
       "filters": {
         "frontend": "Frontend",
         "remote": "Zdalnie",
-        "salary": "90k $+"
+        "salary": "od 30 tys. zł"
       }
     },
     "hero": {
@@ -358,7 +358,7 @@
     "experienceRequired": "Wybierz poziom doświadczenia.",
     "jobTypeRequired": "Wybierz wymiar pracy.",
     "workTypeRequired": "Wybierz tryb pracy.",
-    "salaryRange": "Podaj roczną pensję od {limit, number, salary} do {maxLimit, number, salary}.",
+    "salaryRange": "Podaj miesięczną pensję od {limit, number, salary} do {maxLimit, number, salary}.",
     "descriptionRequired": "Opisz pracę w kilku zdaniach.",
     "tagRequired": "Dodaj co najmniej jedną technologię.",
     "tooManyTags": "Dodaj najwyżej {limit} technologii.",
@@ -427,7 +427,8 @@
     "conditions": {
       "title": "Warunki",
       "description": "Każda oferta musi pokazywać pensję.",
-      "salary": "Roczna pensja w dolarach",
+      "salary": "Miesięczna pensja w złotych",
+      "salaryPlaceholder": "25 000",
       "experience": "Doświadczenie",
       "jobType": "Wymiar pracy",
       "workType": "Tryb pracy",
@@ -466,7 +467,7 @@
       "title": "Podgląd dla kandydatów",
       "position": "Twoje stanowisko",
       "summary": "Tu pojawi się krótki opis.",
-      "salary": "Roczna pensja",
+      "salary": "Miesięczna pensja",
       "experience": "Doświadczenie",
       "location": "Lokalizacja",
       "about": "O pracy",
@@ -516,7 +517,7 @@
       "title": "Plan",
       "description": "Co obejmuje Twoje konto.",
       "cancel": "Zrezygnuj z planu",
-      "price": "{price, number, salary} miesięcznie",
+      "price": "{price, number, price} miesięcznie",
       "upgrade": "Przejdź na {plan}"
     },
     "jobPosts": {
@@ -544,7 +545,7 @@
       "title": "Zyskaj {count, plural, few {# ogłoszenia} other {# ogłoszeń}} co miesiąc",
       "beforeRunningOut": "Przejdź na {plan}, zanim się skończą.",
       "postToday": "Przejdź na {plan} i dodaj kolejną ofertę jeszcze dziś.",
-      "action": "Przejdź wyżej za {price, number, salary} miesięcznie",
+      "action": "Przejdź wyżej za {price, number, price} miesięcznie",
       "now": "Teraz {limit}",
       "next": "{plan} {limit} miesięcznie",
       "remaining": "W tym miesiącu {count, plural, one {zostało tylko # ogłoszenie} few {zostały tylko # ogłoszenia} other {zostało tylko # ogłoszeń}}.",
@@ -921,7 +922,7 @@
       "label": "Szczegóły oferty",
       "close": "Zamknij szczegóły oferty",
       "resize": "Zmień szerokość szczegółów oferty",
-      "salary": "Roczna pensja",
+      "salary": "Miesięczna pensja",
       "workType": "Tryb pracy",
       "jobType": "Wymiar pracy",
       "experience": "Doświadczenie",
@@ -956,7 +957,7 @@
       "maxSalary": "Maksymalna pensja",
       "max": "Do",
       "title": "Filtry",
-      "salary": "Roczna pensja (USD)",
+      "salary": "Miesięczna pensja (PLN)",
       "language": "Język oferty"
     },
     "search": {

@@ -1,8 +1,8 @@
-import { useFormatter } from 'next-intl';
 import type { CSSProperties } from 'react';
 import { CAROUSEL_OFFERS } from '@/config/pricing-story';
 
 import { CompanyMark } from '@/components/custom/company-mark';
+import { Salary } from '@/components/custom/salary';
 import { Spotlight } from '@/components/custom/spotlight';
 import { JobTypeBadge } from '@/app/[locale]/(core)/offers/_components/job-card/job-tag-badge';
 import { cn } from '@/lib/utils';
@@ -38,7 +38,6 @@ export function OfferCarousel() {
 // Has a real border instead of `shadow-raised`: browsers lose thin lines that lie on the very
 // edge of a card turned in 3D. The soft shadow reaches further out, so the border is not there
 function CarouselCard({ offer }: { offer: DemoOffer }) {
-  const format = useFormatter();
 
   return (
     <div className="relative isolate flex flex-col gap-4 p-3.5 md:p-5 border-[1.5px] border-foreground/15 rounded-2xl bg-card shadow-[0_2px_8px_var(--raised-shade)]">
@@ -50,7 +49,7 @@ function CarouselCard({ offer }: { offer: DemoOffer }) {
         <p className="text-[0.8125rem] md:text-base font-medium truncate">{offer.position}</p>
         <p className="text-sm text-muted-foreground truncate">{offer.company}</p>
         <p className="pt-2 text-sm font-medium tabular-nums">
-          {format.number(offer.salary, 'salary')}
+          <Salary value={offer.salary} />
         </p>
       </div>
 

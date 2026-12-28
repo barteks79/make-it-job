@@ -170,7 +170,7 @@
       "done": "You are on the {plan} plan now",
       "upgrade": "Upgrade to {plan}",
       "switch": "Switch to {plan}",
-      "price": "{price, number, salary} per month. Your new limit works right away.",
+      "price": "{price, number, price} per month. Your new limit works right away.",
       "keep": "Keep {plan}"
     }
   },
@@ -428,6 +428,7 @@
       "title": "Conditions",
       "description": "Every offer has to show its salary.",
       "salary": "Annual salary in US dollars",
+      "salaryPlaceholder": "85,000",
       "experience": "Experience",
       "jobType": "Job type",
       "workType": "Work type",
@@ -516,7 +517,7 @@
       "title": "Plan",
       "description": "What your account can use.",
       "cancel": "Cancel plan",
-      "price": "{price, number, salary} per month",
+      "price": "{price, number, price} per month",
       "upgrade": "Upgrade to {plan}"
     },
     "jobPosts": {
@@ -544,7 +545,7 @@
       "title": "Get {count, plural, one {# job post} other {# job posts}} every month",
       "beforeRunningOut": "Upgrade to {plan} before you run out.",
       "postToday": "Upgrade to {plan} and post your next offer today.",
-      "action": "Upgrade for {price, number, salary} a month",
+      "action": "Upgrade for {price, number, price} a month",
       "now": "Now {limit}",
       "next": "{plan} {limit} a month",
       "remaining": "Only {count, plural, one {# job post} other {# job posts}} left this month.",
