@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   useForm,
   useWatch,
@@ -39,6 +39,7 @@ import { TagsInput, addTag } from '@/components/custom/tags-input';
 import { FormSection, FormSections } from './form-section';
 import { PreviewLayout } from './preview-layout';
 import { OfferPreview } from './offer-preview';
+import { SalaryField } from './salary-field';
 import { CompanyField, type OfferCompany } from './company-field';
 import { LanguageField, LanguageTabs } from './offer-languages';
 
@@ -50,8 +51,6 @@ import {
   SUGGESTED_TAGS,
   WORK_TYPES
 } from '@/config/offer-form';
-import { EXAMPLE_SALARY } from '@/config/salary';
-import { parseSalary, toLocalSalary, toYearlyDollars } from '@/lib/salary';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
 import { useErrorMessage } from '@/hooks/use-error-message';
 import { OptionLabel, type OptionLabelProps } from '@/components/custom/option-label';
@@ -72,7 +71,6 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
   const t = useTranslations('OfferForm');
   const getMessage = useErrorMessage();
   const locale = useLocale();
-  const format = useFormatter();
   const [isPending, startTransition] = useTransition();
 
   // The only company is chosen from the start
@@ -81,7 +79,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
   const form = useForm<TOfferInput>({
     // `raw` keeps the values as they were typed, the server parses them again
     resolver: (values, context, options) => {
-      const schema = createOfferSchema(values.languages);
+      const schema = createOfferSchema(values.languages, values.salaryLanguage);
       const resolve = zodResolver(schema, undefined, { raw: true }) as Resolver<TOfferInput>;
       return resolve({ ...values, companyId: getCompanyId(values.companyId) }, context, options);
     },
@@ -91,6 +89,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
       texts: EMPTY_TEXTS,
       location: '',
       salary: '',
+      salaryLanguage: locale,
       tags: []
     }
   });
@@ -103,13 +102,6 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
   const [openedLanguage, setOpenedLanguage] = useState<AppLocale>(locale);
   const language = languages.includes(openedLanguage) ? openedLanguage : languages[0];
 
-  // The salary is typed once, the way the first language of the offer shows it
-  const [salaryLanguage, otherLanguage] = languages;
-  const yearlySalary = toYearlyDollars(
-    parseSalary(useWatch({ control, name: 'salary' })),
-    salaryLanguage
-  );
-
   const languageTabs =
     languages.length > 1 ? (
       <LanguageTabs
@@ -119,14 +111,6 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
         errors={formState.errors.texts}
       />
     ) : undefined;
-
-  // Another first language has another currency, the typed amount stays worth the same
-  function convertSalary(newLanguage: AppLocale) {
-    const salary = yearlySalary
-      ? String(toLocalSalary(yearlySalary, newLanguage))
-      : form.getValues('salary');
-    form.setValue('salary', salary, { shouldValidate: formState.isSubmitted });
-  }
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     // A technology can be typed in but not added yet
@@ -160,7 +144,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
             </FormSection>
 
             <FormSection title={t('language.title')} description={t('language.description')}>
-              <LanguageField control={control} onAdd={setOpenedLanguage} onFirstChange={convertSalary} />
+              <LanguageField control={control} onAdd={setOpenedLanguage} />
             </FormSection>
 
             <FormSection title={t('position.title')} description={t('position.description')}>
@@ -186,20 +170,12 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
             </FormSection>
 
             <FormSection title={t('conditions.title')} description={t('conditions.description')}>
+              {languageTabs}
               <div className="grid items-start gap-4 @md:grid-cols-2">
-                <TextField
+                <SalaryField
                   control={control}
-                  name="salary"
-                  label={t(`conditions.salary.${salaryLanguage}`)}
-                  description={
-                    otherLanguage && yearlySalary
-                      ? t(`conditions.otherSalary.${otherLanguage}`, {
-                          amount: toLocalSalary(yearlySalary, otherLanguage)
-                        })
-                      : undefined
-                  }
-                  inputMode="numeric"
-                  placeholder={format.number(toLocalSalary(EXAMPLE_SALARY, salaryLanguage))}
+                  language={language}
+                  otherLanguage={languages.find(value => value !== language)}
                 />
                 <SelectField
                   control={control}
@@ -303,7 +279,6 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
         control={control}
         company={companies.find(({ id }) => id === companyId)}
         language={language}
-        yearlySalary={yearlySalary}
       />
     </PreviewLayout>
   );
@@ -318,6 +293,8 @@ type FieldProps = {
     | 'tags'
     | `tags.${number}`
     | 'languages'
+    | 'salary'
+    | 'salaryLanguage'
     | `languages.${number}`
     | 'texts'
     | `texts.${AppLocale}`
