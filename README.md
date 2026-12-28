@@ -162,6 +162,8 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
     In `.env.production.local` set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct one, which is used by migrations.
   - Local development uses Postgres from Docker and files from the `dev` branch in Neon, so they never mix with the online version.
   - Both branches have two buckets: `avatars` (public, with company logos under `logos/`) and `resumes` (private).
+  - `npm run db:seed` also sends the logos of the sample companies from `src/db/seed/logos` to the storage.
+    Without the storage variables it skips them and the companies show the first letter of their name.
   - The sample offers have no owner who could answer. To try out the inbox, apply to a few of them and run `npm run db:seed:messages`,
     which adds a sample answer to every application without one. Use it only on the local database.
   - To try out managing offers with a single account, post an offer and run `npm run db:seed:applicants`, which adds
