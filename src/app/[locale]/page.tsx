@@ -17,7 +17,6 @@ import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
 import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
 import { SignalRibbon } from '@/components/custom/signal-ribbon';
 
-import { funnelDisplay } from '@/config/fonts';
 import { getLocale } from 'next-intl/server';
 
 export default function HomePage() {
@@ -26,7 +25,7 @@ export default function HomePage() {
   return (
     // The body does not scroll, so this element does
     <div
-      className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable} ${funnelDisplay.variable}`}
+      className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable}`}
     >
       <FloatingNavigation />
 

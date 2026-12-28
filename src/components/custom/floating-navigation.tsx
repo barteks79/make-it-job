@@ -6,6 +6,7 @@ import { authClient } from '@/lib/auth/client';
 import { Link, usePathname } from '@/i18n/navigation';
 
 import { Button } from '@/components/ui/button';
+import { Logo } from './logo';
 import MobileNav from './mobile-nav';
 import NavProfileDropdown from './nav-profile-dropdown';
 
@@ -31,8 +32,8 @@ export function FloatingNavigation() {
             <MobileNav />
           </div>
 
-          <Link href="/" className="font-flavors text-lg tracking-wider uppercase">
-            MakeITJob
+          <Link href="/" className="rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <Logo />
           </Link>
         </div>
 

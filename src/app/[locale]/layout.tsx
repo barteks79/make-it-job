@@ -5,19 +5,13 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { ThemeProvider } from '@/store/theme-provider';
 import { env } from '@/env';
+import { funnelDisplay } from '@/config/fonts';
 import { APP_NAME, OPEN_GRAPH_LOCALES } from '@/config/metadata';
 import { routing } from '@/i18n/routing';
 
 import { GeistSans } from 'geist/font/sans';
-import { Flavors } from 'next/font/google';
 
 import '../globals.css';
-
-const flavors = Flavors({
-  weight: '400',
-  variable: '--font-flavors',
-  subsets: ['latin']
-});
 
 export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
@@ -43,7 +37,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang={await getLocale()}
-      className={`${GeistSans.variable} ${flavors.variable}`}
+      className={`${GeistSans.variable} ${funnelDisplay.variable}`}
       suppressHydrationWarning
     >
       <body className={`flex flex-col h-svh antialiased overflow-hidden ${GeistSans.className}`}>

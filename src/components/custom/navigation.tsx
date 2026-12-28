@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 
+import { Logo } from './logo';
 import MainNavigation from './main-navigation';
 import NavProfileDropdown from './nav-profile-dropdown';
 import MobileNav from './mobile-nav';
@@ -23,8 +24,8 @@ export default function Navigation() {
           <MobileNav />
         </div>
 
-        <Link href="/" className="font-flavors text-lg tracking-wider uppercase text-foreground">
-          MakeITJob
+        <Link href="/" className="rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          <Logo />
         </Link>
 
         <MainNavigation />

@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
 
-import { funnelDisplay } from '@/config/fonts';
 import { PLANS } from '@/config/pricing';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
@@ -27,9 +26,7 @@ export default function PricingPage() {
 
   return (
     // The body does not scroll, so this element does
-    <div
-      className={`flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth pointer-coarse:snap-y pointer-coarse:snap-proximity ${funnelDisplay.variable}`}
-    >
+    <div className="flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth pointer-coarse:snap-y pointer-coarse:snap-proximity">
       <FloatingNavigation />
 
       <main>
