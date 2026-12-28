@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/custom/reveal';
 import { AccountButton } from './account-button';
-import { SignalRibbon } from './signal-ribbon';
+import { SignalRibbon } from '@/components/custom/signal-ribbon';
 
 export function ClosingSection() {
   const t = useTranslations('Landing');

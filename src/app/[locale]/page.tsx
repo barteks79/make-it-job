@@ -15,7 +15,7 @@ import { CompaniesSection } from './_components/companies-section';
 import { HeroHeading } from './_components/hero-heading';
 import { JobFinder, JobFinderSkeleton } from './_components/job-finder';
 import { SalaryScale, SalaryScaleSkeleton } from './_components/salary-scale';
-import { SignalRibbon } from './_components/signal-ribbon';
+import { SignalRibbon } from '@/components/custom/signal-ribbon';
 
 import { funnelDisplay } from '@/config/fonts';
 import { getLocale } from 'next-intl/server';
