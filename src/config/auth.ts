@@ -11,6 +11,9 @@ export const EMAIL_LINK_LIFETIME = 24 * 60 * 60; // a day
 export const EMAIL_LIMIT = { max: 5, window: 60 * 60 } as const; // in seconds
 export const EMAIL_LIMIT_CODE = 'EMAIL_LIMIT_REACHED';
 
+// The new address in an email change belongs to another account
+export const EMAIL_TAKEN_CODE = 'EMAIL_TAKEN';
+
 // Pages opened by the links, after Better Auth checks them. It adds ?token= or ?error=.
 // Whoever asks for an email passes one of them with the language of the page (addLocale)
 export const AUTH_LINK_PAGES = {

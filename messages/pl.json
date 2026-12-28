@@ -1056,7 +1056,7 @@
       "pending": "Wysyłamy...",
       "error": "Adresu nie zmieniono",
       "approveTitle": "Sprawdź skrzynkę",
-      "approveText": "Otwórz link wysłany na {email}. Jeśli nie dotrze, nowy adres może już należeć do innego konta.",
+      "approveText": "Otwórz link wysłany na {email}. Jeśli nie dotrze w kilka minut, zajrzyj do spamu.",
       "done": "Adres zmieniony",
       "doneText": "Na {email} wysłaliśmy link do potwierdzenia."
     }

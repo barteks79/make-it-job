@@ -34,7 +34,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Spinner } from '@/components/ui/spinner';
 import { AlertCircleIcon } from 'lucide-react';
 
-import { AUTH_LINK_PAGES, EMAIL_LIMIT_CODE } from '@/config/auth';
+import { AUTH_LINK_PAGES, EMAIL_LIMIT_CODE, EMAIL_TAKEN_CODE } from '@/config/auth';
 import { addLocale } from '@/i18n/locale-path';
 import { createChangeEmailSchema, type TChangeEmail } from '@/types/change-email-schema';
 import { errorMessage } from '@/lib/error-message';
@@ -64,6 +64,11 @@ export function ChangeEmailDialog({ email, isVerified, children }: ChangeEmailDi
       )
     });
 
+    if (error?.code === EMAIL_TAKEN_CODE) {
+      form.setError('newEmail', { message: errorMessage('emailInUse') });
+      return;
+    }
+
     if (error) {
       form.setError('root', { message: getErrorText(error) });
       return;
@@ -79,18 +84,11 @@ export function ChangeEmailDialog({ email, isVerified, children }: ChangeEmailDi
       return;
     }
 
-    // Better Auth doesn't say when the address belongs to another account, it just stays the same
-    const { data } = await authClient.getSession({ query: { disableCookieCache: true } });
-    if (data?.user.email !== newEmail.toLowerCase()) {
-      form.setError('newEmail', { message: errorMessage('emailInUse') });
-      return;
-    }
-
     handleOpenChange(false);
     toast.success(t('changeEmail.done'), {
       description: t('changeEmail.doneText', { email: newEmail })
     });
-    void refetch();
+    void refetch({ query: { disableCookieCache: true } });
     router.refresh();
   };
 

@@ -1,6 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
+import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import { verifyJWT } from 'better-auth/crypto';
 import { revalidateTag } from 'next/cache';
 import { after } from 'next/server';
@@ -13,7 +13,12 @@ import { isEmailLimitReached } from '@/lib/email/email-limit';
 import { createEmailLimitError, sendAuthEmail } from '@/lib/email/send-auth-email';
 import { deleteUserFiles } from '@/lib/storage';
 import { users, accounts, verifications, sessions } from '@/db/schema';
-import { EMAIL_LINK_LIFETIME, PASSWORD_LENGTH, RESET_LINK_LIFETIME } from '@/config/auth';
+import {
+  EMAIL_LINK_LIFETIME,
+  EMAIL_TAKEN_CODE,
+  PASSWORD_LENGTH,
+  RESET_LINK_LIFETIME
+} from '@/config/auth';
 
 // Google and GitHub pictures, the same hosts as in next.config.ts. Anything else is not saved
 const providerImageSchema = z
@@ -146,7 +151,8 @@ export const auth = betterAuth({
     }
   },
   hooks: {
-    // Better Auth sends these emails after the response, too late to tell the user about the limit
+    // Better Auth answers with a success also when it sends nothing, because the address is taken
+    // or the limit is reached. The user would wait for an email that never comes
     before: createAuthMiddleware(async ctx => {
       if (ctx.path !== '/change-email') return;
 
@@ -155,6 +161,15 @@ export const auth = betterAuth({
       if (!session || !newEmail) return; // refused by the endpoint
 
       const { id, email, emailVerified } = session.user;
+      const isSameEmail = newEmail.toLowerCase() === email;
+      if (!isSameEmail && (await ctx.context.internalAdapter.findUserByEmail(newEmail))) {
+        // Signing up tells the same, so this reveals nothing new
+        throw new APIError('UNPROCESSABLE_ENTITY', {
+          code: EMAIL_TAKEN_CODE,
+          message: 'This email belongs to another account.'
+        });
+      }
+
       const isLimitReached = await isEmailLimitReached(
         emailVerified
           ? { group: 'change', userId: id, address: email }
