@@ -13,6 +13,7 @@ import { PencilIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
+import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
 import { ActivityPanel, ActivityPanelSkeleton } from '../_components/activity-panel';
 import { OfferMenu } from '../_components/offer-menu';
@@ -103,19 +104,27 @@ async function Offer({ params, searchParams }: OfferPageProps) {
 function OfferHeader({ offer }: { offer: OwnedOffer }) {
   const t = useTranslations('MyOffers');
   const format = useFormatter();
-  const { post, companyName } = offer;
+  const { post, companyName, companyLogo } = offer;
 
   return (
     <header className="flex flex-wrap justify-between items-end gap-4">
-      <div className="flex flex-col gap-1 min-w-0">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-3xl font-bold tracking-tight wrap-anywhere">{post.position}</h1>
-          <OfferState isClosed={Boolean(post.closedAt)} />
+      <div className="flex items-center gap-4 min-w-0">
+        <CompanyMark
+          name={companyName}
+          logo={companyLogo}
+          className="size-12 md:size-16 text-lg md:text-2xl rounded-xl"
+        />
+
+        <div className="flex flex-col gap-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="text-3xl font-bold tracking-tight wrap-anywhere">{post.position}</h1>
+            <OfferState isClosed={Boolean(post.closedAt)} />
+          </div>
+          <p className="text-muted-foreground">
+            {companyName} · {format.number(post.salary, 'salary')} · {t('posted')}{' '}
+            <RelativeDate date={post.createdAt} />
+          </p>
         </div>
-        <p className="text-muted-foreground">
-          {companyName} · {format.number(post.salary, 'salary')} · {t('posted')}{' '}
-          <RelativeDate date={post.createdAt} />
-        </p>
       </div>
 
       <div className="flex items-center gap-2">
@@ -139,9 +148,12 @@ function OfferHeader({ offer }: { offer: OwnedOffer }) {
 function OfferSkeleton() {
   return (
     <>
-      <div className="flex flex-col gap-2.5 pt-1.5">
-        <Skeleton className="w-72 max-w-full h-8" />
-        <Skeleton className="w-60 max-w-full h-4.5" />
+      <div className="flex items-center gap-4">
+        <Skeleton className="size-12 md:size-16 shrink-0 rounded-xl" />
+        <div className="flex flex-col flex-1 gap-2.5">
+          <Skeleton className="w-72 max-w-full h-8" />
+          <Skeleton className="w-60 max-w-full h-4.5" />
+        </div>
       </div>
       <ActivityPanelSkeleton />
       <Skeleton className="h-80 rounded-xl" />
