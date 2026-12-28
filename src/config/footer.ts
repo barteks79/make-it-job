@@ -47,8 +47,8 @@ export const FOOTER_SECTIONS: Readonly<FooterSection[]> = [
 ];
 
 export const LEGAL_LINKS: Readonly<FooterLinkT[]> = [
-  { id: 'privacy' },
+  { id: 'privacy', href: '/privacy' },
   { id: 'terms' },
-  { id: 'cookies' },
+  { id: 'cookies', href: '/privacy#cookies' },
   { id: 'security' }
 ];

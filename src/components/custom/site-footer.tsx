@@ -9,7 +9,7 @@ import { UnfinishedLink } from './unfinished-link';
 
 import { FOOTER_SECTIONS, LEGAL_LINKS, type FooterLinkT } from '@/config/footer';
 
-// Closes the landing and the pricing page
+// Closes the pages outside of the app itself, such as the landing
 export function SiteFooter() {
   const t = useTranslations('Footer');
 

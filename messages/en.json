@@ -307,7 +307,8 @@
       "switch": "Sign in",
       "showcaseTitle": "One profile for every application",
       "showcaseText": "Fill it in once, then follow every answer in one place.",
-      "passwordPlaceholder": "At least {min} characters"
+      "passwordPlaceholder": "At least {min} characters",
+      "privacy": "See <link>how we use your data</link>."
     },
     "continueWith": "Continue with {provider}",
     "resetPassword": {
@@ -1181,6 +1182,154 @@
       "previous": "Previous",
       "next": "Next",
       "position": "Page {page} of {pageCount}"
+    }
+  },
+  "Privacy": {
+    "title": "Privacy and cookies",
+    "text": "What data MakeITJob collects, why, who can see it and what it saves in your browser.",
+    "updated": "Last changed: {date}",
+    "contents": "Contents",
+    "demo": "MakeITJob is a portfolio project, not a real business. Accounts and uploaded files are really saved though, so don’t enter data you care about.",
+    "sections": {
+      "controller": "Who is responsible",
+      "data": "What we collect and why",
+      "access": "Who can see your data",
+      "retention": "How long we keep it",
+      "cookies": "Cookies",
+      "rights": "Your rights"
+    },
+    "controller": {
+      "text": "The data controller is {name}, the author of the project.",
+      "contactEmail": "To ask about your data, write to <link>{email}</link>.",
+      "contactProfile": "To ask about your data, get in touch through the <link>GitHub profile</link>."
+    },
+    "data": {
+      "account": {
+        "title": "Account",
+        "text": "Your email address, username, a hash of your password that can’t be read back, and the plan you chose. The account can’t work without them."
+      },
+      "social": {
+        "title": "Signing in with Google or GitHub",
+        "text": "Your name or username, email address, profile picture, account identifier and sign-in tokens, passed to us by the service you choose. They let you sign in without a password."
+      },
+      "profile": {
+        "title": "Profile and resume",
+        "text": "First and last name, bio, skills, picture and resume file. You add them only if you want to, so that companies know who is applying."
+      },
+      "applications": {
+        "title": "Applications and messages",
+        "text": "The jobs you apply for, the status of each application, saved offers and conversations with companies, including when a message was read."
+      },
+      "companies": {
+        "title": "Companies and offers",
+        "text": "The name and logo of your company and the text of your offers, if you post any."
+      },
+      "views": {
+        "title": "Offer views",
+        "text": "Companies see how many times their offer was opened, but not who opened it. If you have an account, we save a code made from the account and the offer, so that you aren’t counted twice on the same day. Without signing in only the counter goes up."
+      },
+      "security": {
+        "title": "Security",
+        "text": "Your IP address, browser and system when you sign in, and the IP address of attempts to sign in or create an account. This is how we protect accounts from password guessing."
+      }
+    },
+    "basis": "We process account, profile, application and company data to provide the service you ask for (Article 6(1)(b) GDPR). Views and security rely on legitimate interests: statistics for companies and protecting accounts (Article 6(1)(f) GDPR). We show no ads, sell no data and make no automated decisions.",
+    "access": {
+      "companies": {
+        "title": "Companies you apply to",
+        "text": "They see your profile, picture, resume and messages. We don’t show them your email address, unless your resume contains it."
+      },
+      "everyone": {
+        "title": "Everyone",
+        "text": "Offers, company names and logos are public. Anyone with a direct link can open your profile picture. Your resume is private."
+      },
+      "neon": {
+        "title": "Neon",
+        "text": "Stores the database and files on servers in Frankfurt. <link>Privacy notice of Databricks, the owner of Neon</link>"
+      },
+      "google": {
+        "title": "Google",
+        "text": "We use Gmail to send emails with links, for example to reset a password. Google also handles signing in, if you choose it. <link>Google’s privacy policy</link>"
+      },
+      "github": {
+        "title": "GitHub",
+        "text": "Handles signing in, if you choose it. <link>GitHub’s privacy policy</link>"
+      }
+    },
+    "transfer": "Neon, Google and GitHub are US companies, so some data may leave the European Economic Area. Their policies describe the rules and safeguards.",
+    "retention": {
+      "account": {
+        "title": "Account and everything in it",
+        "text": "Until you delete the account in <link>settings</link>. Your profile, picture, resume, applications, messages and your companies with their offers disappear right away."
+      },
+      "session": {
+        "title": "Signing in",
+        "text": "A session ends after 7 days without a visit. We delete the record with the IP address when you sign out, or with the account at the latest."
+      },
+      "files": {
+        "title": "Picture and resume",
+        "text": "Until you remove them or replace them with a new file."
+      },
+      "views": {
+        "title": "Offer views",
+        "text": "As long as the offer exists. After you delete your account only the counter stays, and it can’t be linked to you any more."
+      },
+      "emails": {
+        "title": "Emails",
+        "text": "We remember the address we sent a link to for a day, to limit the number of messages. The record is deleted the next time an email is sent after that. A copy of the email stays in the mailbox it was sent from."
+      },
+      "limits": {
+        "title": "Attempt limits",
+        "text": "An IP address with its number of attempts stops counting after a short time, and old records are deleted automatically."
+      }
+    },
+    "cookies": {
+      "text": "We save only what signing in needs or what remembers your choice. There are no ads, third-party analytics or tracking, so we don’t ask for consent in a banner.",
+      "caption": "What MakeITJob saves in the browser",
+      "name": "Name",
+      "purpose": "Purpose",
+      "lifetime": "Kept for",
+      "kinds": {
+        "cookie": "cookie",
+        "local": "browser storage",
+        "session": "tab storage"
+      },
+      "items": {
+        "session": {
+          "purpose": "Keeps you signed in.",
+          "lifetime": "7 days, extended while you use the app"
+        },
+        "sessionCache": {
+          "purpose": "A copy of the session data that makes pages load faster.",
+          "lifetime": "5 minutes"
+        },
+        "state": {
+          "purpose": "Protects signing in with Google or GitHub from someone pretending to be you.",
+          "lifetime": "5 minutes"
+        },
+        "language": {
+          "purpose": "Remembers the language, if it differs from your browser’s.",
+          "lifetime": "A year"
+        },
+        "offersView": {
+          "purpose": "Remembers whether you view offers as a table or cards.",
+          "lifetime": "A year"
+        },
+        "theme": {
+          "purpose": "Remembers the light or dark theme.",
+          "lifetime": "Until you clear browser data"
+        },
+        "emailReminder": {
+          "purpose": "Remembers that you hid the reminder to confirm your email.",
+          "lifetime": "Until you close the tab"
+        }
+      },
+      "control": "You can delete or block them in your browser settings. Signing in doesn’t work without the session cookies, and the rest goes back to defaults. On an encrypted connection the names starting with “better-auth” have “__Secure-” in front."
+    },
+    "rights": {
+      "text": "You can ask for access to your data, a copy of it, a correction, deletion, restriction of processing or transfer, and object to processing based on legitimate interests.",
+      "self": "You can do most of it yourself: correct your data in your <profile>profile</profile> and delete the account in <settings>settings</settings>.",
+      "complaint": "If you think something is wrong, you can complain to the <link>Polish data protection authority (UODO)</link>."
     }
   },
   "Footer": {

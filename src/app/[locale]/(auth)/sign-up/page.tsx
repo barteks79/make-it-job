@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { AuthScreen } from '../_components/auth-screen';
 import { AuthShowcase } from '../_components/auth-showcase';
 import { ContinueWithSeparator } from '../_components/continue-with-separator';
@@ -26,6 +27,18 @@ export default function SignUpPage() {
           <SocialButtons />
           <ContinueWithSeparator />
           <SignUpForm />
+          <p className="text-sm text-muted-foreground">
+            {t.rich('signUp.privacy', {
+              link: chunks => (
+                <Link
+                  href="/privacy"
+                  className="rounded-sm underline underline-offset-4 decoration-input hover:text-foreground hover:decoration-foreground"
+                >
+                  {chunks}
+                </Link>
+              )
+            })}
+          </p>
         </div>
       </AuthScreen>
 
