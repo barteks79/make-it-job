@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 
+import { MessageAllowance } from '../../../inbox/_components/message-allowance';
 import { MESSAGE_TEMPLATES, type MessageTemplate } from '@/config/hiring';
 import { firstMessageSchema, type TFirstMessage } from '@/types/first-message-schema';
 import { errorMessage } from '@/lib/error-message';
@@ -128,6 +129,8 @@ export function FirstMessageForm({
             </FormItem>
           )}
         />
+
+        <MessageAllowance used={0} recipient={candidateName} />
 
         <div className="flex justify-between items-center gap-4">
           {errors.root ? (

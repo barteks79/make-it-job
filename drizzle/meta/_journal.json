@@ -50,6 +50,13 @@
       "when": 1798464161849,
       "tag": "0006_separate_salaries",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798479042619,
+      "tag": "0007_rate_limit",
+      "breakpoints": true
     }
   ]
 }

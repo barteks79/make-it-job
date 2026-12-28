@@ -7,6 +7,7 @@ import { refresh } from 'next/cache';
 
 import { createCandidateMessage } from '@/lib/inbox/create-candidate-message';
 import { getConversation } from '@/lib/inbox/get-conversation';
+import { MAX_UNANSWERED_MESSAGES } from '@/config/inbox';
 import { replySchema, type TReply } from '@/types/reply-schema';
 import { errorMessage } from '@/lib/error-message';
 
@@ -24,7 +25,8 @@ export async function sendReply(
     const conversation = await getConversation({ conversationId, userId: session.user.id });
     if (!conversation) return { error: errorMessage('conversationMissing') };
 
-    await createCandidateMessage({ conversationId, body: data.body });
+    const { error } = await createCandidateMessage({ conversationId, body: data.body });
+    if (error) return { error: errorMessage('noAnswerYet', MAX_UNANSWERED_MESSAGES) };
   } catch (error) {
     console.error('Saving a reply failed', error);
     return { error: errorMessage('messageNotSent') };

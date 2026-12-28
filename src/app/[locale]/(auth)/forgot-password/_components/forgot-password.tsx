@@ -22,7 +22,7 @@ import { SubmitButton } from '../../_components/submit-button';
 import { AUTH_LINK_PAGES } from '@/config/auth';
 import { addLocale } from '@/i18n/locale-path';
 import { forgotPasswordSchema, type TForgotPassword } from '@/types/forgot-password-schema';
-import type { ErrorKey } from '@/lib/error-message';
+import { getEmailErrorKey } from '@/lib/email-error';
 
 export function ForgotPassword() {
   const t = useTranslations('Auth');
@@ -80,7 +80,7 @@ function ForgotPasswordForm({ onSent }: { onSent: (email: string) => void }) {
     });
     if (!error) return onSent(email);
 
-    form.setError('root', { message: getErrorKey(error) });
+    form.setError('root', { message: getEmailErrorKey(error) });
   };
 
   return (
@@ -110,9 +110,4 @@ function ForgotPasswordForm({ onSent }: { onSent: (email: string) => void }) {
       </form>
     </Form>
   );
-}
-
-function getErrorKey({ code, status }: { code?: string; status: number }): ErrorKey {
-  if (code === 'RESET_PASSWORD_DISABLED') return 'emailsOff'; // no Gmail account in env
-  return status === 429 ? 'tooManyAttempts' : 'unknownAuth';
 }

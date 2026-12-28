@@ -11,6 +11,11 @@ export const EMAIL_LINK_LIFETIME = 24 * 60 * 60; // a day
 export const EMAIL_LIMIT = { max: 5, window: 60 * 60 } as const; // in seconds
 export const EMAIL_LIMIT_CODE = 'EMAIL_LIMIT_REACHED';
 
+// Emails of the whole app within 24 hours. Gmail stops at about 500. Links sent after signing up
+// have a lower limit, so that a bot creating accounts can't block resetting a password
+export const DAILY_EMAIL_LIMIT = { total: 400, verifyEmail: 250 } as const;
+export const DAILY_EMAIL_LIMIT_CODE = 'DAILY_EMAIL_LIMIT_REACHED';
+
 // The new address in an email change belongs to another account
 export const EMAIL_TAKEN_CODE = 'EMAIL_TAKEN';
 

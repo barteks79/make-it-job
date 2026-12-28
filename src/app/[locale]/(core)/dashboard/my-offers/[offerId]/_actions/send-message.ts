@@ -7,6 +7,7 @@ import { refresh } from 'next/cache';
 
 import { createCompanyMessage } from '@/lib/hiring/create-company-message';
 import { getApplicant } from '@/lib/hiring/get-applicant';
+import { MAX_UNANSWERED_MESSAGES } from '@/config/inbox';
 import { firstMessageSchema, type TFirstMessage } from '@/types/first-message-schema';
 import { replySchema, type TReply } from '@/types/reply-schema';
 import { errorMessage } from '@/lib/error-message';
@@ -41,7 +42,8 @@ async function saveMessage(
     const applicant = await getApplicant({ applicationId, userId: session.user.id });
     if (!applicant) return { error: errorMessage('applicationMissing') };
 
-    await createCompanyMessage({ applicationId, ...message });
+    const { error } = await createCompanyMessage({ applicationId, ...message });
+    if (error) return { error: errorMessage('noAnswerYet', MAX_UNANSWERED_MESSAGES) };
   } catch (error) {
     console.error('Saving a message to a candidate failed', error);
     return { error: errorMessage('messageNotSent') };

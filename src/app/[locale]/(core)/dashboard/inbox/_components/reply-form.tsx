@@ -11,16 +11,20 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 
+import { MessageAllowance } from './message-allowance';
+
+import { MAX_UNANSWERED_MESSAGES } from '@/config/inbox';
 import { replySchema, type TReply } from '@/types/reply-schema';
 import { errorMessage } from '@/lib/error-message';
 import { useErrorMessage } from '@/hooks/use-error-message';
 
 type ReplyFormProps = {
   recipient: string;
+  unansweredCount: number; // messages in a row of the person who writes
   sendReply: (values: TReply) => Promise<{ error?: string }>;
 };
 
-export function ReplyForm({ recipient, sendReply }: ReplyFormProps) {
+export function ReplyForm({ recipient, unansweredCount, sendReply }: ReplyFormProps) {
   const t = useTranslations('Inbox');
   const getMessage = useErrorMessage();
   const form = useForm<TReply>({
@@ -52,6 +56,13 @@ export function ReplyForm({ recipient, sendReply }: ReplyFormProps) {
     event.currentTarget.form?.requestSubmit();
   }
 
+  if (unansweredCount >= MAX_UNANSWERED_MESSAGES)
+    return (
+      <div className="shrink-0 px-3 @2xl:px-6 py-4 border-t">
+        <MessageAllowance used={unansweredCount} recipient={recipient} />
+      </div>
+    );
+
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
@@ -68,12 +79,14 @@ export function ReplyForm({ recipient, sendReply }: ReplyFormProps) {
         className="min-h-20 max-h-52 resize-none scrollbar-thin"
       />
 
-      <div className="flex justify-end items-center gap-3">
-        {error ? (
-          <p id="reply-error" role="alert" className="flex-1 text-sm text-destructive">
-            {getMessage(error)}
-          </p>
-        ) : undefined}
+      {error ? (
+        <p id="reply-error" role="alert" className="text-sm text-destructive">
+          {getMessage(error)}
+        </p>
+      ) : undefined}
+
+      <div className="flex items-center gap-3">
+        <MessageAllowance used={unansweredCount} recipient={recipient} className="flex-1" />
 
         <Button type="submit" size="sm" disabled={isSubmitting} className="cursor-pointer">
           {isSubmitting ? <Spinner /> : <SendHorizontalIcon className="size-3.5" />}

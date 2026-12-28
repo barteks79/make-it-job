@@ -170,7 +170,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
   - `npm run db:seed` also sends the logos of the sample companies from `src/db/seed/logos` to the storage.
     Without the storage variables it skips them and the companies show the first letter of their name.
   - Emails go through Gmail, which allows about 500 a day. Without the `GMAIL_*` variables `npm run dev` prints them in the terminal,
-    so their links still work, and `npm start` hides everything that needs an email.
+    so their links still work, and `npm start` hides everything that needs an email. The app stops at 400 a day (`DAILY_EMAIL_LIMIT`).
   - The sample offers have no owner who could answer. To try out the inbox, apply to a few of them and run `npm run db:seed:messages`,
     which adds a sample answer to every application without one. Use it only on the local database.
   - To try out managing offers with a single account, post an offer and run `npm run db:seed:applicants`, which adds
