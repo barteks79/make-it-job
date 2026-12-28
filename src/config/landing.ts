@@ -53,10 +53,11 @@ export type FinderField = keyof typeof FINDER_OPTIONS;
 
 export const APPLYING_FEATURES = ['save', 'apply', 'answer'] as const; // keys of the translations
 
-// Examples shown in the illustrations, not real people or offers
+// Examples shown in the illustrations. The companies exist, but the offers and people are made up
 export type SampleApplication = {
   position: string;
   company: string;
+  logo: string; // file in /public
   salary: number;
   workType: WorkType;
   daysAgo: number;
@@ -66,7 +67,8 @@ export type SampleApplication = {
 export const SAMPLE_APPLICATIONS: Readonly<SampleApplication[]> = [
   {
     position: 'Backend Developer',
-    company: 'Northbeam',
+    company: 'Google',
+    logo: '/images/companies/google.webp',
     salary: 96_000,
     workType: 'Remote',
     daysAgo: 0,
@@ -74,7 +76,8 @@ export const SAMPLE_APPLICATIONS: Readonly<SampleApplication[]> = [
   },
   {
     position: 'Frontend Developer',
-    company: 'Lumen Labs',
+    company: 'Netflix',
+    logo: '/images/companies/netflix.webp',
     salary: 88_000,
     workType: 'Hybrid',
     daysAgo: 3,
@@ -82,7 +85,8 @@ export const SAMPLE_APPLICATIONS: Readonly<SampleApplication[]> = [
   },
   {
     position: 'DevOps Engineer',
-    company: 'Harbor Cloud',
+    company: 'Amazon',
+    logo: '/images/companies/amazon.webp',
     salary: 112_000,
     workType: 'Remote',
     daysAgo: 5,
@@ -90,7 +94,8 @@ export const SAMPLE_APPLICATIONS: Readonly<SampleApplication[]> = [
   },
   {
     position: 'Software Engineer',
-    company: 'Kitebyte',
+    company: 'Uber',
+    logo: '/images/companies/uber.webp',
     salary: 104_000,
     workType: 'On-site',
     daysAgo: 7,

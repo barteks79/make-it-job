@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { CompanyMark } from '@/components/custom/company-mark';
+import { CompanyLogo } from '@/components/custom/company-mark';
 import { OptionLabel } from '@/components/custom/option-label';
 import { RelativeDate } from '@/components/custom/relative-date';
 import { Salary } from '@/components/custom/salary';
@@ -85,7 +85,7 @@ function SampleApplicationRow({
   delay
 }: SampleApplicationRowProps) {
   const t = useTranslations('Landing');
-  const { position: jobPosition, company, salary, workType, daysAgo, status } = application;
+  const { position: jobPosition, company, logo, salary, workType, daysAgo, status } = application;
 
   return (
     <li
@@ -101,7 +101,7 @@ function SampleApplicationRow({
         } as React.CSSProperties
       }
     >
-      <CompanyMark name={company} className="size-10" />
+      <CompanyLogo src={logo} className="size-10" />
 
       <div className="flex flex-col flex-1 min-w-0">
         <p className="font-medium truncate">{jobPosition}</p>
