@@ -1,5 +1,8 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getPostById } from '@/lib/post/get-post-by-id';
 import { getPostsPage, type PostsPage } from '@/lib/post/get-posts';
 import { getOffersView } from '@/lib/offers-view/get-offers-view';
 import { getAppliedFilters, getPageNumber, type FilterSearchParams } from '@/lib/filter';
@@ -8,8 +11,22 @@ import { OffersCollectionSkeleton } from './_components/job-card/offers-collecti
 import { PostsContainer } from './_components/job-card/posts-container';
 import { PostsSummary } from './_components/job-card/posts-summary';
 import { SummaryBarSkeleton } from './_components/job-card/summary-bar';
+import { localizePost } from '@/lib/post/localize-post';
 
-export default function JobPosts({ searchParams }: { searchParams: FilterSearchParams }) {
+type JobPostsProps = { searchParams: FilterSearchParams };
+
+// A link to a chosen offer is named after it, so its preview shows what the offer is about
+export async function generateMetadata({ searchParams }: JobPostsProps): Promise<Metadata> {
+  const t = await getTranslations('Metadata');
+  const { job: postId } = await searchParams;
+  const savedJob = typeof postId === 'string' ? await getPostById(postId) : undefined;
+  if (!savedJob) return { title: t('offers.title'), description: t('offers.description') };
+
+  const { position, description } = localizePost(savedJob.post, await getLocale());
+  return { title: `${position} – ${savedJob.company.name}`, description };
+}
+
+export default function JobPosts({ searchParams }: JobPostsProps) {
   const t = useTranslations('Offers');
   // Not awaited here, so the page shell can be prerendered
   const postsPromise = loadPosts(searchParams);

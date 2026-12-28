@@ -13,12 +13,18 @@ import { OfferForm } from '../../../_components/offer-form';
 import { OfferFormSkeleton } from '../../../_components/offer-form-skeleton';
 import { OfferNotFound } from '../../_components/offer-not-found';
 import { EMPTY_TEXTS } from '@/config/offer-form';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { updateOffer } from './_actions/update-offer';
 import type { OwnedOffer } from '@/lib/hiring/get-owned-offers';
 import type { JobPost, PostTranslation } from '@/db/schema';
 import type { TOfferInput, TOfferTextsInput } from '@/types/offer-schema';
 
 type EditOfferProps = { params: Promise<{ offerId: string }> };
+
+export const generateMetadata = createPageMetadata({
+  title: 'OfferForm.edit.title',
+  description: 'OfferForm.edit.text'
+});
 
 export default function EditOfferPage({ params }: EditOfferProps) {
   const t = useTranslations('OfferForm');

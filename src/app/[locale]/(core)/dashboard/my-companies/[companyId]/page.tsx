@@ -9,12 +9,18 @@ import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { CompanyForm } from '../../_components/company-form';
 import { CompanyFormSkeleton } from '../../_components/company-form-skeleton';
 import { CompanyNotFound } from '../_components/company-not-found';
 import { saveCompany } from '../_actions/save-company';
 
 type EditCompanyProps = { params: Promise<{ companyId: string }> };
+
+export const generateMetadata = createPageMetadata({
+  title: 'MyCompanies.edit.title',
+  description: 'MyCompanies.edit.text'
+});
 
 export default function EditCompanyPage({ params }: EditCompanyProps) {
   const t = useTranslations('MyCompanies');

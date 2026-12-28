@@ -8,8 +8,14 @@ import { DeleteAccount } from './_components/delete-account';
 import { AccountSectionsSkeleton, DeleteAccountSkeleton } from './_components/skeletons';
 import { ThemePicker } from './_components/theme-picker';
 import { LanguageSwitch } from '@/components/custom/language-switch';
+import { createPageMetadata } from '@/lib/page-metadata';
 
 type SettingsPageProps = { searchParams: Promise<{ error?: string | string[] }> };
+
+export const generateMetadata = createPageMetadata({
+  title: 'Settings.title',
+  description: 'Settings.text'
+});
 
 export default function SettingsPage({ searchParams }: SettingsPageProps) {
   const t = useTranslations('Settings');

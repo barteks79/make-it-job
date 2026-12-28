@@ -4,6 +4,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { ThemeProvider } from '@/store/theme-provider';
+import { env } from '@/env';
+import { APP_NAME, OPEN_GRAPH_LOCALES } from '@/config/metadata';
 import { routing } from '@/i18n/routing';
 
 import { GeistSans } from 'geist/font/sans';
@@ -23,7 +25,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Metadata');
-  return { title: 'Make IT Job', description: t('description') };
+
+  return {
+    // The address of the app, sites that show a preview of a link need the full one
+    metadataBase: new URL(env.BETTER_AUTH_URL),
+    // Pages set only their own part, see src/lib/page-metadata.ts
+    title: { default: t('title'), template: `%s | ${APP_NAME}` },
+    description: t('description'),
+    // The title and description of the page are added here by Next.js, the picture comes
+    // from opengraph-image.tsx
+    openGraph: { type: 'website', siteName: APP_NAME, locale: OPEN_GRAPH_LOCALES[await getLocale()] },
+    twitter: { card: 'summary_large_image' }
+  };
 }
 
 export default async function RootLayout({ children }: PropsWithChildren) {

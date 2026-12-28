@@ -1285,6 +1285,33 @@
     }
   },
   "Metadata": {
-    "description": "MakeITJob is a web application that helps IT professionals find personalized job offers quickly and efficiently."
+    "title": "Make IT Job – IT jobs with the salary on every offer",
+    "description": "Offers for developers, designers and engineers. Every one shows the salary, and applying is free and unlimited.",
+    "offers": {
+      "title": "IT job offers",
+      "description": "Browse IT offers and filter them by role, location, experience and salary."
+    },
+    "bookmarks": {
+      "description": "Offers you saved for later."
+    },
+    "pricing": {
+      "title": "Pricing"
+    },
+    "signIn": {
+      "title": "Sign in"
+    },
+    "verifyEmail": {
+      "title": "Email confirmation",
+      "description": "The result of opening the link from our email."
+    },
+    "completeProfile": {
+      "title": "Complete your profile",
+      "description": "A few steps, so employers know who is applying."
+    },
+    "offerDetails": {
+      "title": "Offer details",
+      "description": "Statistics of the offer and the people who applied."
+    },
+    "linkPreview": "IT offers with the salary on every one."
   }
 }

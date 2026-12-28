@@ -5,6 +5,12 @@ import { ContinueWithSeparator } from '../_components/continue-with-separator';
 import { SocialButtons } from '../_components/social-buttons';
 import { ApplicationPath } from './_components/application-path';
 import { SignUpForm } from './_components/sign-up-form';
+import { createPageMetadata } from '@/lib/page-metadata';
+
+export const generateMetadata = createPageMetadata({
+  title: 'Auth.signUp.title',
+  description: 'Auth.signUp.text'
+});
 
 export default function SignUpPage() {
   const t = useTranslations('Auth');

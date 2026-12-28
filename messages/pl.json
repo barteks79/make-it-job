@@ -1285,6 +1285,33 @@
     }
   },
   "Metadata": {
-    "description": "Make IT Job pomaga specjalistom IT szybko znaleźć dopasowane oferty pracy."
+    "title": "Make IT Job – praca w IT z podaną pensją",
+    "description": "Oferty dla programistów, projektantów i inżynierów. Każda z podaną pensją, a aplikowanie jest darmowe i bez limitów.",
+    "offers": {
+      "title": "Oferty pracy w IT",
+      "description": "Przeglądaj oferty pracy w IT i filtruj je według stanowiska, lokalizacji, doświadczenia i pensji."
+    },
+    "bookmarks": {
+      "description": "Oferty zapisane na później."
+    },
+    "pricing": {
+      "title": "Cennik"
+    },
+    "signIn": {
+      "title": "Logowanie"
+    },
+    "verifyEmail": {
+      "title": "Potwierdzenie adresu e-mail",
+      "description": "Wynik otwarcia linku z naszego maila."
+    },
+    "completeProfile": {
+      "title": "Uzupełnij profil",
+      "description": "Kilka kroków, dzięki którym pracodawcy wiedzą, kto aplikuje."
+    },
+    "offerDetails": {
+      "title": "Szczegóły oferty",
+      "description": "Statystyki oferty i osoby, które na nią aplikują."
+    },
+    "linkPreview": "Oferty IT zawsze z podaną pensją."
   }
 }

@@ -6,8 +6,14 @@ import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 
 import ProfileFormProvider from '@/store/profile-form';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { ProfileSteps } from './_components/profile-steps';
 import { ProfileStepsSkeleton } from './_components/profile-steps-skeleton';
+
+export const generateMetadata = createPageMetadata({
+  title: 'Metadata.completeProfile.title',
+  description: 'Metadata.completeProfile.description'
+});
 
 export default function CompleteProfilePage() {
   return (

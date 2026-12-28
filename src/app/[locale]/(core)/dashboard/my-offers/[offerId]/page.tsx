@@ -17,6 +17,7 @@ import { localizePost } from '@/lib/post/localize-post';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
 import { Salary } from '@/components/custom/salary';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { ActivityPanel, ActivityPanelSkeleton } from '../_components/activity-panel';
 import { OfferMenu } from '../_components/offer-menu';
 import { OfferNotFound } from '../_components/offer-not-found';
@@ -28,6 +29,11 @@ type OfferPageProps = {
   params: Promise<{ offerId: string }>;
   searchParams: Promise<{ applicant?: string; status?: string }>;
 };
+
+export const generateMetadata = createPageMetadata({
+  title: 'Metadata.offerDetails.title',
+  description: 'Metadata.offerDetails.description'
+});
 
 export default function OfferPage(props: OfferPageProps) {
   return (

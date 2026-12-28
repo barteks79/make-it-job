@@ -7,11 +7,17 @@ import { io } from 'next/cache';
 import { useTranslations } from 'next-intl';
 
 import { Toaster } from '@/components/ui/sonner';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { FormSections } from '../_components/form-section';
 import { UpgradePanel } from '../_components/upgrade-panel';
 import { UsageSections } from './_components/usage-sections';
 import { UsageSkeleton } from './_components/usage-skeleton';
 import { getLocale } from 'next-intl/server';
+
+export const generateMetadata = createPageMetadata({
+  title: 'Usage.title',
+  description: 'Usage.text'
+});
 
 export default function UsagePage() {
   const t = useTranslations('Usage');

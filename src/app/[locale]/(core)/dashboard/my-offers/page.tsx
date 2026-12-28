@@ -12,12 +12,18 @@ import { PlusIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { ActivityPanel, ActivityPanelSkeleton } from './_components/activity-panel';
 import { NoOffers } from './_components/no-offers';
 import { OffersList, OffersListSkeleton } from './_components/offers-list';
 import { StateTabs } from './_components/state-tabs';
 
 type MyOffersProps = { searchParams: Promise<{ state?: string }> };
+
+export const generateMetadata = createPageMetadata({
+  title: 'MyOffers.title',
+  description: 'MyOffers.text'
+});
 
 export default function MyOffersPage({ searchParams }: MyOffersProps) {
   const t = useTranslations('MyOffers');

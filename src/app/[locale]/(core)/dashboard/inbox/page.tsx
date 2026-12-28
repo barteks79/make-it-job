@@ -3,6 +3,12 @@ import { useTranslations } from 'next-intl';
 
 import { InboxPanes, type InboxSearchParams } from './_components/inbox-panes';
 import { InboxSkeleton } from './_components/skeletons';
+import { createPageMetadata } from '@/lib/page-metadata';
+
+export const generateMetadata = createPageMetadata({
+  title: 'Inbox.title',
+  description: 'Inbox.text'
+});
 
 export default function InboxPage({ searchParams }: { searchParams: InboxSearchParams }) {
   const t = useTranslations('Inbox');
