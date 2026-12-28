@@ -14,6 +14,7 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle
 } from '@/components/ui/navigation-menu';
+import { UnfinishedLink } from './unfinished-link';
 
 import {
   Settings,
@@ -102,15 +103,15 @@ export default function MainNavigation() {
                 </NavigationMenuLink>
               </li>
 
-              <ListItem title={t('menu.webTitle')} href="/dashboard/profile">
+              <ListItem title={t('menu.webTitle')}>
                 {t('menu.web')}
               </ListItem>
 
-              <ListItem title={t('menu.designTitle')} href="/dashboard/settings">
+              <ListItem title={t('menu.designTitle')}>
                 {t('menu.design')}
               </ListItem>
 
-              <ListItem title={t('menu.securityTitle')} href="/dashboard/inbox">
+              <ListItem title={t('menu.securityTitle')}>
                 {t('menu.security')}
               </ListItem>
             </ul>
@@ -141,6 +142,7 @@ export default function MainNavigation() {
   );
 }
 
+// Without an address it leads to something that doesn't exist yet, so it shows a tooltip instead
 function ListItem({
   title,
   children,
@@ -148,22 +150,35 @@ function ListItem({
   icon,
   ...props
 }: React.ComponentPropsWithoutRef<'li'> & {
-  href: string;
+  href?: string;
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
 }) {
   const Icon = icon;
 
+  const content = (
+    <>
+      <div className="flex items-center gap-1.5">
+        {Icon ? <Icon className="inline-block size-3.5 text-foreground" /> : undefined}
+        <span className="text-sm leading-none font-medium">{title}</span>
+      </div>
+      <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{children}</p>
+    </>
+  );
+
   return (
     <li {...props}>
-      <NavigationMenuLink asChild>
-        <Link href={href}>
-          <div className="flex items-center gap-1.5">
-            {Icon ? <Icon className="inline-block size-3.5 text-foreground" /> : undefined}
-            <span className="text-sm leading-none font-medium">{title}</span>
-          </div>
-          <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{children}</p>
-        </Link>
-      </NavigationMenuLink>
+      {href ? (
+        <NavigationMenuLink asChild>
+          <Link href={href}>{content}</Link>
+        </NavigationMenuLink>
+      ) : (
+        // Choosing a link closes the menu, here it would hide the tooltip
+        <NavigationMenuLink asChild onSelect={event => event.preventDefault()}>
+          <UnfinishedLink side="right" className="w-full">
+            {content}
+          </UnfinishedLink>
+        </NavigationMenuLink>
+      )}
     </li>
   );
 }

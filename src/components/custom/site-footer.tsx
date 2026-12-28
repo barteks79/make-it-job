@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { Reveal } from './reveal';
 import { Spotlight } from './spotlight';
 import { SpotlightWordmark } from './spotlight-wordmark';
+import { UnfinishedLink } from './unfinished-link';
 
 import { FOOTER_SECTIONS, LEGAL_LINKS, type FooterLinkT } from '@/config/footer';
 
@@ -34,7 +35,7 @@ export function SiteFooter() {
                 <h2 className="font-medium">{t(`sections.${id}`)}</h2>
                 <ul className="flex flex-col gap-3">
                   {links.map(link => (
-                    <li key={link.href}>
+                    <li key={link.id}>
                       <FooterLink {...link} />
                     </li>
                   ))}
@@ -48,7 +49,7 @@ export function SiteFooter() {
           <p>© 2026 Make IT Job</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {LEGAL_LINKS.map(link => (
-              <li key={link.href}>
+              <li key={link.id}>
                 <FooterLink {...link} />
               </li>
             ))}
@@ -63,15 +64,14 @@ export function SiteFooter() {
 
 function FooterLink({ id, href }: FooterLinkT) {
   const t = useTranslations('Footer');
+  const className =
+    'rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
-  return (
-    // Not loaded ahead, because some of the pages don't exist yet
-    <Link
-      href={href}
-      prefetch={false}
-      className="rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-    >
+  return href ? (
+    <Link href={href} prefetch={false} className={className}>
       {t(`links.${id}`)}
     </Link>
+  ) : (
+    <UnfinishedLink className={className}>{t(`links.${id}`)}</UnfinishedLink>
   );
 }
