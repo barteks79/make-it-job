@@ -3,6 +3,7 @@ import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { getTranslations } from 'next-intl/server';
 
+import { LOGO_MARK } from '@/config/logo';
 import { APP_NAME } from '@/config/metadata';
 import { routing, type AppLocale } from '@/i18n/routing';
 import { getPixels, PIXEL_COLUMNS, PIXEL_ROWS, PIXEL_SIZE } from './_components/pixel-word';
@@ -17,11 +18,11 @@ const COLORS = { text: '#f8f9fb', muted: '#a3a6ad', pixels: '#00d1f0' } as const
 const FONT = 'Funnel Display';
 const HEADING_SIZE = 136;
 const CAPITAL_HEIGHT = HEADING_SIZE * 0.7;
-const LOGO_HEIGHT = 40;
+const LOGO_SIZE = 52;
 
 // Read once here, so the pictures can be made while the app is built
-const [background, logo, font] = await Promise.all(
-  ['background.png', 'logo.svg', 'funnel-display-medium.ttf'].map(fileName =>
+const [background, mediumFont, semiboldFont] = await Promise.all(
+  ['background.png', 'funnel-display-medium.ttf', 'funnel-display-semibold.ttf'].map(fileName =>
     readFile(path.join(process.cwd(), 'src/assets/link-preview', fileName))
   )
 );
@@ -32,8 +33,7 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
-// The picture sites such as LinkedIn show next to a link to any page. To change the logo on it,
-// replace src/assets/link-preview/logo.svg
+// The picture sites such as LinkedIn show next to a link to any page
 export default async function LinkPreviewImage({ params }: LinkPreviewProps) {
   // Not a page, so the language has to be given
   const { locale } = await params;
@@ -49,17 +49,17 @@ export default async function LinkPreviewImage({ params }: LinkPreviewProps) {
         height: '100%',
         padding: '64px 72px',
         fontFamily: FONT,
+        fontWeight: 500,
         color: COLORS.text
       }}
     >
       {/* eslint-disable-next-line jsx-a11y/alt-text */}
       <img
-        src={toDataUrl(background, 'image/png')}
+        src={`data:image/png;base64,${background.toString('base64')}`}
         {...size}
         style={{ position: 'absolute', top: 0, left: 0 }}
       />
-      {/* eslint-disable-next-line jsx-a11y/alt-text */}
-      <img src={toDataUrl(logo, 'image/svg+xml')} height={LOGO_HEIGHT} />
+      <Logo />
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div
@@ -83,7 +83,38 @@ export default async function LinkPreviewImage({ params }: LinkPreviewProps) {
         </div>
       </div>
     </div>,
-    { ...size, fonts: [{ name: FONT, data: font, weight: 500 }] }
+    {
+      ...size,
+      fonts: [
+        { name: FONT, data: mediumFont, weight: 500 },
+        { name: FONT, data: semiboldFont, weight: 600 }
+      ]
+    }
+  );
+}
+
+// The same as components/custom/logo.tsx, whose classes don't work here
+function Logo() {
+  const { viewBox, letter, square, colors } = LOGO_MARK;
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: LOGO_SIZE * 0.29 }}>
+      <svg
+        viewBox={viewBox}
+        width={LOGO_SIZE}
+        height={LOGO_SIZE}
+        style={{
+          borderRadius: LOGO_SIZE / 4,
+          backgroundImage: `linear-gradient(${colors.top}, ${colors.bottom})`
+        }}
+      >
+        <path d={letter} fill={colors.letter} />
+        <path d={square} fill={colors.square} />
+      </svg>
+      <div style={{ display: 'flex', fontSize: LOGO_SIZE * 0.71, fontWeight: 600, lineHeight: 1 }}>
+        Make<span style={{ color: COLORS.pixels }}>IT</span>Job
+      </div>
+    </div>
   );
 }
 
@@ -102,5 +133,3 @@ function PixelWord() {
     </svg>
   );
 }
-
-const toDataUrl = (file: Buffer, type: string) => `data:${type};base64,${file.toString('base64')}`;

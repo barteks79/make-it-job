@@ -28,7 +28,7 @@ export default function GlobalErrorPage({ retry }: { retry: () => void }) {
       suppressHydrationWarning
     >
       <body className={`antialiased ${GeistSans.className}`}>
-        <title>Make IT Job</title>
+        <title>MakeITJob</title>
         <main className="flex flex-col justify-center items-center gap-6 min-h-svh px-4 py-20 text-center">
           <PixelCode digits={[5, 0, 0]} />
           <h1 className="font-display text-3xl font-medium tracking-[-0.03em] text-balance md:text-4xl">

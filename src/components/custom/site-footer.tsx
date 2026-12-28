@@ -47,7 +47,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-4 mx-5 mt-12 pt-6 border-t text-sm text-muted-foreground sm:flex-row sm:justify-between md:mx-12 md:mt-16">
-          <p>© 2026 Make IT Job</p>
+          <p>© 2026 MakeITJob</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {LEGAL_LINKS.map(link => (
               <li key={link.id}>
