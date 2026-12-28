@@ -6,10 +6,10 @@
 
 @utility carousel {
   --step: calc(180deg / var(--count));
-  --radius: 69vw;
-  --card: calc(var(--radius) * 2 * tan(var(--step) / 2) - 1rem);
+  --wheel-radius: 69vw;
+  --card: calc(var(--wheel-radius) * 2 * tan(var(--step) / 2) - 1rem);
   --duration: calc(var(--count) * 5s);
-  perspective: calc(var(--radius) * 2.25);
+  perspective: calc(var(--wheel-radius) * 2.25);
 }
 
 @utility carousel-wheel {
@@ -42,7 +42,7 @@
   from {
     opacity: 0;
     filter: blur(10px);
-    transform: translateZ(calc(var(--radius) * -1)) rotateY(90deg) translateZ(var(--radius));
+    transform: translateZ(calc(var(--wheel-radius) * -1)) rotateY(90deg) translateZ(var(--wheel-radius));
   }
   14% {
     opacity: 0.7;
@@ -60,6 +60,6 @@
   to {
     opacity: 0;
     filter: blur(10px);
-    transform: translateZ(calc(var(--radius) * -1)) rotateY(-90deg) translateZ(var(--radius));
+    transform: translateZ(calc(var(--wheel-radius) * -1)) rotateY(-90deg) translateZ(var(--wheel-radius));
   }
 }
