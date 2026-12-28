@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
+import { Logo } from './logo';
 import { Reveal } from './reveal';
 import { Spotlight } from './spotlight';
 import { SpotlightWordmark } from './spotlight-wordmark';
@@ -19,8 +20,8 @@ export function SiteFooter() {
 
         <div className="grid gap-12 px-5 pt-10 md:px-12 md:pt-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="reveal flex flex-col items-start gap-4">
-            <Link href="/" className="font-flavors text-2xl tracking-wider uppercase">
-              MakeITJob
+            <Link href="/" className="rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+              <Logo size="lg" />
             </Link>
             <p className="max-w-64 text-muted-foreground text-pretty">{t('about')}</p>
           </div>

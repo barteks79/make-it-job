@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation';
+import { Logo } from '@/components/custom/logo';
 
 type AuthScreenProps = React.PropsWithChildren<{
   title: string;
@@ -39,8 +40,8 @@ export function AuthPanel({
   return (
     <main className="flex flex-col w-full px-5 py-6 overflow-y-auto scrollbar-thin sm:px-10 lg:w-[45%] lg:shrink-0">
       <div className="flex justify-between items-center gap-4">
-        <Link href="/" className="text-2xl font-flavors">
-          MakeITJob
+        <Link href="/" className="rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          <Logo size="lg" />
         </Link>
         {action}
       </div>
