@@ -3,7 +3,7 @@ import { getRequestConfig } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import * as rootParams from 'next/root-params';
 
-import { formats } from './formats';
+import { getFormats } from './formats';
 import { routing } from './routing';
 
 export default getRequestConfig(async ({ locale }) => {
@@ -15,6 +15,6 @@ export default getRequestConfig(async ({ locale }) => {
     locale: currentLocale,
     messages: (await import(`../../messages/${currentLocale}.json`)).default,
     timeZone: 'UTC',
-    formats
+    formats: getFormats(currentLocale)
   };
 });

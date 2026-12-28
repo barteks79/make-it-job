@@ -1,4 +1,4 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import type { UserApplication } from '@/lib/application/get-user-applications';
 import type { LocalizedPost } from '@/lib/post/localize-post';
 import { Link } from '@/i18n/navigation';
@@ -10,6 +10,7 @@ import { RelativeDate } from '@/components/custom/relative-date';
 import { JobTypeBadge } from '../../../offers/_components/job-card/job-tag-badge';
 import { APPLICATION_STATUS_TONES } from '@/config/application-status';
 import { OptionLabel } from '@/components/custom/option-label';
+import { Salary } from '@/components/custom/salary';
 
 type ApplicationEntry = Omit<UserApplication, 'post'> & { post: LocalizedPost };
 
@@ -25,7 +26,6 @@ export function ApplicationsList({ applications }: { applications: ApplicationEn
 
 function ApplicationListItem({ entry }: { entry: ApplicationEntry }) {
   const t = useTranslations('Applications');
-  const format = useFormatter();
   const { application, post, company } = entry;
 
   return (
@@ -48,7 +48,7 @@ function ApplicationListItem({ entry }: { entry: ApplicationEntry }) {
 
       <div className="flex justify-between items-center gap-5">
         <p className="text-sm font-medium tabular-nums lg:w-18 lg:text-right">
-          {format.number(post.salary, 'salary')}
+          <Salary value={post.salary} />
         </p>
 
         <div className="flex lg:justify-end lg:w-20">

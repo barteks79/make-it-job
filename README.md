@@ -17,7 +17,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
 - **Companies** with a name, logo and description shared by all their offers: one on the Free and Premium plans, up to three on Business.
 - **Managing own offers**: views and applications on a chart, applicants with their profile and resume, accepting or rejecting them, messages, editing and closing an offer.
 - **Accounts** with email and password, Google or GitHub, and a short profile setup after signing up.
-- **English and Polish** interface, with offers written in one or both languages and a filter by offer language.
+- **English and Polish** interface, with salaries in US dollars a year or zlotys a month, offers written in one or both languages and a filter by offer language.
 - Dark and light theme, and a layout that works on phones.
 
 ## 📸 Screenshots

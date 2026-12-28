@@ -1,22 +1,21 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
 import { useSalaryInputs } from '@/store/salary-inputs';
 import { Button } from '@/components/ui/button';
 import { PAGE_PARAM } from '@/config/pagination';
+import { parseSalaryParam, toSalaryParam } from '@/lib/salary';
 
 export function ApplySalaryButton() {
   const t = useTranslations('Offers');
+  const locale = useLocale();
   const { salaryMin, salaryMax } = useSalaryInputs();
   const searchParams = useSearchParams();
 
-  const minParam = searchParams.get('salary-min') ?? '';
-  const maxParam = searchParams.get('salary-max') ?? '';
-
-  const minDiffers = (salaryMin?.toString() ?? '') !== minParam;
-  const maxDiffers = (salaryMax?.toString() ?? '') !== maxParam;
+  const minDiffers = salaryMin !== parseSalaryParam(searchParams.get('salary-min'), locale);
+  const maxDiffers = salaryMax !== parseSalaryParam(searchParams.get('salary-max'), locale);
   const isRangeValid = salaryMin === undefined || salaryMax === undefined || salaryMin < salaryMax;
 
   const isEnabled = (minDiffers || maxDiffers) && isRangeValid;
@@ -28,13 +27,13 @@ export function ApplySalaryButton() {
     const params = new URLSearchParams(searchParams.toString());
 
     if (salaryMin) {
-      params.set('salary-min', salaryMin.toString());
+      params.set('salary-min', toSalaryParam(salaryMin, locale));
     } else {
       params.delete('salary-min');
     }
 
     if (salaryMax) {
-      params.set('salary-max', salaryMax.toString());
+      params.set('salary-max', toSalaryParam(salaryMax, locale));
     } else {
       params.delete('salary-max');
     }

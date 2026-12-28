@@ -38,7 +38,7 @@ export function PlanSummary({ plan, previousPlan, children }: PlanSummaryProps) 
 
       <p className="flex items-baseline gap-1.5">
         <span className="font-display text-4xl font-medium tracking-tight tabular-nums">
-          {format.number(plan.price, 'salary')}
+          {format.number(plan.price, 'price')}
         </span>
         <span className="text-sm text-muted-foreground">{t('perMonth')}</span>
       </p>

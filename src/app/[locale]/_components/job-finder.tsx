@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useState } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
 import { Button } from '@/components/ui/button';
@@ -9,10 +9,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { OptionLabel } from '@/components/custom/option-label';
+import { Salary } from '@/components/custom/salary';
 import { Spotlight } from '@/components/custom/spotlight';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { FINDER_OPTIONS, type FinderField } from '@/config/landing';
+import { toLocalSalary } from '@/lib/salary';
 import type { OfferSummary } from '@/lib/post/get-offer-summaries';
 
 const VISIBLE_OFFERS = 3;
@@ -24,6 +26,7 @@ const INITIAL_CHOICE: Choice = { experience: 0, workType: 1, jobType: 0, minSala
 
 export function JobFinder({ offers }: { offers: OfferSummary[] }) {
   const t = useTranslations('Landing');
+  const locale = useLocale();
   const [choice, setChoice] = useState(INITIAL_CHOICE);
 
   const matchingOffers = offers.filter(offer => isMatching(offer, choice));
@@ -33,7 +36,9 @@ export function JobFinder({ offers }: { offers: OfferSummary[] }) {
   function getWordProps(field: FinderField) {
     return {
       options: FINDER_OPTIONS[field].map(option =>
-        t(`finder.options.${option.id}`, { amount: 'value' in option && option.value ? option.value : 0 })
+        t(`finder.options.${option.id}`, {
+          amount: 'value' in option && typeof option.value === 'number' ? toLocalSalary(option.value, locale) : 0
+        })
       ),
       selected: choice[field],
       onSelect: (index: number) => setChoice(current => ({ ...current, [field]: index }))
@@ -131,7 +136,6 @@ function FinderWord({
 }
 
 function FinderOffer({ offer }: { offer: OfferSummary }) {
-  const format = useFormatter();
 
   return (
     <li className="border-t animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
@@ -146,7 +150,7 @@ function FinderOffer({ offer }: { offer: OfferSummary }) {
             {offer.company} · <OptionLabel group="workType" value={offer.workType} />
           </span>
         </span>
-        <span className="text-sm font-medium tabular-nums">{format.number(offer.salary, 'salary')}</span>
+        <span className="text-sm font-medium tabular-nums"><Salary value={offer.salary} /></span>
       </Link>
     </li>
   );
@@ -179,7 +183,7 @@ function isMatching(offer: OfferSummary, choice: Choice) {
     (!experience || offer.experience === experience) &&
     (!workType || offer.workType === workType) &&
     (!jobType || offer.jobType === jobType) &&
-    (!minSalary || offer.salary >= minSalary)
+    (!minSalary || Math.round(offer.salary) >= minSalary)
   );
 }
 

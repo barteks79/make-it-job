@@ -1,10 +1,9 @@
 import { z } from 'zod';
 import { EXPERIENCES, JOB_TYPES, OFFER_LIMITS, WORK_TYPES } from '@/config/offer-form';
 import { errorMessage } from '@/lib/error-message';
+import { parseSalary, toLocalSalary, toYearlyDollars } from '@/lib/salary';
 import { optionalText, requiredText } from '@/lib/text-schema';
 import { routing, type AppLocale } from '@/i18n/routing';
-
-const SALARY_ERROR = errorMessage('salaryRange', OFFER_LIMITS.minSalary, OFFER_LIMITS.maxSalary);
 
 // Written separately in each language of the offer
 const offerTexts = z.object({
@@ -24,15 +23,7 @@ const offerFields = z.object({
   jobType: z.enum(JOB_TYPES, errorMessage('jobTypeRequired')),
   workType: z.enum(WORK_TYPES, errorMessage('workTypeRequired')),
   location: optionalText(OFFER_LIMITS.location),
-  salary: z
-    .string()
-    .transform(parseSalary)
-    .pipe(
-      z
-        .number(SALARY_ERROR)
-        .min(OFFER_LIMITS.minSalary, SALARY_ERROR)
-        .max(OFFER_LIMITS.maxSalary, SALARY_ERROR)
-    ),
+  salaryLanguage: z.enum(routing.locales), // the salary was typed the way this language shows it
   tags: z
     .array(z.string().trim().min(1).max(OFFER_LIMITS.tag))
     .min(1, errorMessage('tagRequired'))
@@ -40,8 +31,12 @@ const offerFields = z.object({
     .transform(tags => [...new Set(tags)])
 });
 
-// `languages` are chosen in the form, only their texts are checked and saved
-export function createOfferSchema(languages: unknown) {
+// `languages` are chosen in the form, only their texts are checked and saved. The salary is checked
+// in the currency of `salaryLanguage`
+export function createOfferSchema(languages: unknown, salaryLanguage: unknown) {
+  const salaryLocale =
+    routing.locales.find(locale => locale === salaryLanguage) ?? routing.defaultLocale;
+
   const textsIn = (language: AppLocale) =>
     (Array.isArray(languages) && languages.includes(language)
       ? offerTexts
@@ -51,7 +46,10 @@ export function createOfferSchema(languages: unknown) {
     >;
 
   return offerFields
-    .extend({ texts: z.object({ en: textsIn('en'), pl: textsIn('pl') }) })
+    .extend({
+      texts: z.object({ en: textsIn('en'), pl: textsIn('pl') }),
+      salary: salaryIn(salaryLocale)
+    })
     .refine(({ workType, location }) => workType === 'Remote' || location !== '', {
       path: ['location'],
       error: errorMessage('cityRequired'),
@@ -63,6 +61,19 @@ export function createOfferSchema(languages: unknown) {
 
 export type TOfferInput = z.input<ReturnType<typeof createOfferSchema>>;
 export type TOffer = z.output<ReturnType<typeof createOfferSchema>>;
+
+// Checked in the currency of the language, saved in US dollars per year
+function salaryIn(locale: AppLocale) {
+  const min = toLocalSalary(OFFER_LIMITS.minSalary, locale);
+  const max = toLocalSalary(OFFER_LIMITS.maxSalary, locale);
+  const error = errorMessage('salaryRange', min, max);
+
+  return z
+    .string()
+    .transform(parseSalary)
+    .pipe(z.number(error).min(min, error).max(max, error))
+    .transform(amount => toYearlyDollars(amount, locale));
+}
 
 function lines(error: string) {
   return z
@@ -77,12 +88,6 @@ function lines(error: string) {
       items => items.every(item => item.length <= OFFER_LIMITS.line),
       errorMessage('lineTooLong', OFFER_LIMITS.line)
     );
-}
-
-// "85 000", "85,000" and "$85000" are all the same salary
-export function parseSalary(value: string) {
-  const digits = value.replace(/[\s,$]/g, '');
-  return /^\d+$/.test(digits) ? Number(digits) : NaN;
 }
 
 // One item per line, without the bullets that come with a pasted list

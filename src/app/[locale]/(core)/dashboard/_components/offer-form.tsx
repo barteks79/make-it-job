@@ -78,7 +78,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
   const form = useForm<TOfferInput>({
     // `raw` keeps the values as they were typed, the server parses them again
     resolver: (values, context, options) => {
-      const schema = createOfferSchema(values.languages);
+      const schema = createOfferSchema(values.languages, values.salaryLanguage);
       const resolve = zodResolver(schema, undefined, { raw: true }) as Resolver<TOfferInput>;
       return resolve({ ...values, companyId: getCompanyId(values.companyId) }, context, options);
     },
@@ -88,6 +88,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
       texts: EMPTY_TEXTS,
       location: '',
       salary: '',
+      salaryLanguage: locale,
       tags: []
     }
   });
@@ -174,7 +175,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
                   name="salary"
                   label={t('conditions.salary')}
                   inputMode="numeric"
-                  placeholder="85,000"
+                  placeholder={t('conditions.salaryPlaceholder')}
                 />
                 <SelectField
                   control={control}
@@ -292,6 +293,7 @@ type FieldProps = {
     | 'tags'
     | `tags.${number}`
     | 'languages'
+    | 'salaryLanguage'
     | `languages.${number}`
     | 'texts'
     | `texts.${AppLocale}`

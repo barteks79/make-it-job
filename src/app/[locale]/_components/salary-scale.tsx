@@ -1,4 +1,4 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
 import { Skeleton } from '@/components/ui/skeleton';
@@ -7,19 +7,29 @@ import { CompanyMark } from '@/components/custom/company-mark';
 import { Reveal } from '@/components/custom/reveal';
 import { Spotlight } from '@/components/custom/spotlight';
 
+import { toLocalSalary } from '@/lib/salary';
 import type { OfferSummary } from '@/lib/post/get-offer-summaries';
+import type { AppLocale } from '@/i18n/routing';
 
 const MAX_COLUMNS = 8;
 const MAX_OFFERS_IN_COLUMN = 4;
 const COLUMN_DELAY = 90; // milliseconds between the entrances of two columns
-const COLUMN_WIDTHS: Readonly<number[]> = [5_000, 10_000, 20_000, 25_000, 50_000, 100_000];
+// In the currency of the language, see SALARY_UNITS
+const COLUMN_WIDTHS: Readonly<Record<AppLocale, Readonly<number[]>>> = {
+  en: [5_000, 10_000, 20_000, 25_000, 50_000, 100_000],
+  pl: [1_000, 2_000, 2_500, 5_000, 10_000, 20_000, 50_000]
+};
 
 // Each column is a range of salaries and holds the offers that pay that much
 export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
   const t = useTranslations('Landing');
+  const locale = useLocale();
   if (offers.length === 0) return <p className="text-muted-foreground">{t('salaries.empty')}</p>;
 
-  const columns = getSalaryColumns(offers);
+  const columns = getSalaryColumns(
+    offers.map(offer => ({ ...offer, salary: toLocalSalary(offer.salary, locale) })),
+    COLUMN_WIDTHS[locale]
+  );
 
   return (
     <Reveal>
@@ -66,6 +76,7 @@ export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
   );
 }
 
+// The salary is already in the currency of the page
 function SalaryOffer({ offer }: { offer: OfferSummary }) {
   const t = useTranslations('Landing');
   const format = useFormatter();
@@ -104,14 +115,14 @@ export function SalaryScaleSkeleton() {
 }
 
 // Picks the narrowest ranges that still fit on the screen
-function getSalaryColumns(offers: OfferSummary[]) {
+function getSalaryColumns(offers: OfferSummary[], widths: Readonly<number[]>) {
   const salaries = offers.map(offer => offer.salary);
   const min = Math.min(...salaries);
   const max = Math.max(...salaries);
 
   const getCount = (width: number) => Math.floor(max / width) - Math.floor(min / width) + 1;
   const width =
-    COLUMN_WIDTHS.find(columnWidth => getCount(columnWidth) <= MAX_COLUMNS) ??
+    widths.find(columnWidth => getCount(columnWidth) <= MAX_COLUMNS) ??
     Math.ceil((max - min) / (MAX_COLUMNS - 1) / 100_000) * 100_000;
   const start = Math.floor(min / width) * width;
 

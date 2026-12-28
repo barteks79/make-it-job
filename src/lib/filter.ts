@@ -11,7 +11,7 @@ import {
   gte,
   like,
   sql,
-  lte,
+  lt,
   and,
   or,
   desc,
@@ -138,12 +138,13 @@ export const buildWhereClause = (
     conditions.push(or(...filters.languages.map(isWrittenIn))!);
   }
 
+  // Salaries typed in zlotys are not whole dollars, so they are compared as if they were rounded
   if (filters.annualSalary?.min) {
-    conditions.push(gte(posts.salary, filters.annualSalary.min));
+    conditions.push(gte(posts.salary, filters.annualSalary.min - 0.5));
   }
 
   if (filters.annualSalary?.max) {
-    conditions.push(lte(posts.salary, filters.annualSalary.max));
+    conditions.push(lt(posts.salary, filters.annualSalary.max + 0.5));
   }
 
   if (filters.postDate) {

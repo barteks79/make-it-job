@@ -1,11 +1,11 @@
 import { getLatestPosts, type LatestPost } from '@/lib/post/get-latest-posts';
 import { io } from 'next/cache';
-import { useFormatter } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
 import { Badge } from '@/components/ui/badge';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { OptionLabel } from '@/components/custom/option-label';
+import { Salary } from '@/components/custom/salary';
 import { TAG_TONES } from '@/config/tag-tones';
 import { cn } from '@/lib/utils';
 import { Strands } from '../../_components/strands';
@@ -50,7 +50,6 @@ export async function LatestOffers() {
 }
 
 function OfferLink({ offer }: { offer: LatestPost }) {
-  const format = useFormatter();
 
   return (
     <Link
@@ -66,7 +65,7 @@ function OfferLink({ offer }: { offer: LatestPost }) {
 
       <span className="flex flex-col items-end gap-1 shrink-0">
         <span className="text-sm font-medium tabular-nums">
-          {format.number(offer.salary, 'salary')}
+          <Salary value={offer.salary} />
         </span>
         <Badge variant="outline" className={cn('font-normal', TAG_TONES[offer.workType])}>
           <OptionLabel group="workType" value={offer.workType} />

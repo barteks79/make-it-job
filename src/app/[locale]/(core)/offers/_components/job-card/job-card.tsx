@@ -1,9 +1,10 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
+import { Salary } from '@/components/custom/salary';
 import { BookmarkButton } from './bookmark-button';
 import { DetailsButton } from './details-button';
 import { ExperienceLevel } from './experience-level';
@@ -22,7 +23,6 @@ export function JobPostCard({
   detailsClassName
 }: OfferItemProps) {
   const t = useTranslations('Offers');
-  const format = useFormatter();
 
   return (
     <Card className="relative gap-0 h-full py-0 overflow-hidden transition-colors xl:not-has-[[aria-current=true]]:hover:bg-accent/30 has-[[aria-current=true]]:bg-accent/50 has-[[aria-current=true]]:ring-1 has-[[aria-current=true]]:ring-ring">
@@ -63,7 +63,7 @@ export function JobPostCard({
 
         <dl className="grid grid-cols-[1fr_1fr_auto] border-t divide-x divide-border">
           <CardFact label={t('columns.salary')}>
-            <span className="font-medium tabular-nums">{format.number(post.salary, 'salary')}</span>
+            <span className="font-medium tabular-nums"><Salary value={post.salary} /></span>
           </CardFact>
           <CardFact label={t('columns.experience')}>
             <ExperienceLevel experience={post.experience} />
