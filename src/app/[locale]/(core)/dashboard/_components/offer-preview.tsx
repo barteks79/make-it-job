@@ -8,7 +8,7 @@ import { ExperienceLevel } from '../../offers/_components/job-card/experience-le
 import { JobTagBadge, JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
 
 import { SALARY_UNITS } from '@/config/salary';
-import { toLocalSalary } from '@/lib/salary';
+import { parseSalary, toLocalSalary, toYearlyDollars } from '@/lib/salary';
 import { splitLines, type TOfferInput } from '@/types/offer-schema';
 import type { AppLocale } from '@/i18n/routing';
 import type { OfferCompany } from './company-field';
@@ -17,15 +17,18 @@ type OfferPreviewProps = {
   control: Control<TOfferInput>;
   company: OfferCompany | undefined; // not chosen yet
   language: AppLocale;
-  yearlySalary: number; // US dollars, NaN when it is not typed yet
 };
 
-export function OfferPreview({ control, company, language, yearlySalary }: OfferPreviewProps) {
+export function OfferPreview({ control, company, language }: OfferPreviewProps) {
   const t = useTranslations('OfferForm');
   const format = useFormatter();
   const offer = useWatch({ control });
 
   const companyName = company?.name ?? t('preview.company');
+  const yearlySalary = toYearlyDollars(
+    parseSalary(offer.salary ?? ''),
+    offer.salaryLanguage ?? language
+  );
   const texts = offer.texts?.[language];
   const tags = offer.tags ?? [];
 

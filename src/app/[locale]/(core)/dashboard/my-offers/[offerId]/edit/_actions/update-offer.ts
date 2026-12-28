@@ -24,7 +24,8 @@ export async function updateOffer(
   if (!z.uuid().safeParse(offerId).success)
     return { error: { message: errorMessage('offerMissing') } };
 
-  const { data, error: validationError } = createOfferSchema(values?.languages).safeParse(values);
+  const schema = createOfferSchema(values?.languages, values?.salaryLanguage);
+  const { data, error: validationError } = schema.safeParse(values);
   if (validationError) return { error: { message: validationError.issues[0].message } };
 
   try {

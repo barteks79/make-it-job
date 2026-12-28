@@ -84,7 +84,8 @@ function createFormValues({ post }: OwnedOffer): TOfferInput {
     workType,
     tags,
     location: post.location ?? '',
-    salary: String(toLocalSalary(post.salary, language))
+    salary: String(toLocalSalary(post.salary, language)),
+    salaryLanguage: language
   };
 }
 
