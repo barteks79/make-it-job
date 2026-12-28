@@ -14,7 +14,7 @@ export function OfferButton({ isOwn, ...props }: OfferButtonProps) {
   if (!isOwn) return <ApplyButton {...props} />;
 
   return (
-    <Button asChild variant="outline" size={props.size} className={props.className}>
+    <Button asChild variant="soft" size={props.size} className={props.className}>
       <Link href={`/dashboard/my-offers/${props.post.id}`}>{t('manage')}</Link>
     </Button>
   );

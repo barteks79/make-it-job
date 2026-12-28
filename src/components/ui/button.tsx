@@ -11,6 +11,7 @@ const buttonVariants = cva(
       variant: {
         default:
           'bg-primary text-primary-foreground shadow-cta hover:bg-primary/90',
+        soft: 'bg-primary/10 text-primary ring-1 ring-inset ring-primary/30 hover:bg-primary/20 dark:bg-primary/25 dark:text-blue-200 dark:ring-blue-400/40 dark:hover:bg-primary/40',
         destructive:
           'bg-destructive/15 text-destructive ring-1 ring-destructive/25 hover:bg-destructive/20',
         outline:
