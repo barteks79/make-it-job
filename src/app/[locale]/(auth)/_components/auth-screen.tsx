@@ -2,8 +2,8 @@ import { Link } from '@/i18n/navigation';
 
 type AuthScreenProps = React.PropsWithChildren<{
   title: string;
-  description: string;
-  switchPage: { question: string; label: string; href: string };
+  description: React.ReactNode;
+  switchPage?: { question?: string; label: string; href: string };
 }>;
 
 export function AuthScreen({ title, description, switchPage, children }: AuthScreenProps) {
@@ -16,15 +16,17 @@ export function AuthScreen({ title, description, switchPage, children }: AuthScr
 
       {children}
 
-      <p className="text-sm text-muted-foreground">
-        {switchPage.question}{' '}
-        <Link
-          className="rounded-sm font-medium text-foreground underline underline-offset-4 decoration-input hover:decoration-foreground"
-          href={switchPage.href}
-        >
-          {switchPage.label}
-        </Link>
-      </p>
+      {switchPage ? (
+        <p className="text-sm text-muted-foreground">
+          {switchPage.question ? `${switchPage.question} ` : undefined}
+          <Link
+            className="rounded-sm font-medium text-foreground underline underline-offset-4 decoration-input hover:decoration-foreground"
+            href={switchPage.href}
+          >
+            {switchPage.label}
+          </Link>
+        </p>
+      ) : undefined}
     </AuthPanel>
   );
 }

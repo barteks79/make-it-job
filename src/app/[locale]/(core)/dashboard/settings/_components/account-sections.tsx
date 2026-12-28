@@ -1,4 +1,5 @@
 import { auth } from '@/lib/auth';
+import { canSendEmails } from '@/lib/email';
 import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
@@ -9,11 +10,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FormSection } from '../../_components/form-section';
+import { ChangeEmailDialog } from './change-email-dialog';
 import { ChangePasswordDialog } from './change-password-dialog';
 import { ConnectButton } from './connect-button';
 import { RemoveMethodDialog } from './remove-method-dialog';
 import { SetupPasswordDialog } from './setup-password-dialog';
 import { SignInMethod } from './sign-in-method';
+import { VerifyEmailButton } from './verify-email-button';
 import { GithubLogo, GoogleIcon } from '@/app/[locale]/(auth)/sign-in/_components/auth-icons';
 import { AlertCircleIcon, KeyRoundIcon } from 'lucide-react';
 
@@ -28,7 +31,11 @@ export async function AccountSections({ searchParams }: AccountSectionsProps) {
   await io(); // the session check depends on the current time
   const requestHeaders = await headers();
 
-  const data = await auth.api.getSession({ headers: requestHeaders });
+  // The link that confirms the email may be opened in another browser, so not from the cookie
+  const data = await auth.api.getSession({
+    headers: requestHeaders,
+    query: { disableCookieCache: true }
+  });
   if (!data) unauthorized();
 
   const accounts = await auth.api.listUserAccounts({ headers: requestHeaders });
@@ -44,6 +51,17 @@ export async function AccountSections({ searchParams }: AccountSectionsProps) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <p className="min-w-0 text-sm font-medium break-all">{email}</p>
           <EmailStatus isVerified={emailVerified} />
+
+          {canSendEmails ? (
+            <>
+              {emailVerified ? undefined : <VerifyEmailButton key={email} email={email} />}
+              <ChangeEmailDialog email={email} isVerified={emailVerified}>
+                <Button variant="outline" size="sm">
+                  {t('changeEmail.open')}
+                </Button>
+              </ChangeEmailDialog>
+            </>
+          ) : undefined}
         </div>
       </FormSection>
 

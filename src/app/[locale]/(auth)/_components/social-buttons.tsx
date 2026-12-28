@@ -1,17 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { authClient } from '@/lib/auth/client';
 
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { COMPLETE_PROFILE_URL, SOCIAL_PROVIDERS, type SocialProvider } from '@/config/auth';
+import { addLocale } from '@/i18n/locale-path';
 import { GithubLogo, GoogleIcon } from '../sign-in/_components/auth-icons';
 
 // Used on both pages, because the first sign-in with a provider also creates the account
 export function SocialButtons() {
   const t = useTranslations('Auth');
+  const locale = useLocale();
   const [pendingProvider, setPendingProvider] = useState<SocialProvider>();
   const [hasError, setHasError] = useState(false);
 
@@ -23,8 +25,8 @@ export function SocialButtons() {
     // because the browser can bring this page back as it was
     const { error } = await authClient.signIn.social({
       provider,
-      callbackURL: '/dashboard/profile',
-      newUserCallbackURL: COMPLETE_PROFILE_URL
+      callbackURL: addLocale('/dashboard/profile', locale),
+      newUserCallbackURL: addLocale(COMPLETE_PROFILE_URL, locale)
     });
 
     setPendingProvider(undefined);

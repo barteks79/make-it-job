@@ -309,7 +309,51 @@
       "showcaseText": "Wypełnij go raz, a potem śledź każdą odpowiedź w jednym miejscu.",
       "passwordPlaceholder": "Co najmniej {min} znaków"
     },
-    "continueWith": "Kontynuuj z {provider}"
+    "continueWith": "Kontynuuj z {provider}",
+    "resetPassword": {
+      "backToSignIn": "Wróć do logowania",
+      "requestTitle": "Zresetuj hasło",
+      "requestText": "Podaj adres e-mail swojego konta, a wyślemy link do ustawienia nowego hasła.",
+      "send": "Wyślij link",
+      "sending": "Wysyłamy...",
+      "sentTitle": "Sprawdź skrzynkę",
+      "sentText": "Jeśli istnieje konto z adresem <strong>{email}</strong>, link do ustawienia nowego hasła jest już w drodze. Działa przez godzinę.",
+      "sentHelp": "Nic nie przyszło po kilku minutach? Zajrzyj do spamu albo sprawdź, czy adres jest poprawny.",
+      "otherEmail": "Użyj innego adresu",
+      "title": "Ustaw nowe hasło",
+      "text": "Na wszystkich urządzeniach nastąpi wylogowanie.",
+      "newPassword": "Nowe hasło",
+      "submit": "Zapisz hasło",
+      "pending": "Zapisujemy...",
+      "doneTitle": "Hasło zmienione",
+      "doneText": "Możesz już zalogować się nowym hasłem.",
+      "signIn": "Zaloguj się",
+      "expiredTitle": "Ten link już nie działa",
+      "expiredText": "Wygasł albo został już użyty. Poproś o nowy i użyj go w ciągu godziny.",
+      "newLink": "Wyślij nowy link"
+    },
+    "verifyEmail": {
+      "verified": {
+        "title": "Adres potwierdzony",
+        "text": "Dziękujemy, Twój adres e-mail jest potwierdzony.",
+        "action": "Przeglądaj oferty"
+      },
+      "approved": {
+        "title": "Został jeszcze jeden link",
+        "text": "Wysłaliśmy drugi link na nowy adres. E-mail zmieni się po jego otwarciu.",
+        "action": "Wróć do ustawień"
+      },
+      "changed": {
+        "title": "Adres zmieniony",
+        "text": "Od teraz loguj się nowym adresem.",
+        "action": "Przejdź do ustawień"
+      },
+      "failed": {
+        "title": "Ten link już nie działa",
+        "text": "Wygasł albo został już użyty. Nowy możesz wysłać w ustawieniach.",
+        "action": "Przejdź do ustawień"
+      }
+    }
   },
   "Dates": {
     "upcoming": "wkrótce",
@@ -406,7 +450,10 @@
     "companyMissing": "Ta firma nie istnieje.",
     "companyNotActive": "Twój plan nie obejmuje ofert dla tej firmy.",
     "companiesUsedUp": "Masz już maksymalną liczbę firm w swoim planie.",
-    "companyNotAdded": "Nie udało się dodać firmy. Spróbuj ponownie."
+    "companyNotAdded": "Nie udało się dodać firmy. Spróbuj ponownie.",
+    "emailsOff": "Wysyłanie e-maili jest teraz wyłączone. Spróbuj ponownie później.",
+    "tooManyEmails": "Za dużo e-maili w krótkim czasie. Spróbuj ponownie za godzinę.",
+    "sameEmail": "To już jest adres Twojego konta."
   },
   "Bookmarks": {
     "title": "Zapisane oferty",
@@ -899,7 +946,8 @@
       "title": "E-mail",
       "description": "Adres Twojego konta.",
       "verified": "Potwierdzony",
-      "notVerified": "Niepotwierdzony"
+      "notVerified": "Niepotwierdzony",
+      "sendLink": "Wyślij link do potwierdzenia"
     },
     "methods": {
       "title": "Sposoby logowania",
@@ -997,6 +1045,20 @@
       "account_already_linked_to_different_user": "To konto jest już połączone z kimś innym.",
       "unable_to_link_account": "Adres e-mail tego konta nie jest potwierdzony. Potwierdź go u dostawcy i spróbuj ponownie.",
       "default": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "changeEmail": {
+      "open": "Zmień",
+      "title": "Zmień adres e-mail",
+      "verifiedText": "Dla bezpieczeństwa najpierw wyślemy link na {email}, a potem drugi na nowy adres. E-mail zmieni się po otwarciu obu.",
+      "unverifiedText": "Na nowy adres wyślemy link, aby potwierdzić, że należy do Ciebie.",
+      "new": "Nowy adres e-mail",
+      "submit": "Zmień adres",
+      "pending": "Wysyłamy...",
+      "error": "Adresu nie zmieniono",
+      "approveTitle": "Sprawdź skrzynkę",
+      "approveText": "Otwórz link wysłany na {email}. Jeśli nie dotrze, nowy adres może już należeć do innego konta.",
+      "done": "Adres zmieniony",
+      "doneText": "Na {email} wysłaliśmy link do potwierdzenia."
     }
   },
   "Offers": {
@@ -1150,6 +1212,46 @@
     "title": "Tej strony jeszcze nie ma",
     "text": "Adres może być błędny albo jeszcze jej nie zbudowaliśmy. Oferty pracy są jednak tutaj.",
     "browseOffers": "Przeglądaj oferty"
+  },
+  "EmailReminder": {
+    "label": "Potwierdzenie adresu e-mail",
+    "text": "Adres <strong>{email}</strong> nie jest jeszcze potwierdzony. Otwórz link z naszej wiadomości albo wyślij nowy.",
+    "send": "Wyślij link",
+    "sending": "Wysyłamy...",
+    "sent": "Link wysłany",
+    "hide": "Ukryj"
+  },
+  "Emails": {
+    "linkHelp": "Jeśli przycisk nie działa, skopiuj ten adres do przeglądarki:",
+    "footer": "Wiadomość od MakeITJob, serwisu z ofertami pracy w IT. Prosimy na nią nie odpowiadać.",
+    "resetPassword": {
+      "subject": "Reset hasła",
+      "title": "Ustaw nowe hasło",
+      "text": "Otrzymaliśmy prośbę o reset hasła do konta {email}.",
+      "action": "Ustaw nowe hasło",
+      "note": "Link działa przez godzinę. Jeśli to nie Twoja prośba, zignoruj tę wiadomość, a hasło pozostanie bez zmian."
+    },
+    "verifyEmail": {
+      "subject": "Potwierdź swój adres e-mail",
+      "title": "Potwierdź swój adres e-mail",
+      "text": "Otwórz link, aby potwierdzić, że {email} to Twój adres.",
+      "action": "Potwierdź adres",
+      "note": "Link działa przez 24 godziny. Jeśli nie masz konta w MakeITJob, zignoruj tę wiadomość."
+    },
+    "approveChange": {
+      "subject": "Zatwierdź nowy adres e-mail",
+      "title": "Czy to Twoja zmiana?",
+      "text": "Otrzymaliśmy prośbę o zmianę adresu Twojego konta na {email}. Po jej zatwierdzeniu wyślemy jeszcze jeden link na nowy adres.",
+      "action": "Zatwierdź zmianę",
+      "note": "Link działa przez 24 godziny. Jeśli to nie Twoja prośba, nie otwieraj go i zmień hasło, bo ktoś inny może mieć dostęp do Twojego konta."
+    },
+    "confirmChange": {
+      "subject": "Potwierdź nowy adres e-mail",
+      "title": "Potwierdź nowy adres e-mail",
+      "text": "Otwórz link, aby używać adresu {email} w swoim koncie MakeITJob.",
+      "action": "Potwierdź nowy adres",
+      "note": "Link działa przez 24 godziny. Jeśli to nie Twoja prośba, zignoruj tę wiadomość."
+    }
   },
   "Metadata": {
     "description": "Make IT Job pomaga specjalistom IT szybko znaleźć dopasowane oferty pracy."
