@@ -56,6 +56,6 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
 
   updateTag('posts');
   updateTag('filter-categories');
-  updateTag(`company:${companyId}`); // the logo could change
+  updateTag(`company:${companyId}`); // its name or logo could change
   return redirect({ href: `/offers?job=${postId}`, locale: await getActionLocale() });
 }

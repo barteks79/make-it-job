@@ -58,7 +58,7 @@ import type { AppLocale } from '@/i18n/routing';
 export type SaveOfferError = { message: string; field?: keyof TOfferInput };
 
 type OfferFormProps = {
-  companyName: string | undefined; // without a company the form also asks about it
+  companyName: string | undefined; // without a company the form also asks what it does
   companyLogo: string | null | undefined;
   savedOffer?: TOfferInput;
   // Opens another page when the offer is saved, so only errors come back
@@ -95,7 +95,7 @@ export function OfferForm({
       location: '',
       salary: '',
       tags: [],
-      companyName: '',
+      companyName: companyName ?? '',
       companyDescription: ''
     }
   });
@@ -105,15 +105,6 @@ export function OfferForm({
   const newName = useWatch({ control, name: 'companyName' });
   const newLogo = useWatch({ control, name: 'companyLogo' });
   const logo = newLogo === undefined ? companyLogo : newLogo;
-
-  const logoField = (
-    <LogoField
-      companyName={companyName ?? newName}
-      logo={logo}
-      onLogoChange={value => form.setValue('companyLogo', value)}
-      onUploadingChange={setIsUploading}
-    />
-  );
 
   // With two languages one of them is open in the tabs, together with its preview
   const [openedLanguage, setOpenedLanguage] = useState<AppLocale>(locale);
@@ -156,21 +147,25 @@ export function OfferForm({
       <Form {...form}>
         <form onSubmit={handleSubmit} noValidate>
           <FormSections>
-            {companyName ? (
-              <FormSection title={t('logo.title')} description={t('logo.description')}>
-                {logoField}
-              </FormSection>
-            ) : (
-              <FormSection title={t('company.title')} description={t('company.description')}>
-                {logoField}
-                <TextField
-                  control={control}
-                  name="companyName"
-                  label={t('company.name')}
-                  maxLength={OFFER_LIMITS.companyName}
-                  placeholder={t('company.namePlaceholder')}
-                  autoComplete="organization"
-                />
+            <FormSection
+              title={t('company.title')}
+              description={companyName ? t('company.shared') : t('company.description')}
+            >
+              <LogoField
+                companyName={newName}
+                logo={logo}
+                onLogoChange={value => form.setValue('companyLogo', value)}
+                onUploadingChange={setIsUploading}
+              />
+              <TextField
+                control={control}
+                name="companyName"
+                label={t('company.name')}
+                maxLength={OFFER_LIMITS.companyName}
+                placeholder={t('company.namePlaceholder')}
+                autoComplete="organization"
+              />
+              {companyName ? undefined : (
                 <TextAreaField
                   control={control}
                   name="companyDescription"
@@ -178,8 +173,8 @@ export function OfferForm({
                   maxLength={OFFER_LIMITS.companyDescription}
                   placeholder={t('company.aboutPlaceholder')}
                 />
-              </FormSection>
-            )}
+              )}
+            </FormSection>
 
             <FormSection title={t('language.title')} description={t('language.description')}>
               <LanguageField control={control} onAdd={setOpenedLanguage} />
@@ -316,7 +311,6 @@ export function OfferForm({
 
       <OfferPreview
         control={control}
-        companyName={companyName}
         companyLogo={logo}
         language={language}
       />

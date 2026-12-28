@@ -12,14 +12,12 @@ import type { AppLocale } from '@/i18n/routing';
 
 type OfferPreviewProps = {
   control: Control<TOfferInput>;
-  companyName: string | undefined;
   companyLogo: string | null | undefined;
   language: AppLocale;
 };
 
 export function OfferPreview({
   control,
-  companyName,
   companyLogo,
   language
 }: OfferPreviewProps) {
@@ -27,7 +25,7 @@ export function OfferPreview({
   const format = useFormatter();
   const offer = useWatch({ control });
 
-  const company = companyName ?? (offer.companyName?.trim() || t('preview.company'));
+  const company = offer.companyName?.trim() || t('preview.company');
   const salary = parseSalary(offer.salary ?? '');
   const texts = offer.texts?.[language];
   const tags = offer.tags ?? [];
