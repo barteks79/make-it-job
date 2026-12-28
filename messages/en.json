@@ -916,7 +916,7 @@
     }
   },
   "Offers": {
-    "manage": "Manage your offer",
+    "manage": "Manage",
     "details": {
       "label": "Offer details",
       "close": "Close offer details",

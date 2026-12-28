@@ -23,5 +23,6 @@ export type OfferItemProps = {
   isSignedIn: boolean;
   isBookmarked: boolean;
   isApplied: boolean;
+  isOwn: boolean; // posted by the signed-in user
   detailsClassName?: string;
 };

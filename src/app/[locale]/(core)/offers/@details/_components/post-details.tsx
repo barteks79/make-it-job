@@ -13,7 +13,7 @@ import { getPostById } from '@/lib/post/get-post-by-id';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { ExperienceLevel } from '../../_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../_components/job-card/job-tag-badge';
-import { DetailsApplyButton } from './details-apply-button';
+import { OfferButton } from '../../_components/job-card/offer-button';
 import { PostNotFound } from './post-not-found';
 import { RecordView } from './record-view';
 import { localizePost } from '@/lib/post/localize-post';
@@ -51,7 +51,14 @@ export async function PostDetails({ postId }: { postId: string }) {
 
         <p className="text-sm text-muted-foreground text-pretty">{post.description}</p>
 
-        <DetailsApplyButton post={post} company={company} viewer={viewer} />
+        <OfferButton
+          className="w-full"
+          post={post}
+          company={company}
+          isApplied={viewer.appliedPostIds.includes(post.id)}
+          isOwn={Boolean(viewer.userId) && company.ownerId === viewer.userId}
+          isSignedIn={Boolean(viewer.userId)}
+        />
       </header>
 
       <dl className="flex flex-col py-2 -mx-5 px-5 border-y">
