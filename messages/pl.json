@@ -916,7 +916,7 @@
     }
   },
   "Offers": {
-    "manage": "Zarządzaj ofertą",
+    "manage": "Zarządzaj",
     "details": {
       "label": "Szczegóły oferty",
       "close": "Zamknij szczegóły oferty",

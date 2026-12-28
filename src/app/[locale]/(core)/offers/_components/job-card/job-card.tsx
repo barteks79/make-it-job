@@ -4,11 +4,11 @@ import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
-import { ApplyButton } from './apply-button';
 import { BookmarkButton } from './bookmark-button';
 import { DetailsButton } from './details-button';
 import { ExperienceLevel } from './experience-level';
 import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
+import { OfferButton } from './offer-button';
 import { type OfferItemProps } from './offer-item';
 import { OfferLanguage } from './offer-language';
 
@@ -18,6 +18,7 @@ export function JobPostCard({
   isSignedIn,
   isBookmarked,
   isApplied,
+  isOwn,
   detailsClassName
 }: OfferItemProps) {
   const t = useTranslations('Offers');
@@ -74,12 +75,13 @@ export function JobPostCard({
 
         <footer className="flex gap-2 p-3 border-t">
           <DetailsButton postId={post.id} className={detailsClassName} />
-          <ApplyButton
+          <OfferButton
             size="sm"
             className="relative z-10 flex-1"
             post={post}
             company={company}
             isApplied={isApplied}
+            isOwn={isOwn}
             isSignedIn={isSignedIn}
           />
         </footer>

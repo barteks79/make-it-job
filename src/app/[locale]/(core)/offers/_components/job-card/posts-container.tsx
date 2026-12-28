@@ -39,12 +39,13 @@ export async function PostsContainer({
   ]);
 
   const locale = await getLocale();
-  const offers = posts.map(({ post, company }) => ({
+  const offers = posts.map(({ post, company, ownerId }) => ({
     post: localizePost(post, locale),
     company,
     isSignedIn: Boolean(userId),
     isBookmarked: bookmarkedPostIds.includes(post.id),
-    isApplied: appliedPostIds.includes(post.id)
+    isApplied: appliedPostIds.includes(post.id),
+    isOwn: Boolean(userId) && ownerId === userId
   }));
 
   return (

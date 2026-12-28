@@ -39,7 +39,8 @@ async function getPosts(filters: Filters, page: number) {
         closedAt: posts.closedAt,
         createdAt: posts.createdAt
       },
-      company: { name: companies.name, image: companies.image }
+      company: { name: companies.name, image: companies.image },
+      ownerId: companies.ownerId // decides between the Apply and Manage buttons
     })
     .from(posts)
     .innerJoin(companies, eq(posts.companyId, companies.id))

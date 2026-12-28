@@ -3,11 +3,11 @@ import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
-import { ApplyButton } from './apply-button';
 import { BookmarkButton } from './bookmark-button';
 import { DetailsButton } from './details-button';
 import { ExperienceLevel } from './experience-level';
 import { JobTagBadge, JobTypeBadge } from './job-tag-badge';
+import { OfferButton } from './offer-button';
 import { OFFER_ROW_GRID } from './offers-list-header';
 import { type OfferItemProps } from './offer-item';
 import { useFormatter } from 'next-intl';
@@ -21,6 +21,7 @@ export function JobPostRow({
   isSignedIn,
   isBookmarked,
   isApplied,
+  isOwn,
   detailsClassName
 }: OfferItemProps) {
   const format = useFormatter();
@@ -104,12 +105,13 @@ export function JobPostRow({
           className={cn('@min-[40rem]:flex-none', detailsClassName)}
         />
 
-        <ApplyButton
+        <OfferButton
           size="sm"
           className="relative z-10 flex-1 @min-[40rem]:flex-none @min-[40rem]:min-w-17 @min-[40rem]:[&_svg]:hidden"
           post={post}
           company={company}
           isApplied={isApplied}
+          isOwn={isOwn}
           isSignedIn={isSignedIn}
         />
       </footer>

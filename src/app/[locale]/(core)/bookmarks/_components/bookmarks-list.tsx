@@ -63,6 +63,7 @@ async function SavedOffers({
       isSignedIn: true,
       isBookmarked: true,
       isApplied: appliedPostIds.includes(post.id),
+      isOwn: company.ownerId === userId,
       // The offer details are visible only on screens this wide
       detailsClassName: 'hidden xl:inline-flex'
     }));
