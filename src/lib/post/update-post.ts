@@ -23,10 +23,10 @@ export async function updatePost(owner: PostOwner, offer: TOffer) {
   const [post] = await db.select({ salary: posts.salary }).from(posts).where(isOwnPost(owner));
   if (!post) return false;
 
+  const [salaryLanguage] = offer.languages;
   // The form shows a rounded amount. When nobody changed it, the exact one stays
   const isSalaryKept =
-    toLocalSalary(post.salary, offer.salaryLanguage) ===
-    toLocalSalary(offer.salary, offer.salaryLanguage);
+    toLocalSalary(post.salary, salaryLanguage) === toLocalSalary(offer.salary, salaryLanguage);
   const salary = isSalaryKept ? post.salary : offer.salary;
 
   const updated = await db

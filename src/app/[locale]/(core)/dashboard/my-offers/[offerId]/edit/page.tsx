@@ -5,7 +5,7 @@ import { headers } from 'next/headers';
 import { Link } from '@/i18n/navigation';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,6 @@ import { updateOffer } from './_actions/update-offer';
 import type { OwnedOffer } from '@/lib/hiring/get-owned-offers';
 import type { JobPost, PostTranslation } from '@/db/schema';
 import type { TOfferInput, TOfferTextsInput } from '@/types/offer-schema';
-import type { AppLocale } from '@/i18n/routing';
 
 type EditOfferProps = { params: Promise<{ offerId: string }> };
 
@@ -57,7 +56,7 @@ async function EditOffer({ params }: EditOfferProps) {
     <OfferForm
       key={offer.post.updatedAt.getTime()}
       companies={[company]}
-      savedOffer={createFormValues(offer, await getLocale())}
+      savedOffer={createFormValues(offer)}
       saveOffer={updateOffer.bind(null, offerId)}
       labels={{ submit: t('edit.submit'), pending: t('edit.pending'), error: t('edit.error') }}
       footer={
@@ -69,7 +68,7 @@ async function EditOffer({ params }: EditOfferProps) {
   );
 }
 
-function createFormValues({ post }: OwnedOffer, locale: AppLocale): TOfferInput {
+function createFormValues({ post }: OwnedOffer): TOfferInput {
   const { experience, jobType, workType, tags, language, translation } = post;
 
   return {
@@ -85,8 +84,7 @@ function createFormValues({ post }: OwnedOffer, locale: AppLocale): TOfferInput 
     workType,
     tags,
     location: post.location ?? '',
-    salary: String(toLocalSalary(post.salary, locale)),
-    salaryLanguage: locale
+    salary: String(toLocalSalary(post.salary, language))
   };
 }
 

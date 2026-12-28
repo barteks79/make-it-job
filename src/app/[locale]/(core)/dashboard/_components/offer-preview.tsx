@@ -7,7 +7,8 @@ import { CompanyMark } from '@/components/custom/company-mark';
 import { ExperienceLevel } from '../../offers/_components/job-card/experience-level';
 import { JobTagBadge, JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
 
-import { parseSalary } from '@/lib/salary';
+import { SALARY_UNITS } from '@/config/salary';
+import { toLocalSalary } from '@/lib/salary';
 import { splitLines, type TOfferInput } from '@/types/offer-schema';
 import type { AppLocale } from '@/i18n/routing';
 import type { OfferCompany } from './company-field';
@@ -16,16 +17,15 @@ type OfferPreviewProps = {
   control: Control<TOfferInput>;
   company: OfferCompany | undefined; // not chosen yet
   language: AppLocale;
+  yearlySalary: number; // US dollars, NaN when it is not typed yet
 };
 
-export function OfferPreview({ control, company, language }: OfferPreviewProps) {
+export function OfferPreview({ control, company, language, yearlySalary }: OfferPreviewProps) {
   const t = useTranslations('OfferForm');
   const format = useFormatter();
   const offer = useWatch({ control });
 
   const companyName = company?.name ?? t('preview.company');
-  // Typed the way the page shows it, so it needs no conversion
-  const salary = parseSalary(offer.salary ?? '');
   const texts = offer.texts?.[language];
   const tags = offer.tags ?? [];
 
@@ -67,9 +67,11 @@ export function OfferPreview({ control, company, language }: OfferPreviewProps) 
       </div>
 
       <dl className="flex flex-col px-5 py-2 border-t text-sm">
-        <PreviewRow label={t('preview.salary')}>
-          {salary ? (
-            <span className="font-medium tabular-nums">{format.number(salary, 'salary')}</span>
+        <PreviewRow label={t(`preview.salary.${language}`)}>
+          {yearlySalary ? (
+            <span className="font-medium tabular-nums">
+              {format.number(toLocalSalary(yearlySalary, language), SALARY_UNITS[language].currency)}
+            </span>
           ) : undefined}
         </PreviewRow>
         <PreviewRow label={t('preview.experience')}>

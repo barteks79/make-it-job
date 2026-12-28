@@ -364,7 +364,8 @@
     "experienceRequired": "Choose the experience level.",
     "jobTypeRequired": "Choose the job type.",
     "workTypeRequired": "Choose the work type.",
-    "salaryRange": "Enter a yearly salary between {limit, number, salary} and {maxLimit, number, salary}.",
+    "salaryRangeUSD": "Enter a yearly salary between {limit, number, USD} and {maxLimit, number, USD}.",
+    "salaryRangePLN": "Enter a monthly salary between {limit, number, PLN} and {maxLimit, number, PLN}.",
     "descriptionRequired": "Describe the job in a few sentences.",
     "tagRequired": "Add at least one technology.",
     "tooManyTags": "Add up to {limit} technologies.",
@@ -438,8 +439,14 @@
     "conditions": {
       "title": "Conditions",
       "description": "Every offer has to show its salary.",
-      "salary": "Annual salary in US dollars",
-      "salaryPlaceholder": "85,000",
+      "salary": {
+        "en": "Annual salary in US dollars",
+        "pl": "Monthly salary in zlotys"
+      },
+      "otherSalary": {
+        "en": "In English: {amount, number, USD} a year",
+        "pl": "In Polish: {amount, number, PLN} a month"
+      },
       "experience": "Experience",
       "jobType": "Job type",
       "workType": "Work type",
@@ -475,7 +482,10 @@
       "title": "Preview for candidates",
       "position": "Your position",
       "summary": "A short description will show up here.",
-      "salary": "Annual salary",
+      "salary": {
+        "en": "Annual salary",
+        "pl": "Monthly salary"
+      },
       "experience": "Experience",
       "location": "Location",
       "about": "About the job",

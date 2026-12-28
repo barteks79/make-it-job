@@ -364,7 +364,8 @@
     "experienceRequired": "Wybierz poziom doświadczenia.",
     "jobTypeRequired": "Wybierz wymiar pracy.",
     "workTypeRequired": "Wybierz tryb pracy.",
-    "salaryRange": "Podaj miesięczną pensję od {limit, number, salary} do {maxLimit, number, salary}.",
+    "salaryRangeUSD": "Podaj roczną pensję od {limit, number, USD} do {maxLimit, number, USD}.",
+    "salaryRangePLN": "Podaj miesięczną pensję od {limit, number, PLN} do {maxLimit, number, PLN}.",
     "descriptionRequired": "Opisz pracę w kilku zdaniach.",
     "tagRequired": "Dodaj co najmniej jedną technologię.",
     "tooManyTags": "Dodaj najwyżej {limit} technologii.",
@@ -438,8 +439,14 @@
     "conditions": {
       "title": "Warunki",
       "description": "Każda oferta musi pokazywać pensję.",
-      "salary": "Miesięczna pensja w złotych",
-      "salaryPlaceholder": "25 000",
+      "salary": {
+        "en": "Roczna pensja w dolarach",
+        "pl": "Miesięczna pensja w złotych"
+      },
+      "otherSalary": {
+        "en": "Po angielsku: {amount, number, USD} rocznie",
+        "pl": "Po polsku: {amount, number, PLN} miesięcznie"
+      },
       "experience": "Doświadczenie",
       "jobType": "Wymiar pracy",
       "workType": "Tryb pracy",
@@ -475,7 +482,10 @@
       "title": "Podgląd dla kandydatów",
       "position": "Twoje stanowisko",
       "summary": "Tu pojawi się krótki opis.",
-      "salary": "Miesięczna pensja",
+      "salary": {
+        "en": "Roczna pensja",
+        "pl": "Miesięczna pensja"
+      },
       "experience": "Doświadczenie",
       "location": "Lokalizacja",
       "about": "O pracy",
