@@ -26,13 +26,14 @@ export function CompanyMark({ name, logo, className }: CompanyMarkProps) {
   );
 }
 
-// White in both themes, because most logos are made for a light background
+// White in both themes, because most logos are made for a light background. The white ends 1px before
+// the edge, otherwise it shows through the rounded corners as a light line around dark logos
 export function CompanyLogo({ src, className }: { src: string; className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        'relative block size-9 shrink-0 rounded-lg bg-white shadow-raised overflow-hidden select-none',
+        'relative block size-9 shrink-0 rounded-lg shadow-raised overflow-hidden select-none before:absolute before:inset-px before:rounded-[inherit] before:bg-white dark:shadow-none',
         className
       )}
     >
