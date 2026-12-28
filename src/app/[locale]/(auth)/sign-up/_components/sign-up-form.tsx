@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { useForm } from 'react-hook-form';
 import { authClient } from '@/lib/auth/client';
@@ -21,13 +21,15 @@ import {
   FormMessage
 } from '@/components/ui/form';
 
-import { COMPLETE_PROFILE_URL, PASSWORD_LENGTH } from '@/config/auth';
+import { AUTH_LINK_PAGES, COMPLETE_PROFILE_URL, PASSWORD_LENGTH } from '@/config/auth';
 import { PROFILE_LIMITS } from '@/config/profile';
+import { addLocale } from '@/i18n/locale-path';
 import { PasswordInput } from '../../_components/password-input';
 import { SubmitButton } from '../../_components/submit-button';
 
 export function SignUpForm() {
   const t = useTranslations('Auth');
+  const locale = useLocale();
   const router = useRouter();
 
   const form = useForm({
@@ -49,7 +51,7 @@ export function SignUpForm() {
         email: data.email,
         password: data.password,
         name: createUsername(data.email),
-        callbackURL: COMPLETE_PROFILE_URL
+        callbackURL: addLocale(AUTH_LINK_PAGES.verifyEmail, locale) // for the link in the email
       },
       {
         onSuccess: () => {

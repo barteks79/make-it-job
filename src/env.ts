@@ -16,6 +16,12 @@ export const env = createEnv({
     GOOGLE_CLIENT_SECRET: z.string().optional(),
     GITHUB_CLIENT_ID: z.string().optional(),
     GITHUB_CLIENT_SECRET: z.string().optional(),
+    // without these no emails are sent, `npm run dev` prints them in the terminal instead
+    GMAIL_MAIL: z.email().optional(),
+    GMAIL_PASSWORD: z
+      .string()
+      .transform(value => value.replace(/\s/g, '')) // Google shows it in groups of four letters
+      .optional(),
     // without these only uploading files does not work
     AWS_ENDPOINT_URL_S3: z.url().optional(),
     AWS_REGION: z.string().optional(),

@@ -309,7 +309,51 @@
       "showcaseText": "Fill it in once, then follow every answer in one place.",
       "passwordPlaceholder": "At least {min} characters"
     },
-    "continueWith": "Continue with {provider}"
+    "continueWith": "Continue with {provider}",
+    "resetPassword": {
+      "backToSignIn": "Back to sign in",
+      "requestTitle": "Reset your password",
+      "requestText": "Enter the email of your account and we’ll send you a link to set a new password.",
+      "send": "Send the link",
+      "sending": "Sending...",
+      "sentTitle": "Check your inbox",
+      "sentText": "If there is an account for <strong>{email}</strong>, a link to set a new password is on its way. It works for one hour.",
+      "sentHelp": "Nothing after a few minutes? Look in the spam folder, or check the address.",
+      "otherEmail": "Use a different address",
+      "title": "Set a new password",
+      "text": "You’ll be signed out on all your devices.",
+      "newPassword": "New password",
+      "submit": "Save the password",
+      "pending": "Saving...",
+      "doneTitle": "Password changed",
+      "doneText": "You can sign in with your new password now.",
+      "signIn": "Sign in",
+      "expiredTitle": "This link no longer works",
+      "expiredText": "It has expired or has already been used. Ask for a new one and use it within an hour.",
+      "newLink": "Get a new link"
+    },
+    "verifyEmail": {
+      "verified": {
+        "title": "Email confirmed",
+        "text": "Thank you, your address is confirmed.",
+        "action": "Browse offers"
+      },
+      "approved": {
+        "title": "One more link to open",
+        "text": "We’ve sent a second link to your new address. Your email changes once you open it.",
+        "action": "Back to settings"
+      },
+      "changed": {
+        "title": "Email changed",
+        "text": "From now on, use the new address to sign in.",
+        "action": "Go to settings"
+      },
+      "failed": {
+        "title": "This link no longer works",
+        "text": "It has expired or has already been used. You can send a new one from the settings.",
+        "action": "Go to settings"
+      }
+    }
   },
   "Dates": {
     "upcoming": "upcoming",
@@ -406,7 +450,10 @@
     "companyMissing": "This company does not exist.",
     "companyNotActive": "Your plan does not include offers for this company.",
     "companiesUsedUp": "You already have all companies of your plan.",
-    "companyNotAdded": "Your company was not added. Please try again."
+    "companyNotAdded": "Your company was not added. Please try again.",
+    "emailsOff": "Emails are turned off right now. Please try again later.",
+    "tooManyEmails": "Too many emails in a short time. Please try again in an hour.",
+    "sameEmail": "This is already the email of your account."
   },
   "Bookmarks": {
     "title": "Bookmarks",
@@ -899,7 +946,8 @@
       "title": "Email",
       "description": "The address of your account.",
       "verified": "Verified",
-      "notVerified": "Not verified"
+      "notVerified": "Not verified",
+      "sendLink": "Send a confirmation link"
     },
     "methods": {
       "title": "Sign-in methods",
@@ -997,6 +1045,20 @@
       "account_already_linked_to_different_user": "That account is already connected to another user.",
       "unable_to_link_account": "The email address of that account is not verified. Verify it with the provider and try again.",
       "default": "Something went wrong. Please try again."
+    },
+    "changeEmail": {
+      "open": "Change",
+      "title": "Change email",
+      "verifiedText": "For your safety we’ll first send a link to {email}, and then another one to the new address. The email changes after you open both.",
+      "unverifiedText": "We’ll send a link to the new address to confirm that it’s yours.",
+      "new": "New email",
+      "submit": "Change email",
+      "pending": "Sending...",
+      "error": "Email not changed",
+      "approveTitle": "Check your inbox",
+      "approveText": "Open the link we’ve sent to {email}. If it doesn’t arrive, the new address may already belong to another account.",
+      "done": "Email changed",
+      "doneText": "We’ve sent a link to {email} to confirm it."
     }
   },
   "Offers": {
@@ -1150,6 +1212,46 @@
     "title": "This page doesn’t exist yet",
     "text": "The address may be wrong, or we haven’t built it. The job offers are here, though.",
     "browseOffers": "Browse offers"
+  },
+  "EmailReminder": {
+    "label": "Email confirmation",
+    "text": "<strong>{email}</strong> isn’t confirmed yet. Open the link from our email, or send a new one.",
+    "send": "Send a link",
+    "sending": "Sending...",
+    "sent": "Link sent",
+    "hide": "Hide"
+  },
+  "Emails": {
+    "linkHelp": "If the button doesn’t work, copy this address into your browser:",
+    "footer": "Sent by MakeITJob, a job board for the IT industry. Please don’t reply to this email.",
+    "resetPassword": {
+      "subject": "Reset your password",
+      "title": "Set a new password",
+      "text": "We got a request to reset the password of the account {email}.",
+      "action": "Set a new password",
+      "note": "The link works for one hour. If you didn’t ask for it, ignore this email and your password will stay the same."
+    },
+    "verifyEmail": {
+      "subject": "Confirm your email address",
+      "title": "Confirm your email address",
+      "text": "Open the link to confirm that {email} is your address.",
+      "action": "Confirm the address",
+      "note": "The link works for 24 hours. If you don’t have an account at MakeITJob, ignore this email."
+    },
+    "approveChange": {
+      "subject": "Approve your new email address",
+      "title": "Is this change yours?",
+      "text": "We got a request to change the email of your account to {email}. After you approve it, we’ll send one more link to the new address.",
+      "action": "Approve the change",
+      "note": "The link works for 24 hours. If you didn’t ask for this, don’t open it and change your password, because someone else may have access to your account."
+    },
+    "confirmChange": {
+      "subject": "Confirm your new email address",
+      "title": "Confirm your new email address",
+      "text": "Open the link to use {email} for your MakeITJob account.",
+      "action": "Confirm the new address",
+      "note": "The link works for 24 hours. If you didn’t ask for this change, ignore this email."
+    }
   },
   "Metadata": {
     "description": "MakeITJob is a web application that helps IT professionals find personalized job offers quickly and efficiently."

@@ -17,6 +17,7 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
 - **Companies** with a name, logo and description shared by all their offers: one on the Free and Premium plans, up to three on Business.
 - **Managing own offers**: views and applications on a chart, applicants with their profile and resume, accepting or rejecting them, messages, editing and closing an offer.
 - **Accounts** with email and password, Google or GitHub, and a short profile setup after signing up.
+- **Emails** in both languages with links to reset a password, confirm an address and change it.
 - **English and Polish** interface, with salaries in US dollars a year or zlotys a month, offers written in one or both languages and a filter by offer language.
 - Dark and light theme, and a layout that works on phones.
 
@@ -122,6 +123,10 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
      GITHUB_CLIENT_ID=
      GITHUB_CLIENT_SECRET=
 
+     # Emails, optional: a Gmail account and its app password (https://myaccount.google.com/apppasswords)
+     GMAIL_MAIL=
+     GMAIL_PASSWORD=
+
      ```
 
   4. Open `Docker Desktop` and run:
@@ -164,6 +169,8 @@ A job board for the IT industry. Candidates browse offers, apply and follow the 
   - Both branches have two buckets: `avatars` (public, with company logos under `logos/`) and `resumes` (private).
   - `npm run db:seed` also sends the logos of the sample companies from `src/db/seed/logos` to the storage.
     Without the storage variables it skips them and the companies show the first letter of their name.
+  - Emails go through Gmail, which allows about 500 a day. Without the `GMAIL_*` variables `npm run dev` prints them in the terminal,
+    so their links still work, and `npm start` hides everything that needs an email.
   - The sample offers have no owner who could answer. To try out the inbox, apply to a few of them and run `npm run db:seed:messages`,
     which adds a sample answer to every application without one. Use it only on the local database.
   - To try out managing offers with a single account, post an offer and run `npm run db:seed:applicants`, which adds

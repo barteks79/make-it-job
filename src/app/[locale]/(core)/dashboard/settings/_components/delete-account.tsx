@@ -9,7 +9,11 @@ import { DeleteAccountDialog } from './delete-account-dialog';
 export async function DeleteAccount() {
   await io(); // the session check depends on the current time
 
-  const data = await auth.api.getSession({ headers: await headers() });
+  // The user types the email shown in the Email section, which also skips the cookie
+  const data = await auth.api.getSession({
+    headers: await headers(),
+    query: { disableCookieCache: true }
+  });
   if (!data) unauthorized();
 
   const companies = await getOwnedCompanies(data.user.id);

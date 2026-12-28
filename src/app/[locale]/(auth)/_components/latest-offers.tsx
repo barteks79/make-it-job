@@ -8,7 +8,7 @@ import { OptionLabel } from '@/components/custom/option-label';
 import { Salary } from '@/components/custom/salary';
 import { TAG_TONES } from '@/config/tag-tones';
 import { cn } from '@/lib/utils';
-import { Strands } from '../../_components/strands';
+import { Strands } from './strands';
 import { getLocale } from 'next-intl/server';
 
 const OFFERS_LIMIT = 4;
