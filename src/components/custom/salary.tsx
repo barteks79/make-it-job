@@ -1,10 +1,15 @@
 import { useFormatter, useLocale } from 'next-intl';
-import { toLocalSalary } from '@/lib/salary';
+import { convertSalary } from '@/lib/salary';
+import type { AppLocale } from '@/i18n/routing';
 
-// `value` is in US dollars per year, as in the database. Polish pages show zlotys per month
-export function Salary({ value }: { value: number }) {
+type SalaryProps = {
+  value: number; // from localizePost or selectSalary, already the way the page shows it
+  writtenIn?: AppLocale; // for amounts that exist in one language only
+};
+
+export function Salary({ value, writtenIn }: SalaryProps) {
   const locale = useLocale();
   const format = useFormatter();
 
-  return format.number(toLocalSalary(value, locale), 'salary');
+  return format.number(convertSalary(value, writtenIn ?? locale, locale), 'salary');
 }

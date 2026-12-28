@@ -8,7 +8,7 @@ import { ExperienceLevel } from '../../offers/_components/job-card/experience-le
 import { JobTagBadge, JobTypeBadge } from '../../offers/_components/job-card/job-tag-badge';
 
 import { SALARY_UNITS } from '@/config/salary';
-import { parseSalary, toLocalSalary, toYearlyDollars } from '@/lib/salary';
+import { parseSalary } from '@/lib/salary';
 import { splitLines, type TOfferInput } from '@/types/offer-schema';
 import type { AppLocale } from '@/i18n/routing';
 import type { OfferCompany } from './company-field';
@@ -25,11 +25,8 @@ export function OfferPreview({ control, company, language }: OfferPreviewProps) 
   const offer = useWatch({ control });
 
   const companyName = company?.name ?? t('preview.company');
-  const yearlySalary = toYearlyDollars(
-    parseSalary(offer.salary ?? ''),
-    offer.salaryLanguage ?? language
-  );
   const texts = offer.texts?.[language];
+  const salary = parseSalary(texts?.salary ?? '');
   const tags = offer.tags ?? [];
 
   return (
@@ -71,9 +68,9 @@ export function OfferPreview({ control, company, language }: OfferPreviewProps) 
 
       <dl className="flex flex-col px-5 py-2 border-t text-sm">
         <PreviewRow label={t(`preview.salary.${language}`)}>
-          {yearlySalary ? (
+          {salary ? (
             <span className="font-medium tabular-nums">
-              {format.number(toLocalSalary(yearlySalary, language), SALARY_UNITS[language].currency)}
+              {format.number(salary, SALARY_UNITS[language].currency)}
             </span>
           ) : undefined}
         </PreviewRow>

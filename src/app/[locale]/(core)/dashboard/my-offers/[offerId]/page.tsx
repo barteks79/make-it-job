@@ -7,12 +7,13 @@ import { Link } from '@/i18n/navigation';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { PencilIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
+import { localizePost } from '@/lib/post/localize-post';
 import { CompanyMark } from '@/components/custom/company-mark';
 import { RelativeDate } from '@/components/custom/relative-date';
 import { Salary } from '@/components/custom/salary';
@@ -104,7 +105,8 @@ async function Offer({ params, searchParams }: OfferPageProps) {
 
 function OfferHeader({ offer }: { offer: OwnedOffer }) {
   const t = useTranslations('MyOffers');
-  const { post, companyName, companyLogo } = offer;
+  const { companyName, companyLogo } = offer;
+  const post = localizePost(offer.post, useLocale());
 
   return (
     <header className="flex flex-wrap justify-between items-end gap-4">

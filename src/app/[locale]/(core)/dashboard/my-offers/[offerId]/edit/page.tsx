@@ -13,7 +13,6 @@ import { OfferForm } from '../../../_components/offer-form';
 import { OfferFormSkeleton } from '../../../_components/offer-form-skeleton';
 import { OfferNotFound } from '../../_components/offer-not-found';
 import { EMPTY_TEXTS } from '@/config/offer-form';
-import { toLocalSalary } from '@/lib/salary';
 import { updateOffer } from './_actions/update-offer';
 import type { OwnedOffer } from '@/lib/hiring/get-owned-offers';
 import type { JobPost, PostTranslation } from '@/db/schema';
@@ -83,9 +82,7 @@ function createFormValues({ post }: OwnedOffer): TOfferInput {
     jobType,
     workType,
     tags,
-    location: post.location ?? '',
-    salary: String(toLocalSalary(post.salary, language)),
-    salaryLanguage: language
+    location: post.location ?? ''
   };
 }
 
@@ -93,6 +90,7 @@ function createTextValues(texts: JobPost | PostTranslation): TOfferTextsInput {
   return {
     position: texts.position,
     description: texts.description,
+    salary: String(texts.salary),
     information: texts.information.join('\n'),
     requirements: texts.requirements.join('\n')
   };

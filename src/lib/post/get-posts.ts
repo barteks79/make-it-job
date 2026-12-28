@@ -9,7 +9,7 @@ import { OFFERS_PER_PAGE } from '@/config/pagination';
 import { buildWhereClause, getSortClause, type Filters } from '@/lib/filter';
 import { getPostsSummary } from './get-posts-summary';
 
-// The list shows only the position and the description, so the long lists of the translation stay in the database
+// The list shows only the position, the description and the salary, so the long lists of the translation stay in the database
 type ListedTranslation = Omit<
   NonNullable<JobPost['translation']>,
   'information' | 'requirements'
@@ -46,7 +46,7 @@ async function getPosts(filters: Filters, page: number) {
     .innerJoin(companies, eq(posts.companyId, companies.id))
     .where(buildWhereClause(filters))
     // Offers with the same salary need a fixed order, otherwise one could show up on two pages
-    .orderBy(getSortClause(filters.sort), desc(posts.createdAt), posts.id)
+    .orderBy(getSortClause(filters), desc(posts.createdAt), posts.id)
     .limit(OFFERS_PER_PAGE)
     .offset((page - 1) * OFFERS_PER_PAGE);
 }

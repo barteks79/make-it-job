@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import {
   useForm,
   useWatch,
@@ -39,7 +39,6 @@ import { TagsInput, addTag } from '@/components/custom/tags-input';
 import { FormSection, FormSections } from './form-section';
 import { PreviewLayout } from './preview-layout';
 import { OfferPreview } from './offer-preview';
-import { SalaryField } from './salary-field';
 import { CompanyField, type OfferCompany } from './company-field';
 import { LanguageField, LanguageTabs } from './offer-languages';
 
@@ -51,6 +50,7 @@ import {
   SUGGESTED_TAGS,
   WORK_TYPES
 } from '@/config/offer-form';
+import { SALARY_UNITS } from '@/config/salary';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
 import { useErrorMessage } from '@/hooks/use-error-message';
 import { OptionLabel, type OptionLabelProps } from '@/components/custom/option-label';
@@ -71,6 +71,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
   const t = useTranslations('OfferForm');
   const getMessage = useErrorMessage();
   const locale = useLocale();
+  const format = useFormatter();
   const [isPending, startTransition] = useTransition();
 
   // The only company is chosen from the start
@@ -79,7 +80,7 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
   const form = useForm<TOfferInput>({
     // `raw` keeps the values as they were typed, the server parses them again
     resolver: (values, context, options) => {
-      const schema = createOfferSchema(values.languages, values.salaryLanguage);
+      const schema = createOfferSchema(values.languages);
       const resolve = zodResolver(schema, undefined, { raw: true }) as Resolver<TOfferInput>;
       return resolve({ ...values, companyId: getCompanyId(values.companyId) }, context, options);
     },
@@ -88,8 +89,6 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
       languages: [locale],
       texts: EMPTY_TEXTS,
       location: '',
-      salary: '',
-      salaryLanguage: locale,
       tags: []
     }
   });
@@ -172,10 +171,13 @@ export function OfferForm({ companies, savedOffer, saveOffer, labels, footer }: 
             <FormSection title={t('conditions.title')} description={t('conditions.description')}>
               {languageTabs}
               <div className="grid items-start gap-4 @md:grid-cols-2">
-                <SalaryField
+                <TextField
+                  key={`salary-${language}`}
                   control={control}
-                  language={language}
-                  otherLanguage={languages.find(value => value !== language)}
+                  name={`texts.${language}.salary`}
+                  label={t(`conditions.salary.${language}`)}
+                  inputMode="numeric"
+                  placeholder={format.number(SALARY_UNITS[language].example)}
                 />
                 <SelectField
                   control={control}
@@ -293,8 +295,6 @@ type FieldProps = {
     | 'tags'
     | `tags.${number}`
     | 'languages'
-    | 'salary'
-    | 'salaryLanguage'
     | `languages.${number}`
     | 'texts'
     | `texts.${AppLocale}`

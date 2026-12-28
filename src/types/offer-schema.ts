@@ -2,20 +2,23 @@ import { z } from 'zod';
 import { EXPERIENCES, JOB_TYPES, OFFER_LIMITS, WORK_TYPES } from '@/config/offer-form';
 import { SALARY_UNITS } from '@/config/salary';
 import { errorMessage } from '@/lib/error-message';
-import { parseSalary, toLocalSalary, toYearlyDollars } from '@/lib/salary';
+import { parseSalary } from '@/lib/salary';
 import { optionalText, requiredText } from '@/lib/text-schema';
 import { routing, type AppLocale } from '@/i18n/routing';
 
-// Written separately in each language of the offer
-const offerTexts = z.object({
-  position: requiredText(errorMessage('positionRequired'), OFFER_LIMITS.position),
-  description: requiredText(errorMessage('descriptionRequired'), OFFER_LIMITS.description),
-  information: lines(errorMessage('responsibilityRequired')),
-  requirements: lines(errorMessage('requirementRequired'))
-});
+// Written separately in each language of the offer, also the salary
+const createOfferTexts = (language: AppLocale) =>
+  z.object({
+    position: requiredText(errorMessage('positionRequired'), OFFER_LIMITS.position),
+    description: requiredText(errorMessage('descriptionRequired'), OFFER_LIMITS.description),
+    salary: salaryIn(language),
+    information: lines(errorMessage('responsibilityRequired')),
+    requirements: lines(errorMessage('requirementRequired'))
+  });
 
-export type TOfferTextsInput = z.input<typeof offerTexts>;
-export type TOfferTexts = z.output<typeof offerTexts>;
+type OfferTexts = ReturnType<typeof createOfferTexts>;
+export type TOfferTextsInput = z.input<OfferTexts>;
+export type TOfferTexts = z.output<OfferTexts>;
 
 const offerFields = z.object({
   companyId: z.uuid(errorMessage('companyRequired')),
@@ -24,7 +27,6 @@ const offerFields = z.object({
   jobType: z.enum(JOB_TYPES, errorMessage('jobTypeRequired')),
   workType: z.enum(WORK_TYPES, errorMessage('workTypeRequired')),
   location: optionalText(OFFER_LIMITS.location),
-  salaryLanguage: z.enum(routing.locales), // the salary was typed the way this language shows it
   tags: z
     .array(z.string().trim().min(1).max(OFFER_LIMITS.tag))
     .min(1, errorMessage('tagRequired'))
@@ -32,25 +34,18 @@ const offerFields = z.object({
     .transform(tags => [...new Set(tags)])
 });
 
-// `languages` are chosen in the form, only their texts are checked and saved. The salary is checked
-// in the currency of `salaryLanguage`
-export function createOfferSchema(languages: unknown, salaryLanguage: unknown) {
-  const salaryLocale =
-    routing.locales.find(locale => locale === salaryLanguage) ?? routing.defaultLocale;
-
+// `languages` are chosen in the form, only their texts are checked and saved.
+export function createOfferSchema(languages: unknown) {
   const textsIn = (language: AppLocale) =>
     (Array.isArray(languages) && languages.includes(language)
-      ? offerTexts
+      ? createOfferTexts(language)
       : z.unknown().transform(() => undefined)) as z.ZodType<
       TOfferTexts | undefined,
       TOfferTextsInput
     >;
 
   return offerFields
-    .extend({
-      texts: z.object({ en: textsIn('en'), pl: textsIn('pl') }),
-      salary: salaryIn(salaryLocale)
-    })
+    .extend({ texts: z.object({ en: textsIn('en'), pl: textsIn('pl') }) })
     .refine(({ workType, location }) => workType === 'Remote' || location !== '', {
       path: ['location'],
       error: errorMessage('cityRequired'),
@@ -63,26 +58,12 @@ export function createOfferSchema(languages: unknown, salaryLanguage: unknown) {
 export type TOfferInput = z.input<ReturnType<typeof createOfferSchema>>;
 export type TOffer = z.output<ReturnType<typeof createOfferSchema>>;
 
-const getSalaryLimits = (locale: AppLocale) => ({
-  min: toLocalSalary(OFFER_LIMITS.minSalary, locale),
-  max: toLocalSalary(OFFER_LIMITS.maxSalary, locale)
-});
+// In the currency of the language
+function salaryIn(language: AppLocale) {
+  const { currency, min, max } = SALARY_UNITS[language];
+  const error = errorMessage(`salaryRange${currency}`, min, max);
 
-export function getSalaryError(locale: AppLocale) {
-  const { min, max } = getSalaryLimits(locale);
-  return errorMessage(`salaryRange${SALARY_UNITS[locale].currency}`, min, max);
-}
-
-// Checked in the currency of the language, saved in US dollars per year
-function salaryIn(locale: AppLocale) {
-  const { min, max } = getSalaryLimits(locale);
-  const error = getSalaryError(locale);
-
-  return z
-    .string()
-    .transform(parseSalary)
-    .pipe(z.number(error).min(min, error).max(max, error))
-    .transform(amount => toYearlyDollars(amount, locale));
+  return z.string().transform(parseSalary).pipe(z.number(error).min(min, error).max(max, error));
 }
 
 function lines(error: string) {

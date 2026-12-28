@@ -101,11 +101,12 @@ export const companies = pgTable('company', {
   ...timestamps
 });
 
-// The texts of an offer in its second language
+// The texts and the salary of an offer in its second language
 export type PostTranslation = {
   language: (typeof languageEnum.enumValues)[number];
   position: string;
   description: string;
+  salary: number;
   information: string[];
   requirements: string[];
 };
@@ -119,13 +120,13 @@ export const posts = pgTable('post', {
   experience: experienceEnum('experience').notNull(),
   jobType: jobTypeEnum('jobType').notNull(),
   workType: workTypeEnum('workType').notNull(),
-  salary: doublePrecision('salary').notNull(),
+  salary: doublePrecision('salary').notNull(), // in the currency of `language`, see SALARY_UNITS
   location: text('location'), // remote offers may not have one
   description: text('description').notNull(),
   tags: text('tags').array().notNull(),
   information: text('information').array().notNull(),
   requirements: text('requirements').array().notNull(),
-  language: languageEnum('language').default('en').notNull(), // of the texts above
+  language: languageEnum('language').default('en').notNull(), // of the texts and the salary above
   translation: jsonb('translation').$type<PostTranslation>(),
   // Closed offers are hidden from candidates. The row stays, so it still counts towards the plan limit
   closedAt: timestamp('closedAt', { withTimezone: true }),

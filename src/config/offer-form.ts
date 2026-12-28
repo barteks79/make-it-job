@@ -19,12 +19,10 @@ export const OFFER_LIMITS = {
   tag: 30,
   line: 200,
   tags: 10, // number of technologies
-  lines: 12, // number of responsibilities, and of requirements
-  minSalary: 1_000, // US dollars per year
-  maxSalary: 1_000_000
+  lines: 12 // number of responsibilities, and of requirements
 } as const;
 
-const EMPTY_TEXT = { position: '', description: '', information: '', requirements: '' };
+const EMPTY_TEXT = { position: '', description: '', salary: '', information: '', requirements: '' };
 
 export const EMPTY_TEXTS: Readonly<Record<AppLocale, typeof EMPTY_TEXT>> = {
   en: EMPTY_TEXT,

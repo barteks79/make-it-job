@@ -23,7 +23,7 @@ export function DemoOfferCard({ offer, className, children }: DemoOfferCardProps
         <div className="flex flex-col flex-1 min-w-0">
           <p className="text-sm font-medium truncate">{offer.position}</p>
           <p className="text-sm text-muted-foreground truncate">
-            {offer.company} · <OptionLabel group="workType" value={offer.workType} /> · <Salary value={offer.salary} />
+            {offer.company} · <OptionLabel group="workType" value={offer.workType} /> · <Salary value={offer.salary} writtenIn="en" />
           </p>
         </div>
 

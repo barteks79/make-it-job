@@ -117,7 +117,7 @@ function SampleApplicationRow({
         <OptionLabel group="workType" value={workType} />
       </Badge>
       <p className="hidden w-18 text-sm font-medium text-right tabular-nums sm:block">
-        <Salary value={salary} />
+        <Salary value={salary} writtenIn="en" />
       </p>
       {/* The status comes last, like the answer of a company */}
       <p
