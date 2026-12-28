@@ -27,7 +27,8 @@ export async function getConversation({
       subject: conversations.subject,
       status: applications.status,
       post: { id: posts.id, position: selectPosition(locale) },
-      companyName: companies.name
+      companyName: companies.name,
+      companyLogo: companies.image
     })
     .from(conversations)
     .innerJoin(applications, eq(conversations.applicationId, applications.id))

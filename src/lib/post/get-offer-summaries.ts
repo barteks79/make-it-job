@@ -18,6 +18,7 @@ export async function getOfferSummaries(locale: AppLocale) {
       id: posts.id,
       position: selectPosition(locale),
       company: companies.name,
+      companyLogo: companies.image,
       salary: posts.salary,
       experience: posts.experience,
       jobType: posts.jobType,

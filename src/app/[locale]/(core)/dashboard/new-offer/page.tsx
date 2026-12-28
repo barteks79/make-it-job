@@ -51,6 +51,7 @@ async function NewOffer() {
     <OfferForm
       key={jobPosts.offers[0]?.id}
       companyName={company?.name}
+      companyLogo={company?.logo}
       saveOffer={postOffer}
       labels={{ submit: t('new.submit'), pending: t('new.pending'), error: t('new.error') }}
       footer={

@@ -57,7 +57,7 @@ function OfferLink({ offer }: { offer: LatestPost }) {
       href={`/offers?job=${offer.id}`}
       className="flex items-center gap-3 w-full max-w-md p-3.5 rounded-xl bg-card shadow-raised outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
     >
-      <CompanyMark name={offer.companyName} />
+      <CompanyMark name={offer.companyName} logo={offer.companyLogo} />
 
       <span className="flex flex-col flex-1 min-w-0">
         <span className="text-sm font-medium truncate">{offer.position}</span>

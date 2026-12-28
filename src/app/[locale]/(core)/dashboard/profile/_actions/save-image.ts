@@ -15,7 +15,7 @@ export const saveImage = async (key: string) => {
   const { id: userId } = data.user;
   const newImage = z.string().max(255).parse(key);
 
-  if (!isFileOwner(newImage, userId) || !(await getFileExists('avatar', newImage))) {
+  if (!isFileOwner('avatar', newImage, userId) || !(await getFileExists('avatar', newImage))) {
     throw new Error('Uploaded image was not found');
   }
 

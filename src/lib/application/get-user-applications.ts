@@ -17,7 +17,11 @@ export async function getUserApplications({
   cacheLife('hours');
 
   return db
-    .select({ application: applications, post: posts, company: { name: companies.name } })
+    .select({
+      application: applications,
+      post: posts,
+      company: { name: companies.name, image: companies.image }
+    })
     .from(applications)
     .innerJoin(posts, eq(applications.postId, posts.id))
     .innerJoin(companies, eq(posts.companyId, companies.id))

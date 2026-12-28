@@ -51,6 +51,7 @@ async function EditOffer({ params }: EditOfferProps) {
     <OfferForm
       key={offer.post.updatedAt.getTime()}
       companyName={offer.companyName}
+      companyLogo={offer.companyLogo}
       savedOffer={createFormValues(offer.post)}
       saveOffer={updateOffer.bind(null, offerId)}
       labels={{ submit: t('edit.submit'), pending: t('edit.pending'), error: t('edit.error') }}

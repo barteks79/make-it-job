@@ -13,10 +13,16 @@ import type { AppLocale } from '@/i18n/routing';
 type OfferPreviewProps = {
   control: Control<TOfferInput>;
   companyName: string | undefined;
+  companyLogo: string | null | undefined;
   language: AppLocale;
 };
 
-export function OfferPreview({ control, companyName, language }: OfferPreviewProps) {
+export function OfferPreview({
+  control,
+  companyName,
+  companyLogo,
+  language
+}: OfferPreviewProps) {
   const t = useTranslations('OfferForm');
   const format = useFormatter();
   const offer = useWatch({ control });
@@ -35,7 +41,7 @@ export function OfferPreview({ control, companyName, language }: OfferPreviewPro
 
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center gap-3.5">
-          <CompanyMark name={company} className="size-12 text-lg rounded-xl" />
+          <CompanyMark name={company} logo={companyLogo} className="size-12 text-lg rounded-xl" />
           <div className="flex flex-col min-w-0">
             <h2 className="text-lg font-semibold tracking-tight wrap-anywhere">
               {texts?.position?.trim() || t('preview.position')}

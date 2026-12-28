@@ -27,7 +27,7 @@ export function JobPostCard({
     <Card className="relative gap-0 h-full py-0 overflow-hidden transition-colors xl:not-has-[[aria-current=true]]:hover:bg-accent/30 has-[[aria-current=true]]:bg-accent/50 has-[[aria-current=true]]:ring-1 has-[[aria-current=true]]:ring-ring">
       <article className="flex flex-col flex-1">
         <header className="flex items-center gap-3 p-4 pb-3.5">
-          <CompanyMark name={company.name} className="size-10" />
+          <CompanyMark name={company.name} logo={company.image} className="size-10" />
 
           <div className="flex flex-col flex-1 min-w-0">
             <div className="flex items-center gap-2">

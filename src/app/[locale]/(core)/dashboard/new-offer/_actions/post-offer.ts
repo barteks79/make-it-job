@@ -6,6 +6,7 @@ import { unauthorized } from 'next/navigation';
 import { redirect } from '@/i18n/navigation';
 import { updateTag } from 'next/cache';
 
+import { isLogoUploaded } from '@/lib/company/company-logo';
 import { getOwnedCompanies } from '@/lib/company/get-owned-companies';
 import { createPost, type CreatePostError } from '@/lib/post/create-post';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
@@ -28,6 +29,7 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
 
   const { id: userId } = session.user;
   let postId: string;
+  let companyId: string;
 
   try {
     const ownedCompanies = await getOwnedCompanies(userId);
@@ -39,11 +41,14 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
     const { data, error: validationError } = schema.safeParse(values);
     if (validationError) return { error: { message: validationError.issues[0].message } };
 
+    if (data.companyLogo && !(await isLogoUploaded(data.companyLogo, userId)))
+      return { error: { message: errorMessage('logoMissing') } };
+
     const result = await createPost(userId, data);
 
     if (result.error) return { error: CREATE_POST_ERRORS[result.error] };
 
-    postId = result.postId;
+    ({ postId, companyId } = result);
   } catch (error) {
     console.error('Saving an offer failed', error);
     return { error: { message: errorMessage('offerNotPosted') } };
@@ -51,5 +56,6 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
 
   updateTag('posts');
   updateTag('filter-categories');
+  updateTag(`company:${companyId}`); // the logo could change
   return redirect({ href: `/offers?job=${postId}`, locale: await getActionLocale() });
 }

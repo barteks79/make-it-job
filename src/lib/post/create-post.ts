@@ -4,6 +4,8 @@ import { db } from '@/db';
 import { companies, posts, users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { countJobPosts } from '@/lib/plan/count-job-posts';
+import { replaceCompanyLogo } from '@/lib/company/company-logo';
+import { deleteFile } from '@/lib/storage';
 import { JOB_POST_LIMITS } from '@/config/pricing';
 import type { TOffer } from '@/types/offer-schema';
 import { createPostValues } from './create-post-values';
@@ -11,13 +13,16 @@ import { createPostValues } from './create-post-values';
 export type CreatePostError = 'LIMIT_REACHED' | 'COMPANY_NAME_TAKEN';
 
 type CreatePostResult =
-  { postId: string; error?: undefined } | { postId?: undefined; error: CreatePostError };
+  | { postId: string; companyId: string; error?: undefined }
+  | { postId?: undefined; error: CreatePostError };
 
 // Saves the offer, and the company when it is the first offer of the user
 export async function createPost(userId: string, offer: TOffer): Promise<CreatePostResult> {
-  const { companyName, companyDescription } = offer;
+  const { companyName, companyDescription, companyLogo } = offer;
 
-  return db.transaction(async tx => {
+  let oldLogo: string | null = null;
+
+  const result = await db.transaction(async (tx): Promise<CreatePostResult> => {
     // The lock makes offers sent at the same time wait for each other, so they can't pass the limit
     const [user] = await tx
       .select({ planId: users.plan })
@@ -40,16 +45,27 @@ export async function createPost(userId: string, offer: TOffer): Promise<CreateP
       ? [ownedCompany]
       : await tx
           .insert(companies)
-          .values({ name: companyName, description: companyDescription, ownerId: userId })
+          .values({
+            name: companyName,
+            description: companyDescription,
+            image: companyLogo,
+            ownerId: userId
+          })
           .onConflictDoNothing({ target: companies.name })
           .returning({ id: companies.id });
     if (!company) return { error: 'COMPANY_NAME_TAKEN' };
+
+    if (ownedCompany)
+      oldLogo = await replaceCompanyLogo({ companyId: company.id, userId, logo: companyLogo }, tx);
 
     const [{ postId }] = await tx
       .insert(posts)
       .values({ ...createPostValues(offer), companyId: company.id })
       .returning({ postId: posts.id });
 
-    return { postId };
+    return { postId, companyId: company.id };
   });
+
+  if (oldLogo) await deleteFile('logo', oldLogo, userId);
+  return result;
 }

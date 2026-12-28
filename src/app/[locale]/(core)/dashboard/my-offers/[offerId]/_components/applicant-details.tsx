@@ -204,7 +204,7 @@ function ProfileSection({ title, children }: React.PropsWithChildren<{ title: st
 type CandidateMessagesProps = { applicant: Applicant; messages: ApplicationMessage[] };
 
 function CandidateMessages({ applicant, messages }: CandidateMessagesProps) {
-  const { applicationId, candidate, companyName, post } = applicant;
+  const { applicationId, candidate, companyName, companyLogo, post } = applicant;
   const candidateName = getCandidateName(candidate);
 
   if (messages.length === 0)
@@ -233,7 +233,7 @@ function CandidateMessages({ applicant, messages }: CandidateMessagesProps) {
               author={message.sender === 'Company' ? companyName : candidateName}
               picture={
                 message.sender === 'Company' ? (
-                  <CompanyMark name={companyName} />
+                  <CompanyMark name={companyName} logo={companyLogo} />
                 ) : (
                   <UserAvatar src={getProfileImage(candidate)} alt="" className="size-9" />
                 )

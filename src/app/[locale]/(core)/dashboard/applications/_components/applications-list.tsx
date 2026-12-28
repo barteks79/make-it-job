@@ -31,7 +31,7 @@ function ApplicationListItem({ entry }: { entry: ApplicationEntry }) {
   return (
     <li className="flex flex-col lg:flex-row lg:items-center gap-3.5 lg:gap-5 px-4 md:px-5 py-3.5">
       <div className="flex flex-1 items-center gap-3 min-w-0">
-        <CompanyMark name={company.name} />
+        <CompanyMark name={company.name} logo={company.image} />
 
         <div className="flex flex-col min-w-0">
           <h2 className="text-sm font-medium truncate">{post.position}</h2>
