@@ -307,7 +307,8 @@
       "switch": "Zaloguj się",
       "showcaseTitle": "Jeden profil do każdej aplikacji",
       "showcaseText": "Wypełnij go raz, a potem śledź każdą odpowiedź w jednym miejscu.",
-      "passwordPlaceholder": "Co najmniej {min} znaków"
+      "passwordPlaceholder": "Co najmniej {min} znaków",
+      "privacy": "Sprawdź, <link>jak używamy Twoich danych</link>."
     },
     "continueWith": "Kontynuuj z {provider}",
     "resetPassword": {
@@ -1181,6 +1182,154 @@
       "previous": "Poprzednia",
       "next": "Następna",
       "position": "Strona {page} z {pageCount}"
+    }
+  },
+  "Privacy": {
+    "title": "Prywatność i pliki cookie",
+    "text": "Jakie dane zbiera MakeITJob, po co, kto je widzi i co zapisuje w Twojej przeglądarce.",
+    "updated": "Ostatnia zmiana: {date}",
+    "contents": "Spis treści",
+    "demo": "MakeITJob to projekt do portfolio, a nie działająca firma. Konta i wysłane pliki zapisują się jednak naprawdę, więc nie podawaj tu danych, na których Ci zależy.",
+    "sections": {
+      "controller": "Kto odpowiada za dane",
+      "data": "Co zbieramy i po co",
+      "access": "Kto widzi Twoje dane",
+      "retention": "Jak długo je trzymamy",
+      "cookies": "Pliki cookie",
+      "rights": "Twoje prawa"
+    },
+    "controller": {
+      "text": "Administratorem danych jest {name}, autor projektu.",
+      "contactEmail": "W sprawie swoich danych napisz na <link>{email}</link>.",
+      "contactProfile": "W sprawie swoich danych skontaktuj się przez <link>profil na GitHubie</link>."
+    },
+    "data": {
+      "account": {
+        "title": "Konto",
+        "text": "Adres e-mail, nazwa użytkownika, hasło w postaci skrótu, którego nie da się odczytać, i wybrany plan. Bez nich konto nie może działać."
+      },
+      "social": {
+        "title": "Logowanie przez Google lub GitHub",
+        "text": "Imię lub nazwa, adres e-mail, zdjęcie profilowe, identyfikator konta i tokeny logowania, które przekazuje nam wybrany serwis. Dzięki nim zalogujesz się bez hasła."
+      },
+      "profile": {
+        "title": "Profil i CV",
+        "text": "Imię, nazwisko, opis, umiejętności, zdjęcie i plik CV. Podajesz je dobrowolnie, żeby firmy wiedziały, kto aplikuje."
+      },
+      "applications": {
+        "title": "Aplikacje i wiadomości",
+        "text": "Oferty, na które aplikujesz, status aplikacji, zapisane oferty i rozmowy z firmami, razem z informacją, kiedy wiadomość została przeczytana."
+      },
+      "companies": {
+        "title": "Firmy i oferty",
+        "text": "Nazwa i logo firmy oraz treść ofert, jeśli je dodajesz."
+      },
+      "views": {
+        "title": "Odwiedziny ofert",
+        "text": "Firmy widzą, ile razy otwarto ich ofertę, ale nie kto to zrobił. Gdy masz konto, zapisujemy kod wyliczony z konta i oferty, żeby nie liczyć Cię dwa razy tego samego dnia. Bez logowania rośnie tylko licznik."
+      },
+      "security": {
+        "title": "Bezpieczeństwo",
+        "text": "Adres IP oraz nazwa przeglądarki i systemu przy logowaniu, a także adres IP przy próbach logowania i zakładania konta. Tak chronimy konta przed zgadywaniem haseł."
+      }
+    },
+    "basis": "Dane konta, profilu, aplikacji i firm przetwarzamy, żeby świadczyć usługę, o którą prosisz (art. 6 ust. 1 lit. b RODO). Odwiedziny i zabezpieczenia opieramy na prawnie uzasadnionym interesie, czyli statystykach dla firm i ochronie kont (art. 6 ust. 1 lit. f RODO). Nie wyświetlamy reklam, nie sprzedajemy danych i nie podejmujemy decyzji automatycznie.",
+    "access": {
+      "companies": {
+        "title": "Firmy, do których aplikujesz",
+        "text": "Widzą Twój profil, zdjęcie, CV i wiadomości. Adresu e-mail im nie pokazujemy, chyba że sam jest w CV."
+      },
+      "everyone": {
+        "title": "Wszyscy",
+        "text": "Oferty, nazwy i logo firm są publiczne. Zdjęcie profilowe otworzy każdy, kto ma do niego bezpośredni link. CV jest prywatne."
+      },
+      "neon": {
+        "title": "Neon",
+        "text": "Przechowuje bazę danych i pliki na serwerach we Frankfurcie. <link>Polityka prywatności Databricks, właściciela Neona</link>"
+      },
+      "google": {
+        "title": "Google",
+        "text": "Przez Gmaila wysyłamy maile z linkami, na przykład do zmiany hasła. Obsługuje też logowanie, jeśli je wybierzesz. <link>Polityka prywatności Google</link>"
+      },
+      "github": {
+        "title": "GitHub",
+        "text": "Obsługuje logowanie, jeśli je wybierzesz. <link>Polityka prywatności GitHuba</link>"
+      }
+    },
+    "transfer": "Neon, Google i GitHub to firmy z USA, więc część danych może trafić poza Europejski Obszar Gospodarczy. Zasady i zabezpieczenia opisują w swoich politykach.",
+    "retention": {
+      "account": {
+        "title": "Konto i wszystko, co do niego należy",
+        "text": "Do usunięcia konta w <link>ustawieniach</link>. Znikają wtedy od razu profil, zdjęcie, CV, aplikacje, wiadomości oraz Twoje firmy z ofertami."
+      },
+      "session": {
+        "title": "Logowanie",
+        "text": "Sesja wygasa po 7 dniach bez wizyty. Wpis z adresem IP usuwamy po wylogowaniu, a najpóźniej razem z kontem."
+      },
+      "files": {
+        "title": "Zdjęcie i CV",
+        "text": "Do chwili, gdy je usuniesz lub zastąpisz nowym plikiem."
+      },
+      "views": {
+        "title": "Odwiedziny ofert",
+        "text": "Tak długo, jak istnieje oferta. Po usunięciu konta zostaje sam licznik, którego nie da się już z Tobą połączyć."
+      },
+      "emails": {
+        "title": "Maile",
+        "text": "Adres, na który wysłaliśmy link, pamiętamy przez dobę, żeby ograniczyć liczbę wiadomości. Wpis usuwamy przy pierwszej wysyłce po tym czasie. Kopia maila zostaje w skrzynce, z której go wysłano."
+      },
+      "limits": {
+        "title": "Limity prób",
+        "text": "Adres IP z liczbą prób przestaje się liczyć po krótkim czasie, a stare wpisy są usuwane automatycznie."
+      }
+    },
+    "cookies": {
+      "text": "Zapisujemy tylko to, co jest potrzebne do logowania albo pamięta Twój wybór. Nie używamy reklam, zewnętrznej analityki ani śledzenia, dlatego nie pytamy o zgodę w banerze.",
+      "caption": "Co MakeITJob zapisuje w przeglądarce",
+      "name": "Nazwa",
+      "purpose": "Po co",
+      "lifetime": "Jak długo",
+      "kinds": {
+        "cookie": "plik cookie",
+        "local": "pamięć przeglądarki",
+        "session": "pamięć karty"
+      },
+      "items": {
+        "session": {
+          "purpose": "Utrzymuje Cię w zalogowaniu.",
+          "lifetime": "7 dni, przedłużane podczas korzystania"
+        },
+        "sessionCache": {
+          "purpose": "Kopia danych sesji, dzięki której strony wczytują się szybciej.",
+          "lifetime": "5 minut"
+        },
+        "state": {
+          "purpose": "Chroni logowanie przez Google lub GitHub przed podszyciem się pod Ciebie.",
+          "lifetime": "5 minut"
+        },
+        "language": {
+          "purpose": "Pamięta język, jeśli jest inny niż język przeglądarki.",
+          "lifetime": "Rok"
+        },
+        "offersView": {
+          "purpose": "Pamięta, czy oglądasz oferty jako tabelę, czy karty.",
+          "lifetime": "Rok"
+        },
+        "theme": {
+          "purpose": "Pamięta jasny lub ciemny motyw.",
+          "lifetime": "Do wyczyszczenia danych przeglądarki"
+        },
+        "emailReminder": {
+          "purpose": "Pamięta, że przypomnienie o potwierdzeniu adresu zostało ukryte.",
+          "lifetime": "Do zamknięcia karty"
+        }
+      },
+      "control": "Możesz je usunąć lub zablokować w ustawieniach przeglądarki. Bez cookies sesji nie da się zalogować, reszta wróci do ustawień domyślnych. Na stronie z szyfrowanym połączeniem nazwy zaczynające się od „better-auth” mają z przodu „__Secure-”."
+    },
+    "rights": {
+      "text": "Możesz poprosić o dostęp do swoich danych, ich kopię, poprawienie, usunięcie, ograniczenie przetwarzania lub przeniesienie, a także sprzeciwić się przetwarzaniu opartemu na uzasadnionym interesie.",
+      "self": "Większość zrobisz bez pytania: dane poprawisz w <profile>profilu</profile>, a konto usuniesz w <settings>ustawieniach</settings>.",
+      "complaint": "Jeśli uznasz, że coś jest nie tak, możesz złożyć skargę do <link>Prezesa Urzędu Ochrony Danych Osobowych</link>."
     }
   },
   "Footer": {
