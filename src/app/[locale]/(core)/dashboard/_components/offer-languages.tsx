@@ -14,18 +14,22 @@ import type { TOfferInput } from '@/types/offer-schema';
 type LanguageFieldProps = {
   control: Control<TOfferInput>;
   onAdd: (language: AppLocale) => void;
+  onFirstChange: (language: AppLocale) => void;
 };
 
 // The offer is written in at least one language, so the last one can't be turned off
-export function LanguageField({ control, onAdd }: LanguageFieldProps) {
+export function LanguageField({ control, onAdd, onFirstChange }: LanguageFieldProps) {
   const { field } = useController({ control, name: 'languages' });
   const languages = field.value;
 
   function handleChange(language: AppLocale, isChecked: boolean) {
-    field.onChange(
-      isChecked ? [...languages, language] : languages.filter(value => value !== language)
-    );
+    const newLanguages = isChecked
+      ? [...languages, language]
+      : languages.filter(value => value !== language);
+
+    field.onChange(newLanguages);
     if (isChecked) onAdd(language);
+    if (newLanguages[0] !== languages[0]) onFirstChange(newLanguages[0]);
   }
 
   return (

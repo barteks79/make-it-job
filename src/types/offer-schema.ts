@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { EXPERIENCES, JOB_TYPES, OFFER_LIMITS, WORK_TYPES } from '@/config/offer-form';
+import { SALARY_UNITS } from '@/config/salary';
 import { errorMessage } from '@/lib/error-message';
 import { parseSalary, toLocalSalary, toYearlyDollars } from '@/lib/salary';
 import { optionalText, requiredText } from '@/lib/text-schema';
@@ -23,7 +24,6 @@ const offerFields = z.object({
   jobType: z.enum(JOB_TYPES, errorMessage('jobTypeRequired')),
   workType: z.enum(WORK_TYPES, errorMessage('workTypeRequired')),
   location: optionalText(OFFER_LIMITS.location),
-  salaryLanguage: z.enum(routing.locales), // the salary was typed the way this language shows it
   tags: z
     .array(z.string().trim().min(1).max(OFFER_LIMITS.tag))
     .min(1, errorMessage('tagRequired'))
@@ -31,11 +31,12 @@ const offerFields = z.object({
     .transform(tags => [...new Set(tags)])
 });
 
-// `languages` are chosen in the form, only their texts are checked and saved. The salary is checked
-// in the currency of `salaryLanguage`
-export function createOfferSchema(languages: unknown, salaryLanguage: unknown) {
+// `languages` are chosen in the form, only their texts are checked and saved. The salary is typed
+// the way the first of them shows it
+export function createOfferSchema(languages: unknown) {
+  const [firstLanguage] = Array.isArray(languages) ? languages : [];
   const salaryLocale =
-    routing.locales.find(locale => locale === salaryLanguage) ?? routing.defaultLocale;
+    routing.locales.find(locale => locale === firstLanguage) ?? routing.defaultLocale;
 
   const textsIn = (language: AppLocale) =>
     (Array.isArray(languages) && languages.includes(language)
@@ -66,7 +67,7 @@ export type TOffer = z.output<ReturnType<typeof createOfferSchema>>;
 function salaryIn(locale: AppLocale) {
   const min = toLocalSalary(OFFER_LIMITS.minSalary, locale);
   const max = toLocalSalary(OFFER_LIMITS.maxSalary, locale);
-  const error = errorMessage('salaryRange', min, max);
+  const error = errorMessage(`salaryRange${SALARY_UNITS[locale].currency}`, min, max);
 
   return z
     .string()

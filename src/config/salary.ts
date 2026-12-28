@@ -14,3 +14,5 @@ export const SALARY_UNITS: Readonly<Record<AppLocale, SalaryUnit>> = {
   en: { currency: 'USD', exchangeRate: 1, paymentsPerYear: 1 },
   pl: { currency: 'PLN', exchangeRate: 4.2, paymentsPerYear: 12 }
 };
+
+export const EXAMPLE_SALARY = 84_000; // US dollars per year
