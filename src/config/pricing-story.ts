@@ -4,30 +4,34 @@ import type { JobType, WorkType } from '@/types/job-post';
 export type DemoOffer = {
   position: string;
   company: string;
+  logo: string; // file in /public
   salary: number;
   workType: WorkType;
   jobType: JobType;
 };
 
-// Made-up offers for the illustrations on the pricing page
+// Examples for the illustrations on the pricing page. The companies exist, but the offers are made up
 export const DEMO_OFFERS: Readonly<Record<'backend' | 'frontend' | 'design', DemoOffer>> = {
   backend: {
     position: 'Backend Developer',
-    company: 'Globex',
+    company: 'Google',
+    logo: '/images/companies/google.webp',
     salary: 98000,
     workType: 'On-site',
     jobType: 'Full time'
   },
   frontend: {
     position: 'Frontend Developer',
-    company: 'Acme',
+    company: 'Netflix',
+    logo: '/images/companies/netflix.webp',
     salary: 92000,
     workType: 'Remote',
     jobType: 'Full time'
   },
   design: {
     position: 'UI Designer',
-    company: 'Initech',
+    company: 'Airbnb',
+    logo: '/images/companies/airbnb.webp',
     salary: 74000,
     workType: 'Hybrid',
     jobType: 'Part-time'
@@ -41,70 +45,80 @@ export const CAROUSEL_OFFERS: Readonly<DemoOffer[]> = [
   DEMO_OFFERS.design,
   {
     position: 'DevOps Engineer',
-    company: 'Hooli',
+    company: 'Amazon',
+    logo: '/images/companies/amazon.webp',
     salary: 112000,
     workType: 'Remote',
     jobType: 'Freelance'
   },
   {
     position: 'QA Engineer',
-    company: 'Vandelay',
+    company: 'Uber',
+    logo: '/images/companies/uber.webp',
     salary: 68000,
     workType: 'On-site',
     jobType: 'Full time'
   },
   {
     position: 'Data Engineer',
-    company: 'Northwind',
+    company: 'Spotify',
+    logo: '/images/companies/spotify.webp',
     salary: 105000,
     workType: 'Hybrid',
     jobType: 'Full time'
   },
   {
     position: 'iOS Developer',
-    company: 'Piedmont',
+    company: 'Slack',
+    logo: '/images/companies/slack.webp',
     salary: 99000,
     workType: 'Remote',
     jobType: 'Part-time'
   },
   {
     position: 'Java Intern',
-    company: 'Contoso',
+    company: 'JetBrains',
+    logo: '/images/companies/jetbrains.webp',
     salary: 38000,
     workType: 'On-site',
     jobType: 'Internship'
   },
   {
     position: 'Security Analyst',
-    company: 'Umbrella',
+    company: 'Cloudflare',
+    logo: '/images/companies/cloudflare.webp',
     salary: 101000,
     workType: 'Hybrid',
     jobType: 'Full time'
   },
   {
     position: 'Cloud Architect',
-    company: 'Tyrell',
+    company: 'Microsoft',
+    logo: '/images/companies/microsoft.webp',
     salary: 128000,
     workType: 'Remote',
     jobType: 'Full time'
   },
   {
     position: 'Android Developer',
-    company: 'Wonka',
+    company: 'Discord',
+    logo: '/images/companies/discord.webp',
     salary: 94000,
     workType: 'Hybrid',
     jobType: 'Freelance'
   },
   {
     position: 'Game Developer',
-    company: 'Aperture',
+    company: 'Unity',
+    logo: '/images/companies/unity.webp',
     salary: 87000,
     workType: 'On-site',
     jobType: 'Full time'
   },
   {
     position: 'ML Engineer',
-    company: 'Cyberdyne',
+    company: 'NVIDIA',
+    logo: '/images/companies/nvidia.webp',
     salary: 121000,
     workType: 'Remote',
     jobType: 'Part-time'
@@ -124,7 +138,8 @@ export const DEMO_APPLICATIONS: Readonly<{ offer: DemoOffer; status: Application
   {
     offer: {
       position: 'React Developer',
-      company: 'Hooli',
+      company: 'Meta',
+      logo: '/images/companies/meta.webp',
       salary: 96000,
       workType: 'Remote',
       jobType: 'Full time'
@@ -134,7 +149,8 @@ export const DEMO_APPLICATIONS: Readonly<{ offer: DemoOffer; status: Application
   {
     offer: {
       position: 'Web Developer',
-      company: 'Vandelay',
+      company: 'Uber',
+      logo: '/images/companies/uber.webp',
       salary: 90000,
       workType: 'Remote',
       jobType: 'Full time'

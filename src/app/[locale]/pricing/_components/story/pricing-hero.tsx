@@ -33,6 +33,7 @@ export function PricingHero() {
       </header>
 
       <OfferCarousel />
+      <p className="arrive [--delay:360ms] -mt-8 text-sm text-muted-foreground">{t('exampleOffers')}</p>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import { type DemoOffer } from '@/config/pricing-story';
 
-import { CompanyMark } from '@/components/custom/company-mark';
+import { CompanyLogo } from '@/components/custom/company-mark';
 import { OptionLabel } from '@/components/custom/option-label';
 import { Salary } from '@/components/custom/salary';
 import { Spotlight } from '@/components/custom/spotlight';
@@ -18,7 +18,7 @@ export function DemoOfferCard({ offer, className, children }: DemoOfferCardProps
     <div className={cn('relative isolate flex flex-col gap-3.5 p-4 rounded-xl bg-card shadow-raised', className)}>
       <Spotlight />
       <div className="flex items-center gap-3">
-        <CompanyMark name={offer.company} className="size-10" />
+        <CompanyLogo src={offer.logo} className="size-10" />
 
         <div className="flex flex-col flex-1 min-w-0">
           <p className="text-sm font-medium truncate">{offer.position}</p>

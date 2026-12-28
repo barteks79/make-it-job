@@ -24,6 +24,8 @@ const CARD = 'absolute inset-x-0 top-0';
 // Three stages: the offers are filtered until one is left, a profile is sent to it, and it
 // becomes the first application on the list. The chosen offer stays on the screen all the time
 export function JourneyPicture() {
+  const t = useTranslations('Pricing');
+
   return (
     <div
       aria-hidden
@@ -37,6 +39,10 @@ export function JourneyPicture() {
       <Profile />
       <Applications />
       <ChosenOffer />
+
+      <p className="absolute inset-x-0 top-full pt-1 text-xs text-center text-muted-foreground">
+        {t('exampleOffers')}
+      </p>
     </div>
   );
 }

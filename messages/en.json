@@ -181,6 +181,7 @@
     }
   },
   "Pricing": {
+    "exampleOffers": "Example offers",
     "createAccount": "Create an account",
     "currentPlan": "Current plan",
     "comparison": {

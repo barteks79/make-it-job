@@ -181,6 +181,7 @@
     }
   },
   "Pricing": {
+    "exampleOffers": "Przykładowe oferty",
     "createAccount": "Załóż konto",
     "currentPlan": "Obecny plan",
     "comparison": {
