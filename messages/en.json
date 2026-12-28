@@ -1218,12 +1218,25 @@
     "close": "Close",
     "loading": "Loading",
     "removeTag": "Remove {name}",
-    "addTag": "Add {name}"
+    "addTag": "Add {name}",
+    "unfinished": "This doesn’t work yet"
   },
   "NotFound": {
     "title": "This page doesn’t exist yet",
     "text": "The address may be wrong, or we haven’t built it. The job offers are here, though.",
     "browseOffers": "Browse offers"
+  },
+  "Error": {
+    "title": "Something broke on our side",
+    "text": "This page didn’t load. Try again in a moment, it usually helps.",
+    "retry": "Try again",
+    "home": "Home page",
+    "code": "Error code: {digest}"
+  },
+  "Unauthorized": {
+    "title": "Sign in to see this page",
+    "text": "Your session has ended or you haven’t signed in yet.",
+    "signIn": "Sign in"
   },
   "EmailReminder": {
     "label": "Email confirmation",

@@ -1218,12 +1218,25 @@
     "close": "Zamknij",
     "loading": "Wczytywanie",
     "removeTag": "Usuń {name}",
-    "addTag": "Dodaj {name}"
+    "addTag": "Dodaj {name}",
+    "unfinished": "To jeszcze nie działa"
   },
   "NotFound": {
     "title": "Tej strony jeszcze nie ma",
     "text": "Adres może być błędny albo jeszcze jej nie zbudowaliśmy. Oferty pracy są jednak tutaj.",
     "browseOffers": "Przeglądaj oferty"
+  },
+  "Error": {
+    "title": "Coś się u nas zepsuło",
+    "text": "Ta strona się nie wczytała. Spróbuj ponownie za chwilę, zwykle to pomaga.",
+    "retry": "Spróbuj ponownie",
+    "home": "Strona główna",
+    "code": "Kod błędu: {digest}"
+  },
+  "Unauthorized": {
+    "title": "Zaloguj się, żeby zobaczyć tę stronę",
+    "text": "Sesja wygasła albo trzeba się najpierw zalogować.",
+    "signIn": "Zaloguj się"
   },
   "EmailReminder": {
     "label": "Potwierdzenie adresu e-mail",
