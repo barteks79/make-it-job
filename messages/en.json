@@ -1056,7 +1056,7 @@
       "pending": "Sending...",
       "error": "Email not changed",
       "approveTitle": "Check your inbox",
-      "approveText": "Open the link we’ve sent to {email}. If it doesn’t arrive, the new address may already belong to another account.",
+      "approveText": "Open the link we’ve sent to {email}. If it doesn’t arrive in a few minutes, look in the spam folder.",
       "done": "Email changed",
       "doneText": "We’ve sent a link to {email} to confirm it."
     }
