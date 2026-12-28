@@ -49,7 +49,7 @@ type ConversationLinkProps = {
 
 function ConversationLink({ conversation, href, isSelected }: ConversationLinkProps) {
   const t = useTranslations('Inbox');
-  const { companyName, position, subject, lastMessage, isUnread } = conversation;
+  const { companyName, companyLogo, position, subject, lastMessage, isUnread } = conversation;
 
   return (
     <Link
@@ -60,7 +60,7 @@ function ConversationLink({ conversation, href, isSelected }: ConversationLinkPr
         isSelected ? 'bg-accent' : 'hover:bg-accent/50'
       )}
     >
-      <CompanyMark name={companyName} />
+      <CompanyMark name={companyName} logo={companyLogo} />
 
       <div className="flex flex-col flex-1 min-w-0 text-sm">
         <div className="flex justify-between items-baseline gap-3">

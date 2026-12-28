@@ -97,7 +97,7 @@ export const companies = pgTable('company', {
   name: text('name').notNull().unique(),
   ownerId: uuid('ownerId').references(() => users.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
   description: text('description'),
-  image: text('image').unique(),
+  image: text('image').unique(), // object key of the logo in the "avatars" bucket
   ...timestamps
 });
 

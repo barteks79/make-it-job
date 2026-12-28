@@ -393,7 +393,8 @@
     "fileTooLarge": "Plik może mieć najwyżej {limit} MB.",
     "fileTypeNotAccepted": "Ten rodzaj pliku nie jest obsługiwany.",
     "tooManyFiles": "Możesz przesłać najwyżej {limit, plural, one {# plik} few {# pliki} other {# plików}}.",
-    "tooManyUploads": "Za dużo plików w krótkim czasie. Spróbuj ponownie za 15 minut."
+    "tooManyUploads": "Za dużo plików w krótkim czasie. Spróbuj ponownie za 15 minut.",
+    "logoMissing": "To logo nie jest już dostępne. Wybierz je ponownie."
   },
   "Bookmarks": {
     "title": "Zapisane oferty",
@@ -492,6 +493,11 @@
       "description": "Wybierz oba, aby podać teksty w każdym z nich. To nadal jedno ogłoszenie.",
       "tabs": "Język tekstów",
       "hasErrors": "Czegoś tu brakuje"
+    },
+    "logo": {
+      "title": "Logo firmy",
+      "description": "Kandydaci widzą je przy wszystkich Twoich ofertach.",
+      "hint": "PNG, JPG lub WebP, do 3 MB"
     }
   },
   "Usage": {
@@ -753,7 +759,13 @@
         "saveError": "Nie udało się zapisać CV. Spróbuj ponownie.",
         "removeError": "Nie udało się usunąć CV. Spróbuj ponownie."
       },
-      "progress": "{sent} z {total}"
+      "progress": "{sent} z {total}",
+      "logo": {
+        "choose": "Wybierz logo firmy",
+        "drop": "Upuść tu logo firmy albo wybierz plik",
+        "saveError": "Nie udało się przesłać logo. Spróbuj ponownie.",
+        "removeError": "Nie udało się usunąć logo. Spróbuj ponownie."
+      }
     },
     "picture": "Zdjęcie profilowe",
     "name": {

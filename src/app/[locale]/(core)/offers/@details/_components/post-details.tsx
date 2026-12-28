@@ -38,7 +38,7 @@ export async function PostDetails({ postId }: { postId: string }) {
 
       <header className="flex flex-col gap-4 py-5">
         <div className="flex items-center gap-3.5">
-          <CompanyMark name={company.name} className="size-12 text-lg rounded-xl" />
+          <CompanyMark name={company.name} logo={company.image} className="size-12 text-lg rounded-xl" />
 
           <div className="flex flex-col min-w-0">
             <h3 className="text-lg font-semibold tracking-tight text-balance">{post.position}</h3>

@@ -7,6 +7,7 @@ import { unauthorized } from 'next/navigation';
 import { redirect } from '@/i18n/navigation';
 import { updateTag } from 'next/cache';
 
+import { isLogoUploaded } from '@/lib/company/company-logo';
 import { updatePost } from '@/lib/post/update-post';
 import { createOfferSchema, type TOfferInput } from '@/types/offer-schema';
 import type { SaveOfferError } from '../../../../_components/offer-form';
@@ -30,9 +31,17 @@ export async function updateOffer(
   }).safeParse(values);
   if (validationError) return { error: { message: validationError.issues[0].message } };
 
+  const { id: userId } = session.user;
+  let companyId: string;
+
   try {
-    const isUpdated = await updatePost({ postId: offerId, userId: session.user.id }, data);
-    if (!isUpdated) return { error: { message: errorMessage('offerMissing') } };
+    if (data.companyLogo && !(await isLogoUploaded(data.companyLogo, userId)))
+      return { error: { message: errorMessage('logoMissing') } };
+
+    const updated = await updatePost({ postId: offerId, userId }, data);
+    if (!updated) return { error: { message: errorMessage('offerMissing') } };
+
+    ({ companyId } = updated);
   } catch (error) {
     console.error('Updating an offer failed', error);
     return { error: { message: errorMessage('changesNotSaved') } };
@@ -41,5 +50,6 @@ export async function updateOffer(
   updateTag('posts');
   updateTag('filter-categories');
   updateTag(`post:${offerId}`);
+  updateTag(`company:${companyId}`); // the logo could change
   return redirect({ href: `/dashboard/my-offers/${offerId}`, locale: await getActionLocale() });
 }

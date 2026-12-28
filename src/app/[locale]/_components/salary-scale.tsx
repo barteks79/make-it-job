@@ -86,7 +86,7 @@ function SalaryOffer({ offer }: { offer: OfferSummary }) {
             className="relative isolate flex flex-col gap-6 items-center rounded-xl bg-card shadow-raised outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none lg:items-stretch lg:p-3"
           >
             <Spotlight />
-            <CompanyMark name={offer.company} className="w-full lg:w-9" />
+            <CompanyMark name={offer.company} logo={offer.companyLogo} className="w-full lg:w-9" />
             <span className="hidden flex-col gap-0.5 text-sm lg:flex">
               <span className="leading-tight text-muted-foreground">{offer.position}</span>
               <span className="font-medium tabular-nums">{salary}</span>

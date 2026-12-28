@@ -34,7 +34,7 @@ export function JobPostRow({
       )}
     >
       <header className="flex items-center gap-3 min-w-0">
-        <CompanyMark name={company.name} />
+        <CompanyMark name={company.name} logo={company.image} />
 
         <div className="flex flex-col flex-1 min-w-0">
           <div className="flex items-center gap-2">

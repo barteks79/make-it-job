@@ -37,6 +37,7 @@ export async function getApplicant({
       appliedAt: applications.createdAt,
       post: { id: posts.id, position: selectPosition(locale) },
       companyName: companies.name,
+      companyLogo: companies.image,
       candidate: {
         id: users.id,
         name: users.name,

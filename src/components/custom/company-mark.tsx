@@ -1,7 +1,18 @@
+import Image from 'next/image';
+import { getCompanyLogo } from '@/lib/storage/get-company-logo';
 import { cn } from '@/lib/utils';
 
-// Stands in for the company logo until companies can upload one
-export function CompanyMark({ name, className }: { name: string; className?: string }) {
+type CompanyMarkProps = {
+  name: string;
+  logo?: string | null; // object key in the storage
+  className?: string;
+};
+
+// The first letter of the name stands in for a missing logo
+export function CompanyMark({ name, logo, className }: CompanyMarkProps) {
+  const src = getCompanyLogo(logo);
+  if (src) return <CompanyLogo src={src} className={className} />;
+
   return (
     <span
       aria-hidden="true"
@@ -11,6 +22,21 @@ export function CompanyMark({ name, className }: { name: string; className?: str
       )}
     >
       {name.charAt(0).toUpperCase()}
+    </span>
+  );
+}
+
+// White in both themes, because most logos are made for a light background
+export function CompanyLogo({ src, className }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'relative block size-9 shrink-0 rounded-lg bg-white shadow-raised overflow-hidden select-none',
+        className
+      )}
+    >
+      <Image src={src} alt="" fill sizes="80px" className="object-contain" />
     </span>
   );
 }

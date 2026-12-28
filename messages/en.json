@@ -393,7 +393,8 @@
     "fileTooLarge": "The file can have up to {limit} MB.",
     "fileTypeNotAccepted": "This type of file is not accepted.",
     "tooManyFiles": "You can upload up to {limit, plural, one {# file} other {# files}}.",
-    "tooManyUploads": "Too many files in a short time. Please try again in 15 minutes."
+    "tooManyUploads": "Too many files in a short time. Please try again in 15 minutes.",
+    "logoMissing": "The logo is no longer available. Please choose it again."
   },
   "Bookmarks": {
     "title": "Bookmarks",
@@ -492,6 +493,11 @@
       "description": "Choose both to write the texts in each of them. It is still one job post.",
       "tabs": "Language of the texts",
       "hasErrors": "Something is missing here"
+    },
+    "logo": {
+      "title": "Company logo",
+      "description": "Candidates see it next to all your offers.",
+      "hint": "PNG, JPG or WebP, up to 3 MB"
     }
   },
   "Usage": {
@@ -753,7 +759,13 @@
         "saveError": "Your resume could not be saved. Please try again.",
         "removeError": "Your resume could not be removed. Please try again."
       },
-      "progress": "{sent} of {total}"
+      "progress": "{sent} of {total}",
+      "logo": {
+        "choose": "Choose the company logo",
+        "drop": "Drop the company logo here or browse files",
+        "saveError": "The logo could not be uploaded. Please try again.",
+        "removeError": "The logo could not be removed. Please try again."
+      }
     },
     "picture": "Profile picture",
     "name": {

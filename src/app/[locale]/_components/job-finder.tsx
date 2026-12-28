@@ -139,7 +139,7 @@ function FinderOffer({ offer }: { offer: OfferSummary }) {
         href={`/offers?job=${offer.id}`}
         className="flex items-center gap-3 h-17 px-5 outline-none transition-colors hover:bg-accent/60 focus-visible:bg-accent md:px-6"
       >
-        <CompanyMark name={offer.company} />
+        <CompanyMark name={offer.company} logo={offer.companyLogo} />
         <span className="flex flex-col flex-1 min-w-0 text-sm">
           <span className="font-medium truncate">{offer.position}</span>
           <span className="text-muted-foreground truncate">

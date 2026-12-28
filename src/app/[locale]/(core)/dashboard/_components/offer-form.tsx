@@ -39,6 +39,7 @@ import { TagsInput, addTag } from '@/components/custom/tags-input';
 import { FormSection, FormSections } from './form-section';
 import { PreviewLayout } from './preview-layout';
 import { OfferPreview } from './offer-preview';
+import { LogoField } from './logo-field';
 import { LanguageField, LanguageTabs } from './offer-languages';
 
 import {
@@ -58,6 +59,7 @@ export type SaveOfferError = { message: string; field?: keyof TOfferInput };
 
 type OfferFormProps = {
   companyName: string | undefined; // without a company the form also asks about it
+  companyLogo: string | null | undefined;
   savedOffer?: TOfferInput;
   // Opens another page when the offer is saved, so only errors come back
   saveOffer: (values: TOfferInput) => Promise<{ error: SaveOfferError }>;
@@ -65,11 +67,19 @@ type OfferFormProps = {
   footer: React.ReactNode;
 };
 
-export function OfferForm({ companyName, savedOffer, saveOffer, labels, footer }: OfferFormProps) {
+export function OfferForm({
+  companyName,
+  companyLogo,
+  savedOffer,
+  saveOffer,
+  labels,
+  footer
+}: OfferFormProps) {
   const t = useTranslations('OfferForm');
   const getMessage = useErrorMessage();
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
+  const [isUploading, setIsUploading] = useState(false);
 
   const form = useForm<TOfferInput>({
     // `raw` keeps the values as they were typed, the server parses them again
@@ -92,6 +102,18 @@ export function OfferForm({ companyName, savedOffer, saveOffer, labels, footer }
 
   const { control, formState } = form;
   const languages = useWatch({ control, name: 'languages' });
+  const newName = useWatch({ control, name: 'companyName' });
+  const newLogo = useWatch({ control, name: 'companyLogo' });
+  const logo = newLogo === undefined ? companyLogo : newLogo;
+
+  const logoField = (
+    <LogoField
+      companyName={companyName ?? newName}
+      logo={logo}
+      onLogoChange={value => form.setValue('companyLogo', value)}
+      onUploadingChange={setIsUploading}
+    />
+  );
 
   // With two languages one of them is open in the tabs, together with its preview
   const [openedLanguage, setOpenedLanguage] = useState<AppLocale>(locale);
@@ -134,8 +156,13 @@ export function OfferForm({ companyName, savedOffer, saveOffer, labels, footer }
       <Form {...form}>
         <form onSubmit={handleSubmit} noValidate>
           <FormSections>
-            {companyName ? undefined : (
+            {companyName ? (
+              <FormSection title={t('logo.title')} description={t('logo.description')}>
+                {logoField}
+              </FormSection>
+            ) : (
               <FormSection title={t('company.title')} description={t('company.description')}>
+                {logoField}
                 <TextField
                   control={control}
                   name="companyName"
@@ -278,7 +305,7 @@ export function OfferForm({ companyName, savedOffer, saveOffer, labels, footer }
               <div className="flex justify-between items-center gap-4">
                 {footer}
 
-                <Button type="submit" disabled={isPending}>
+                <Button type="submit" disabled={isPending || isUploading}>
                   {isPending ? labels.pending : labels.submit}
                 </Button>
               </div>
@@ -287,7 +314,12 @@ export function OfferForm({ companyName, savedOffer, saveOffer, labels, footer }
         </form>
       </Form>
 
-      <OfferPreview control={control} companyName={companyName} language={language} />
+      <OfferPreview
+        control={control}
+        companyName={companyName}
+        companyLogo={logo}
+        language={language}
+      />
     </PreviewLayout>
   );
 }
@@ -297,7 +329,13 @@ type FieldProps = {
   // Fields that hold one text
   name: Exclude<
     FieldPath<TOfferInput>,
-    'tags' | `tags.${number}` | 'languages' | `languages.${number}` | 'texts' | `texts.${AppLocale}`
+    | 'companyLogo'
+    | 'tags'
+    | `tags.${number}`
+    | 'languages'
+    | `languages.${number}`
+    | 'texts'
+    | `texts.${AppLocale}`
   >;
   label: string;
 };

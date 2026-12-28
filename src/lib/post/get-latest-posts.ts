@@ -18,7 +18,8 @@ export async function getLatestPosts(limit: number, locale: AppLocale) {
       position: selectPosition(locale),
       salary: posts.salary,
       workType: posts.workType,
-      companyName: companies.name
+      companyName: companies.name,
+      companyLogo: companies.image
     })
     .from(posts)
     .innerJoin(companies, eq(posts.companyId, companies.id))

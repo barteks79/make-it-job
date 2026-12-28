@@ -29,7 +29,7 @@ import { useErrorMessage } from '@/hooks/use-error-message';
 
 type ApplyButtonProps = {
   post: ListedPost;
-  company: Pick<Company, 'name'>;
+  company: Pick<Company, 'name' | 'image'>;
   isApplied: boolean;
   isSignedIn: boolean;
 } & Pick<React.ComponentProps<typeof Button>, 'size' | 'className'>;
@@ -104,7 +104,7 @@ export function ApplyButton({
 
       <DialogContent className="gap-5 bg-popover border-none shadow-raised rounded-xl">
         <DialogHeader className="flex-row items-center gap-3.5 pr-6 text-left">
-          <CompanyMark name={company.name} className="size-12 text-lg rounded-xl" />
+          <CompanyMark name={company.name} logo={company.image} className="size-12 text-lg rounded-xl" />
 
           <div className="flex flex-col gap-1 min-w-0">
             <DialogTitle className="leading-tight tracking-tight text-balance">

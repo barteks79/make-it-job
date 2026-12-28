@@ -44,7 +44,7 @@ export async function createFileUpload(
   const extension = path.extname(fileName).toLowerCase();
   if (!Object.hasOwn(contentTypes, extension)) return null;
 
-  const key = `${userId}/${crypto.randomUUID()}${extension}`;
+  const key = `${getUserFolder(kind, userId)}${crypto.randomUUID()}${extension}`;
   const { url, fields } = await createPresignedPost(client, {
     Bucket: bucket,
     Key: key,
@@ -56,9 +56,12 @@ export async function createFileUpload(
   return { key, url, fields };
 }
 
-// Keys start with the id of the user who uploaded the file
-export function isFileOwner(key: string, userId: string) {
-  return key.startsWith(`${userId}/`) && !key.includes('..');
+// Keys have the id of the user who uploaded the file
+const getUserFolder = (kind: UploadKind, userId: string) =>
+  `${UPLOAD_RULES[kind].folder}${userId}/`;
+
+export function isFileOwner(kind: UploadKind, key: string, userId: string) {
+  return key.startsWith(getUserFolder(kind, userId)) && !key.includes('..');
 }
 
 export async function getFileExists(kind: UploadKind, key: string) {
@@ -73,7 +76,7 @@ export async function getFileExists(kind: UploadKind, key: string) {
 
 // Failing to delete leaves an unused file behind, so it does not break the user's action
 export async function deleteFile(kind: UploadKind, key: string, userId: string) {
-  if (!isFileOwner(key, userId)) return;
+  if (!isFileOwner(kind, key, userId)) return;
 
   try {
     await client.send(new DeleteObjectCommand({ Bucket: UPLOAD_RULES[kind].bucket, Key: key }));
@@ -84,7 +87,10 @@ export async function deleteFile(kind: UploadKind, key: string, userId: string) 
 
 export async function getUserFiles(kind: UploadKind, userId: string) {
   const { Contents = [] } = await client.send(
-    new ListObjectsV2Command({ Bucket: UPLOAD_RULES[kind].bucket, Prefix: `${userId}/` })
+    new ListObjectsV2Command({
+      Bucket: UPLOAD_RULES[kind].bucket,
+      Prefix: getUserFolder(kind, userId)
+    })
   );
 
   return Contents.flatMap(({ Key, LastModified }) =>

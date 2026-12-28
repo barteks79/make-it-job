@@ -49,7 +49,7 @@ export async function Conversation({ conversationId, filter, user }: Conversatio
       </InboxNotice>
     );
 
-  const { messages, companyName } = conversation;
+  const { messages, companyName, companyLogo } = conversation;
   const hasUnread = messages.some(({ sender, readAt }) => sender === 'Company' && !readAt);
 
   return (
@@ -66,7 +66,7 @@ export async function Conversation({ conversationId, filter, user }: Conversatio
             author={message.sender === 'Company' ? companyName : t('you')}
             picture={
               message.sender === 'Company' ? (
-                <CompanyMark name={companyName} />
+                <CompanyMark name={companyName} logo={companyLogo} />
               ) : (
                 <UserAvatar src={getProfileImage(user)} alt="" className="size-9" />
               )

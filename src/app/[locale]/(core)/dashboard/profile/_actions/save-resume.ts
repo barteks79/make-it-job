@@ -23,7 +23,7 @@ export const saveResume = async (input: z.infer<typeof resumeSchema>) => {
   const { id: userId } = data.user;
   const { key, fileName } = resumeSchema.parse(input);
 
-  if (!isFileOwner(key, userId) || !(await getFileExists('resume', key))) {
+  if (!isFileOwner('resume', key, userId) || !(await getFileExists('resume', key))) {
     throw new Error('Uploaded resume was not found');
   }
 

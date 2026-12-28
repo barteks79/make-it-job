@@ -36,6 +36,7 @@ const offerFields = z.object({
     .min(1, errorMessage('tagRequired'))
     .max(OFFER_LIMITS.tags, errorMessage('tooManyTags', OFFER_LIMITS.tags))
     .transform(tags => [...new Set(tags)]),
+  companyLogo: z.string().max(255).nullable().optional(), // key of a new file, null removes the logo
   companyName: optionalText(OFFER_LIMITS.companyName),
   companyDescription: optionalText(OFFER_LIMITS.companyDescription)
 });

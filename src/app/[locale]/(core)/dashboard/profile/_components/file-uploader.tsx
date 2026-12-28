@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useFileUpload, formatBytes } from '@/hooks/use-file-upload';
 import { createUpload } from '../_actions/create-upload';
-import { prepareAvatar } from '@/lib/storage/prepare-avatar';
+import { prepareAvatar, prepareLogo } from '@/lib/storage/prepare-image';
 import { sendFile } from '@/lib/storage/send-file';
 
 import { UploadIcon } from 'lucide-react';
@@ -21,6 +21,13 @@ type FileUploaderProps = {
   renderThumbnail: (preview?: string) => React.ReactNode;
   onSave: (key: string, file: File) => Promise<void>;
   onRemove: () => Promise<void>;
+  onUploadingChange?: (isUploading: boolean) => void;
+};
+
+// Pictures are made smaller before they are sent, a resume goes as it is
+const PREPARE_FILE: Readonly<Partial<Record<UploadKind, (file: File) => Promise<File>>>> = {
+  avatar: prepareAvatar,
+  logo: prepareLogo
 };
 
 type Upload = { file: File; preview?: string; progress: number };
@@ -31,7 +38,8 @@ export function FileUploader({
   savedFile,
   renderThumbnail,
   onSave,
-  onRemove
+  onRemove,
+  onUploadingChange
 }: FileUploaderProps) {
   const t = useTranslations('Profile');
   const getMessage = useErrorMessage();
@@ -44,9 +52,10 @@ export function FileUploader({
   const uploadFile = async (file: File, preview?: string) => {
     setError(null);
     setUpload({ file, preview, progress: 0 });
+    onUploadingChange?.(true);
 
     try {
-      const sentFile = kind === 'avatar' ? await prepareAvatar(file) : file;
+      const sentFile = (await PREPARE_FILE[kind]?.(file)) ?? file;
       const { upload: target, error: uploadError } = await createUpload({
         kind,
         fileName: sentFile.name
@@ -60,6 +69,7 @@ export function FileUploader({
       setError(t(`uploads.${kind}.saveError`));
     } finally {
       setUpload(null);
+      onUploadingChange?.(false);
       if (preview) URL.revokeObjectURL(preview);
     }
   };

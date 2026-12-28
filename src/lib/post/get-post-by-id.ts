@@ -23,6 +23,7 @@ export async function getPostById(postId: string): Promise<JobPostWithCompany | 
       .innerJoin(companies, eq(posts.companyId, companies.id))
       .where(eq(posts.id, postId));
 
+    if (jobPost) cacheTag(`company:${jobPost.company.id}`); // its logo can be changed with another offer
     return jobPost;
   } catch {
     return undefined;

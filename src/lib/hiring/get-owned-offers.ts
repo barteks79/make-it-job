@@ -47,6 +47,7 @@ export async function getOwnedOffers({ userId, offerId }: OwnedOffersOptions) {
     .select({
       post: posts,
       companyName: companies.name,
+      companyLogo: companies.image,
       views: views.total,
       applications: applicants.total,
       pending: applicants.pending,

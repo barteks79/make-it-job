@@ -32,6 +32,7 @@ export async function getConversations(userId: string, locale: AppLocale) {
       subject: conversations.subject,
       position: selectPosition(locale),
       companyName: companies.name,
+      companyLogo: companies.image,
       lastMessage: {
         sender: lastMessage.sender,
         body: lastMessage.body,
