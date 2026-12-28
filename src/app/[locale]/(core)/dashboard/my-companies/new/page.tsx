@@ -10,10 +10,16 @@ import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { CompanyForm } from '../../_components/company-form';
 import { CompanyFormSkeleton } from '../../_components/company-form-skeleton';
 import { MoreCompanies } from '../_components/more-companies';
 import { addCompany } from '../_actions/add-company';
+
+export const generateMetadata = createPageMetadata({
+  title: 'MyCompanies.new.title',
+  description: 'MyCompanies.new.text'
+});
 
 export default function NewCompanyPage() {
   const t = useTranslations('MyCompanies');

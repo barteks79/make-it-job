@@ -1,8 +1,10 @@
-const ROWS = 12;
+// Also drawn on the picture in opengraph-image.tsx
+export const PIXEL_ROWS = 12;
 const STROKE = 3;
 const T_START = 5;
 const T_WIDTH = 11;
-const PIXEL_SIZE = 0.84;
+export const PIXEL_COLUMNS = T_START + T_WIDTH;
+export const PIXEL_SIZE = 0.84;
 
 // "IT" built from squares, as tall and bold as the capital letters next to it
 export function PixelWord() {
@@ -11,7 +13,7 @@ export function PixelWord() {
       <span className="sr-only">IT</span>
       <svg
         aria-hidden
-        viewBox={`0 0 ${T_START + T_WIDTH} ${ROWS}`}
+        viewBox={`0 0 ${PIXEL_COLUMNS} ${PIXEL_ROWS}`}
         className="inline-block w-auto h-[1cap] ml-[0.04em] overflow-visible align-baseline fill-primary dark:fill-ribbon-end"
       >
         {getPixels().map(({ x, y }) => (
@@ -36,12 +38,12 @@ export function PixelWord() {
   );
 }
 
-function getPixels() {
+export function getPixels() {
   const stemStart = T_START + (T_WIDTH - STROKE) / 2;
 
-  return Array.from({ length: ROWS * (T_START + T_WIDTH) }, (_, index) => ({
-    x: index % (T_START + T_WIDTH),
-    y: Math.floor(index / (T_START + T_WIDTH))
+  return Array.from({ length: PIXEL_ROWS * PIXEL_COLUMNS }, (_, index) => ({
+    x: index % PIXEL_COLUMNS,
+    y: Math.floor(index / PIXEL_COLUMNS)
   })).filter(({ x, y }) => {
     const isLetterI = x < STROKE;
     const isTopOfT = x >= T_START && y < STROKE;

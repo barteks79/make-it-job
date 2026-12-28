@@ -11,9 +11,15 @@ import { PlusIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { CompaniesList, CompaniesListSkeleton } from './_components/companies-list';
 import { MoreCompanies } from './_components/more-companies';
 import { NoCompanies } from './_components/no-companies';
+
+export const generateMetadata = createPageMetadata({
+  title: 'MyCompanies.title',
+  description: 'MyCompanies.text'
+});
 
 export default function MyCompaniesPage() {
   const t = useTranslations('MyCompanies');

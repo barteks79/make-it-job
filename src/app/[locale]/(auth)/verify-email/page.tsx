@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { AuthPanelSkeleton } from '../_components/auth-panel-skeleton';
 import { AuthScreen } from '../_components/auth-screen';
 import { OffersShowcase } from '../_components/offers-showcase';
@@ -23,6 +24,11 @@ type Result = keyof typeof RESULT_ACTIONS;
 type VerifyEmailPageProps = {
   searchParams: Promise<{ result?: string | string[]; error?: string | string[] }>;
 };
+
+export const generateMetadata = createPageMetadata({
+  title: 'Metadata.verifyEmail.title',
+  description: 'Metadata.verifyEmail.description'
+});
 
 // Only shows the result. Better Auth has already checked the link from the email and saved the
 // change before coming here

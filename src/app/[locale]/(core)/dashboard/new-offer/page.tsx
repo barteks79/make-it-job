@@ -9,11 +9,17 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 import { Toaster } from '@/components/ui/sonner';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { FirstCompany } from './_components/first-company';
 import { LimitReached } from './_components/limit-reached';
 import { OfferForm } from '../_components/offer-form';
 import { OfferFormSkeleton } from '../_components/offer-form-skeleton';
 import { postOffer } from './_actions/post-offer';
+
+export const generateMetadata = createPageMetadata({
+  title: 'OfferForm.new.title',
+  description: 'OfferForm.new.text'
+});
 
 export default function NewOfferPage() {
   const t = useTranslations('OfferForm');

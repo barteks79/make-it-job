@@ -9,6 +9,12 @@ import { ProfileForm } from './_components/profile-form';
 import { ProfileSkeleton } from './_components/profile-skeleton';
 import ProfileFormProvider from '@/store/profile-form';
 import { Toaster } from '@/components/ui/sonner';
+import { createPageMetadata } from '@/lib/page-metadata';
+
+export const generateMetadata = createPageMetadata({
+  title: 'Profile.title',
+  description: 'Profile.text'
+});
 
 export default async function ProfilePage() {
   const t = await getTranslations('Profile');

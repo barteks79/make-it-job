@@ -12,9 +12,15 @@ import { NoApplications } from './_components/no-applications';
 import { StatusTabs } from './_components/status-tabs';
 import { APPLICATION_STATUSES } from '@/config/application-status';
 import { localizePost } from '@/lib/post/localize-post';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { getLocale } from 'next-intl/server';
 
 type ApplicationsProps = { searchParams: Promise<{ status?: string }> };
+
+export const generateMetadata = createPageMetadata({
+  title: 'Applications.title',
+  description: 'Applications.text'
+});
 
 export default function ApplicationsPage({ searchParams }: ApplicationsProps) {
   const t = useTranslations('Applications');

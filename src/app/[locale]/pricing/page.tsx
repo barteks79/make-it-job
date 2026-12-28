@@ -8,6 +8,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { SiteFooter } from '@/components/custom/site-footer';
 import { Spotlight } from '@/components/custom/spotlight';
+import { createPageMetadata } from '@/lib/page-metadata';
 import { PlanAction } from './_components/plan-action';
 import { PlanComparison } from './_components/plan-comparison';
 import { PlanSummary } from './_components/plan-summary';
@@ -15,6 +16,11 @@ import { FreeStatement } from './_components/story/free-statement';
 import { JobPostsGrid } from './_components/story/job-posts-grid';
 import { OfferJourney } from './_components/story/offer-journey';
 import { PricingHero } from './_components/story/pricing-hero';
+
+export const generateMetadata = createPageMetadata({
+  title: 'Metadata.pricing.title',
+  description: 'Pricing.hero.text'
+});
 
 export default function PricingPage() {
   const t = useTranslations('Pricing');
