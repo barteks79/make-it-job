@@ -3,41 +3,40 @@ import 'server-only';
 import { db } from '@/db';
 import { companies } from '@/db/schema';
 import { and, eq, ne } from 'drizzle-orm';
+import { deleteFile } from '@/lib/storage';
+import type { TCompany } from '@/types/company-schema';
 
-type CompanyChanges = {
-  companyId: string;
-  userId: string;
-  name: string;
-  logo: string | null | undefined; // undefined leaves the current one
-};
+type CompanyOwner = { companyId: string; userId: string };
 
-type UpdateCompanyResult =
-  { oldLogo: string | null; error?: undefined } | { oldLogo?: undefined; error: 'COMPANY_NAME_TAKEN' };
+export type UpdateCompanyError = 'COMPANY_MISSING' | 'NAME_TAKEN';
 
-// Changes the company in all its offers. Gives back the key of a replaced logo, so that the file can be
-// deleted after the transaction
+// Changes the company in all its offers. Returns what went wrong, or undefined when it is saved
 export async function updateCompany(
-  { companyId, userId, name, logo }: CompanyChanges,
-  transaction: Pick<typeof db, 'select' | 'update'>
-): Promise<UpdateCompanyResult> {
+  { companyId, userId }: CompanyOwner,
+  { name, description, logo }: TCompany // without a logo the current one stays
+): Promise<UpdateCompanyError | undefined> {
   const isOwnCompany = and(eq(companies.id, companyId), eq(companies.ownerId, userId));
-  const [company] = await transaction
-    .select({ name: companies.name, logo: companies.image })
-    .from(companies)
-    .where(isOwnCompany)
-    .for('update');
-  if (!company) throw new Error('The user does not own this company');
+  let oldLogo: string | null = null;
 
-  const isLogoChanged = logo !== undefined && logo !== company.logo;
-  if (name === company.name && !isLogoChanged) return { oldLogo: null };
+  const error = await db.transaction(async (tx): Promise<UpdateCompanyError | undefined> => {
+    const [company] = await tx
+      .select({ logo: companies.image })
+      .from(companies)
+      .where(isOwnCompany)
+      .for('update');
+    if (!company) return 'COMPANY_MISSING';
 
-  // Names are unique in the database too, this only finds out before it fails the whole transaction
-  const [namesake] = await transaction
-    .select({ id: companies.id })
-    .from(companies)
-    .where(and(eq(companies.name, name), ne(companies.id, companyId)));
-  if (namesake) return { error: 'COMPANY_NAME_TAKEN' };
+    // Names are unique in the database too, this only gives a clear message
+    const [namesake] = await tx
+      .select({ id: companies.id })
+      .from(companies)
+      .where(and(eq(companies.name, name), ne(companies.id, companyId)));
+    if (namesake) return 'NAME_TAKEN';
 
-  await transaction.update(companies).set({ name, image: logo }).where(isOwnCompany);
-  return { oldLogo: isLogoChanged ? company.logo : null };
+    await tx.update(companies).set({ name, description, image: logo }).where(isOwnCompany);
+    if (logo !== undefined && logo !== company.logo) oldLogo = company.logo;
+  });
+
+  if (oldLogo) await deleteFile('logo', oldLogo, userId);
+  return error;
 }

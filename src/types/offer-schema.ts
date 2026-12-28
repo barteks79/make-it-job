@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { EXPERIENCES, JOB_TYPES, OFFER_LIMITS, WORK_TYPES } from '@/config/offer-form';
 import { errorMessage } from '@/lib/error-message';
+import { optionalText, requiredText } from '@/lib/text-schema';
 import { routing, type AppLocale } from '@/i18n/routing';
 
 const SALARY_ERROR = errorMessage('salaryRange', OFFER_LIMITS.minSalary, OFFER_LIMITS.maxSalary);
@@ -17,6 +18,7 @@ export type TOfferTextsInput = z.input<typeof offerTexts>;
 export type TOfferTexts = z.output<typeof offerTexts>;
 
 const offerFields = z.object({
+  companyId: z.uuid(errorMessage('companyRequired')),
   languages: z.array(z.enum(routing.locales)).min(1, errorMessage('languageRequired')),
   experience: z.enum(EXPERIENCES, errorMessage('experienceRequired')),
   jobType: z.enum(JOB_TYPES, errorMessage('jobTypeRequired')),
@@ -35,18 +37,11 @@ const offerFields = z.object({
     .array(z.string().trim().min(1).max(OFFER_LIMITS.tag))
     .min(1, errorMessage('tagRequired'))
     .max(OFFER_LIMITS.tags, errorMessage('tooManyTags', OFFER_LIMITS.tags))
-    .transform(tags => [...new Set(tags)]),
-  companyLogo: z.string().max(255).nullable().optional(), // key of a new file, null removes the logo
-  companyName: requiredText(errorMessage('companyNameRequired'), OFFER_LIMITS.companyName),
-  companyDescription: optionalText(OFFER_LIMITS.companyDescription)
+    .transform(tags => [...new Set(tags)])
 });
 
-type OfferSchemaOptions = {
-  needsCompany: boolean; // the company is described once, together with its first offer
-  languages: unknown; // chosen in the form, only their texts are checked and saved
-};
-
-export function createOfferSchema({ needsCompany, languages }: OfferSchemaOptions) {
+// `languages` are chosen in the form, only their texts are checked and saved
+export function createOfferSchema(languages: unknown) {
   const textsIn = (language: AppLocale) =>
     (Array.isArray(languages) && languages.includes(language)
       ? offerTexts
@@ -55,38 +50,19 @@ export function createOfferSchema({ needsCompany, languages }: OfferSchemaOption
       TOfferTextsInput
     >;
 
-  const fields = offerFields.extend({
-    texts: z.object({ en: textsIn('en'), pl: textsIn('pl') })
-  });
-
-  const schema = needsCompany
-    ? fields.extend({
-        companyDescription: requiredText(
-          errorMessage('companyDescriptionRequired'),
-          OFFER_LIMITS.companyDescription
-        )
-      })
-    : fields;
-
-  return schema.refine(({ workType, location }) => workType === 'Remote' || location !== '', {
-    path: ['location'],
-    error: errorMessage('cityRequired'),
-    // Checked also when other fields are not filled in yet, so all errors show up at once
-    when: ({ value }) =>
-      offerFields.pick({ workType: true, location: true }).safeParse(value).success
-  });
+  return offerFields
+    .extend({ texts: z.object({ en: textsIn('en'), pl: textsIn('pl') }) })
+    .refine(({ workType, location }) => workType === 'Remote' || location !== '', {
+      path: ['location'],
+      error: errorMessage('cityRequired'),
+      // Checked also when other fields are not filled in yet, so all errors show up at once
+      when: ({ value }) =>
+        offerFields.pick({ workType: true, location: true }).safeParse(value).success
+    });
 }
 
 export type TOfferInput = z.input<ReturnType<typeof createOfferSchema>>;
 export type TOffer = z.output<ReturnType<typeof createOfferSchema>>;
-
-function requiredText(error: string, maxLength: number) {
-  return optionalText(maxLength).min(1, error);
-}
-
-function optionalText(maxLength: number) {
-  return z.string().trim().max(maxLength, errorMessage('textTooLong', maxLength));
-}
 
 function lines(error: string) {
   return z

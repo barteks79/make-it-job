@@ -22,6 +22,8 @@ const SEGMENT_KEYS: Readonly<Record<string, keyof Messages['Navigation']>> = {
   inbox: 'inbox',
   'my-offers': 'myOffers',
   'new-offer': 'newOffer',
+  'my-companies': 'myCompanies',
+  new: 'new',
   profile: 'profile',
   usage: 'usage',
   settings: 'settings',
@@ -33,7 +35,8 @@ export function DashboardBreadcrumb() {
   const segments = usePathname().split('/').slice(2); // without the "/dashboard" part
 
   function getLabel(segment: string) {
-    if (ID_PATTERN.test(segment)) return t('offer');
+    if (ID_PATTERN.test(segment))
+      return segments[0] === 'my-companies' ? t('company') : t('offer');
     return segment in SEGMENT_KEYS ? t(SEGMENT_KEYS[segment] as 'offer') : segment;
   }
 

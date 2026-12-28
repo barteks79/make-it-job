@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import {
   BriefcaseBusiness,
+  Building2,
   ChartNoAxesColumn,
   ClipboardList,
   Inbox,
@@ -37,6 +38,11 @@ export function DashboardSidebar() {
           <SidebarLink href="/dashboard/new-offer">
             <Plus className="size-3.5" />
             {t('newOffer')}
+          </SidebarLink>
+
+          <SidebarLink href="/dashboard/my-companies">
+            <Building2 className="size-3.5" />
+            {t('myCompanies')}
           </SidebarLink>
         </ul>
       </section>

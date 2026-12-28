@@ -8,6 +8,9 @@
     "inbox": "Wiadomości",
     "myOffers": "Moje oferty",
     "newOffer": "Nowa oferta",
+    "myCompanies": "Moje firmy",
+    "company": "Firma",
+    "new": "Nowa",
     "account": "Konto",
     "profile": "Profil",
     "usage": "Wykorzystanie",
@@ -25,6 +28,7 @@
       "applications": "Śledź swoje aplikacje i ich status.",
       "myOffers": "Zobacz statystyki swoich ofert i kandydatów.",
       "newOffer": "Dodaj ofertę pracy swojej firmy.",
+      "myCompanies": "Zmień nazwę, logo i opis swojej firmy.",
       "usage": "Zobacz swój plan i ile z niego wykorzystujesz.",
       "allOffers": "Przeglądaj wszystkie dostępne oferty i dopasuj filtry do siebie.",
       "web": "Tworzenie i rozwijanie aplikacji internetowych.",
@@ -152,6 +156,7 @@
       "sorting": "Sortowanie według preferencji",
       "filters": "Zaawansowane filtry",
       "jobPosts": "Ogłoszenia o pracę",
+      "companies": "Firmy",
       "analytics": "Statystyki",
       "team": "Praca zespołowa",
       "support": "Priorytetowa pomoc"
@@ -159,11 +164,12 @@
     "limits": {
       "unlimited": "Bez limitu",
       "jobPostsTotal": "{count}",
-      "jobPostsPerMonth": "{count} miesięcznie"
+      "jobPostsPerMonth": "{count} miesięcznie",
+      "companies": "{count}"
     },
     "change": {
       "newOffer": "Nowa oferta",
-      "loss": "Twoje oferty zostają na stronie. Stracisz:",
+      "loss": "Twoje firmy i oferty zostają na stronie. Stracisz:",
       "demo": "To wersja demonstracyjna, więc nie pobieramy żadnej opłaty.",
       "notNow": "Nie teraz",
       "confirmUpgrade": "Zmień plan teraz",
@@ -394,7 +400,12 @@
     "fileTypeNotAccepted": "Ten rodzaj pliku nie jest obsługiwany.",
     "tooManyFiles": "Możesz przesłać najwyżej {limit, plural, one {# plik} few {# pliki} other {# plików}}.",
     "tooManyUploads": "Za dużo plików w krótkim czasie. Spróbuj ponownie za 15 minut.",
-    "logoMissing": "To logo nie jest już dostępne. Wybierz je ponownie."
+    "logoMissing": "To logo nie jest już dostępne. Wybierz je ponownie.",
+    "companyRequired": "Wybierz firmę.",
+    "companyMissing": "Ta firma nie istnieje.",
+    "companyNotActive": "Twój plan nie obejmuje ofert dla tej firmy.",
+    "companiesUsedUp": "Masz już maksymalną liczbę firm w swoim planie.",
+    "companyNotAdded": "Nie udało się dodać firmy. Spróbuj ponownie."
   },
   "Bookmarks": {
     "title": "Zapisane oferty",
@@ -451,13 +462,10 @@
       "requirementsPlaceholder": "2 lata doświadczenia z Reactem\nDobra znajomość angielskiego"
     },
     "company": {
-      "title": "Twoja firma",
-      "description": "Tylko ten jeden raz. Kolejne oferty też jej użyją.",
-      "name": "Nazwa",
-      "namePlaceholder": "Wpisz nazwę firmy",
-      "about": "O firmie",
-      "aboutPlaceholder": "Co robicie i dla kogo",
-      "shared": "Nazwa i logo są wspólne dla wszystkich Twoich ofert."
+      "title": "Firma",
+      "description": "Kandydaci widzą jej nazwę, logo i opis.",
+      "label": "Firma, która zatrudnia",
+      "hint": "Nazwę, logo i opis zmienisz w <link>Moich firmach</link>."
     },
     "choose": "Wybierz",
     "preview": {
@@ -494,10 +502,6 @@
       "description": "Wybierz oba, aby podać teksty w każdym z nich. To nadal jedno ogłoszenie.",
       "tabs": "Język tekstów",
       "hasErrors": "Czegoś tu brakuje"
-    },
-    "logo": {
-      "title": "Logo firmy",
-      "hint": "PNG, JPG lub WebP, do 3 MB"
     }
   },
   "Usage": {
@@ -733,6 +737,79 @@
         "subject": "Twoja aplikacja",
         "body": "Cześć {name},\n\ndziękujemy za zainteresowanie stanowiskiem {position} i czas poświęcony na aplikację. Tym razem wybraliśmy inne osoby.\n\nŻyczymy powodzenia i mamy nadzieję, że jeszcze do nas zaaplikujesz.\n\nPozdrawiamy,\n{company}"
       }
+    }
+  },
+  "MyCompanies": {
+    "title": "Moje firmy",
+    "text": "Te dane kandydaci widzą w każdej ofercie firmy.",
+    "used": "{used, number} z {limit, plural, one {# firmy} other {# firm}}",
+    "overLimit": "{used, plural, few {# firmy} other {# firm}}, w planie {limit}",
+    "add": "Dodaj firmę",
+    "cancel": "Anuluj",
+    "noDescription": "Nie ma jeszcze opisu.",
+    "noOffers": "Nie ma jeszcze ofert",
+    "offers": "{count, plural, one {# oferta} few {# oferty} other {# ofert}}, otwarte: {open}",
+    "inactive": {
+      "badge": "Bez nowych ofert",
+      "text": "Plan {plan} obejmuje {limit, plural, one {# firmę} few {# firmy} other {# firm}}. Pozostałe firmy zachowują swoje oferty i nadal możesz je edytować, ale nie dodasz dla nich nowych ofert."
+    },
+    "empty": {
+      "title": "Nie masz jeszcze firmy",
+      "text": "Dodaj firmę, aby publikować oferty. Jej dane zmienisz w każdej chwili."
+    },
+    "missing": {
+      "title": "Nie znaleziono firmy",
+      "text": "Nie istnieje albo należy do innego konta.",
+      "back": "Wróć do swoich firm"
+    },
+    "more": {
+      "title": "Rekrutujesz dla kilku firm?",
+      "text": "W planie {plan} możesz mieć do {limit} firm.",
+      "limit": "Możesz mieć do {limit} firm i wszystkie są już dodane.",
+      "compare": "Porównaj plany",
+      "upgrade": "Przejdź na {plan}"
+    },
+    "new": {
+      "title": "Nowa firma",
+      "text": "Potem wybierzesz ją w nowej ofercie.",
+      "submit": "Dodaj firmę",
+      "pending": "Zapisujemy...",
+      "error": "Firmy nie dodano"
+    },
+    "first": {
+      "title": "Najpierw dodaj swoją firmę",
+      "text": "Robisz to raz. Zaraz potem otworzy się formularz oferty z tą firmą już wybraną.",
+      "submit": "Zapisz i przejdź dalej"
+    },
+    "edit": {
+      "action": "Edytuj",
+      "title": "Edytuj firmę",
+      "text": "Zmiany pojawią się we wszystkich ofertach tej firmy.",
+      "submit": "Zapisz zmiany",
+      "pending": "Zapisujemy...",
+      "error": "Zmian nie zapisano"
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "Widoczne przy każdej ofercie.",
+      "file": "Logo firmy",
+      "hint": "PNG, JPG lub WebP, do 3 MB"
+    },
+    "about": {
+      "title": "O firmie",
+      "description": "Pomaga kandydatom zdecydować, czy chcą u Was pracować.",
+      "name": "Nazwa",
+      "namePlaceholder": "Wpisz nazwę firmy",
+      "text": "Opis",
+      "textPlaceholder": "Co robicie i dla kogo"
+    },
+    "preview": {
+      "label": "Podgląd firmy",
+      "title": "Podgląd dla kandydatów",
+      "name": "Twoja firma",
+      "position": "Stanowisko",
+      "about": "O firmie {company}",
+      "description": "Tu pojawi się opis firmy."
     }
   },
   "Profile": {

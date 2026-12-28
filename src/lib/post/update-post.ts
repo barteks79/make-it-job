@@ -3,8 +3,6 @@ import 'server-only';
 import { db } from '@/db';
 import { companies, posts } from '@/db/schema';
 import { and, eq, inArray } from 'drizzle-orm';
-import { updateCompany } from '@/lib/company/update-company';
-import { deleteFile } from '@/lib/storage';
 import type { TOffer } from '@/types/offer-schema';
 import { createPostValues } from './create-post-values';
 
@@ -19,35 +17,15 @@ const isOwnPost = ({ postId, userId }: PostOwner) =>
     )
   );
 
-export type UpdatePostError = 'OFFER_MISSING' | 'COMPANY_NAME_TAKEN';
+// Leaves the company, because candidates have applied to it. Returns false when the user has no such offer
+export async function updatePost(owner: PostOwner, offer: TOffer) {
+  const updated = await db
+    .update(posts)
+    .set(createPostValues(offer))
+    .where(isOwnPost(owner))
+    .returning({ id: posts.id });
 
-type UpdatePostResult =
-  { companyId: string; error?: undefined } | { companyId?: undefined; error: UpdatePostError };
-
-// Saves the offer together with the name and the logo of its company
-export async function updatePost(owner: PostOwner, offer: TOffer): Promise<UpdatePostResult> {
-  const { userId } = owner;
-  let oldLogo: string | null = null;
-
-  const result = await db.transaction(async (tx): Promise<UpdatePostResult> => {
-    const [post] = await tx
-      .select({ companyId: posts.companyId })
-      .from(posts)
-      .where(isOwnPost(owner));
-    if (!post) return { error: 'OFFER_MISSING' };
-
-    const { companyId } = post;
-    const changes = { companyId, userId, name: offer.companyName, logo: offer.companyLogo };
-    const updated = await updateCompany(changes, tx);
-    if (updated.error) return { error: updated.error };
-    oldLogo = updated.oldLogo;
-
-    await tx.update(posts).set(createPostValues(offer)).where(isOwnPost(owner));
-    return { companyId };
-  });
-
-  if (oldLogo) await deleteFile('logo', oldLogo, userId);
-  return result;
+  return updated.length > 0;
 }
 
 // Returns false when the user has no such offer

@@ -18,8 +18,6 @@ export const OFFER_LIMITS = {
   description: 600,
   tag: 30,
   line: 200,
-  companyName: 60,
-  companyDescription: 600,
   tags: 10, // number of technologies
   lines: 12, // number of responsibilities, and of requirements
   minSalary: 1_000, // US dollars per year
