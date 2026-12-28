@@ -7,13 +7,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 
 import { cn } from '@/lib/utils';
 
-type UnfinishedLinkProps = React.ComponentProps<typeof TooltipTrigger> & {
-  side?: React.ComponentProps<typeof TooltipContent>['side'];
-};
-
 // Stands in for a link to something that doesn't exist yet. It goes nowhere and says why.
 // Radix opens tooltips on hover and focus only, so choosing the link opens it on touch screens
-export function UnfinishedLink({ side, className, onClick, ...props }: UnfinishedLinkProps) {
+export function UnfinishedLink({
+  className,
+  onClick,
+  ...props
+}: React.ComponentProps<typeof TooltipTrigger>) {
   const t = useTranslations('Common');
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -35,7 +35,6 @@ export function UnfinishedLink({ side, className, onClick, ...props }: Unfinishe
         }}
       />
       <TooltipContent
-        side={side}
         sideOffset={6}
         onPointerDownOutside={event => {
           if (triggerRef.current?.contains(event.target as Node)) event.preventDefault();

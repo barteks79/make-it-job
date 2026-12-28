@@ -13,6 +13,7 @@ import NavProfileDropdown from './nav-profile-dropdown';
 import { LANDING_LINKS } from '@/config/landing';
 import { cn } from '@/lib/utils';
 import { LanguageSwitch } from './language-switch';
+import { ThemeSwitch } from './theme-switch';
 
 // Floats over the landing and the pricing page. It has to be the first child of the element
 // that scrolls, and the section below goes under it with a negative margin
@@ -25,10 +26,10 @@ export function FloatingNavigation() {
     <header className="sticky top-3 z-40 px-3 md:px-6">
       <nav
         aria-label={t('main')}
-        className="grid grid-cols-[1fr_auto] items-center max-w-7xl h-14 mx-auto pr-2.5 pl-3 rounded-full bg-background/70 shadow-raised backdrop-blur-xl md:grid-cols-[1fr_auto_1fr] md:pl-6"
+        className="grid grid-cols-[1fr_auto] items-center max-w-7xl h-14 mx-auto pr-2.5 pl-3 rounded-full bg-background/70 shadow-raised backdrop-blur-xl lg:grid-cols-[1fr_auto_1fr] lg:pl-6"
       >
         <div className="flex items-center gap-2">
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <MobileNav />
           </div>
 
@@ -37,13 +38,13 @@ export function FloatingNavigation() {
           </Link>
         </div>
 
-        <ul className="hidden items-center md:flex">
+        <ul className="hidden items-center lg:flex">
           {LANDING_LINKS.map(({ id, href }) => (
             <li key={href}>
               <Link
                 href={href}
                 aria-current={href === pathname ? 'page' : undefined}
-                className="px-3 py-2 rounded-full text-sm text-muted-foreground outline-none transition-colors hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:px-4"
+                className="px-3 py-2 rounded-full text-sm whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground aria-[current=page]:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 xl:px-4"
               >
                 {t(`landing.${id}`)}
               </Link>
@@ -53,6 +54,7 @@ export function FloatingNavigation() {
 
         <div className="flex justify-end items-center gap-2">
           <LanguageSwitch className="hidden md:flex" />
+          <ThemeSwitch className="hidden size-7.5 md:inline-flex" />
 
           {/* Hidden until the session is known, so the buttons don't change after loading */}
           <div

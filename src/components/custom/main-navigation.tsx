@@ -14,7 +14,6 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle
 } from '@/components/ui/navigation-menu';
-import { UnfinishedLink } from './unfinished-link';
 
 import {
   Settings,
@@ -86,36 +85,9 @@ export default function MainNavigation() {
         ) : undefined}
 
         <NavigationMenuItem>
-          <NavigationMenuTrigger>{t('offers')}</NavigationMenuTrigger>
-
-          <NavigationMenuContent>
-            <ul className="grid grid-cols-2 gap-1 w-[450px]">
-              <li className="row-span-3">
-                <NavigationMenuLink asChild className="grid place-items-center h-full">
-                  <Link href="/offers">
-                    <div className="flex flex-col gap-1 text-center">
-                      <span className="text-base leading-none font-medium">{t('allOffers')}</span>
-                      <p className="text-muted-foreground text-sm leading-snug">
-                        {t('menu.allOffers')}
-                      </p>
-                    </div>
-                  </Link>
-                </NavigationMenuLink>
-              </li>
-
-              <ListItem title={t('menu.webTitle')}>
-                {t('menu.web')}
-              </ListItem>
-
-              <ListItem title={t('menu.designTitle')}>
-                {t('menu.design')}
-              </ListItem>
-
-              <ListItem title={t('menu.securityTitle')}>
-                {t('menu.security')}
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
+          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+            <Link href="/offers">{t('offers')}</Link>
+          </NavigationMenuLink>
         </NavigationMenuItem>
 
         {isPending ? (
@@ -142,43 +114,27 @@ export default function MainNavigation() {
   );
 }
 
-// Without an address it leads to something that doesn't exist yet, so it shows a tooltip instead
 function ListItem({
   title,
   children,
   href,
-  icon,
+  icon: Icon,
   ...props
 }: React.ComponentPropsWithoutRef<'li'> & {
-  href?: string;
-  icon?: ComponentType<SVGProps<SVGSVGElement>>;
+  href: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
 }) {
-  const Icon = icon;
-
-  const content = (
-    <>
-      <div className="flex items-center gap-1.5">
-        {Icon ? <Icon className="inline-block size-3.5 text-foreground" /> : undefined}
-        <span className="text-sm leading-none font-medium">{title}</span>
-      </div>
-      <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{children}</p>
-    </>
-  );
-
   return (
     <li {...props}>
-      {href ? (
-        <NavigationMenuLink asChild>
-          <Link href={href}>{content}</Link>
-        </NavigationMenuLink>
-      ) : (
-        // Choosing a link closes the menu, here it would hide the tooltip
-        <NavigationMenuLink asChild onSelect={event => event.preventDefault()}>
-          <UnfinishedLink side="right" className="w-full">
-            {content}
-          </UnfinishedLink>
-        </NavigationMenuLink>
-      )}
+      <NavigationMenuLink asChild>
+        <Link href={href}>
+          <div className="flex items-center gap-1.5">
+            <Icon className="inline-block size-3.5 text-foreground" />
+            <span className="text-sm leading-none font-medium">{title}</span>
+          </div>
+          <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{children}</p>
+        </Link>
+      </NavigationMenuLink>
     </li>
   );
 }
