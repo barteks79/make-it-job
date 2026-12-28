@@ -6,18 +6,11 @@ import { getTranslations } from 'next-intl/server';
 import { addLocale, splitLocale } from '@/i18n/locale-path';
 import { AUTH_LINK_PAGES, EMAIL_LIMIT_CODE } from '@/config/auth';
 import { sendEmail } from './index';
-import { isEmailLimitReached, recordSentEmail, type EmailGroup } from './email-limit';
+import { isEmailLimitReached, recordSentEmail, type EmailKind } from './email-limit';
 import { renderEmailHtml, renderEmailText } from './email-template';
 
-const EMAIL_GROUPS = {
-  resetPassword: 'reset',
-  verifyEmail: 'verify',
-  approveChange: 'change', // to the old address
-  confirmChange: 'change' // to the new address
-} as const satisfies Record<string, EmailGroup>;
-
 type AuthEmail = {
-  kind: keyof typeof EMAIL_GROUPS;
+  kind: EmailKind;
   userId: string;
   to: string;
   email: string; // named in the text: the address of the account, or the new one
@@ -25,7 +18,7 @@ type AuthEmail = {
 };
 
 export async function sendAuthEmail({ kind, userId, to, email, url }: AuthEmail) {
-  const sentEmail = { group: EMAIL_GROUPS[kind], userId, address: to };
+  const sentEmail = { kind, userId, address: to };
   if (await isEmailLimitReached(sentEmail)) throw createEmailLimitError();
 
   // The page that asks for an email gives an address in its own language as the callback URL

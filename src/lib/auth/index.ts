@@ -10,15 +10,25 @@ import { env } from '@/env';
 import { db } from '@/db';
 import { canSendEmails } from '@/lib/email';
 import { isEmailLimitReached } from '@/lib/email/email-limit';
+import {
+  deletePendingEmailChange,
+  getPendingEmailChange,
+  savePendingEmailChange
+} from '@/lib/email/pending-email-change';
 import { createEmailLimitError, sendAuthEmail } from '@/lib/email/send-auth-email';
 import { deleteUserFiles } from '@/lib/storage';
 import { users, accounts, verifications, sessions } from '@/db/schema';
 import {
+  AUTH_LINK_PAGES,
   EMAIL_LINK_LIFETIME,
   EMAIL_TAKEN_CODE,
   PASSWORD_LENGTH,
   RESET_LINK_LIFETIME
 } from '@/config/auth';
+import { addLocale, splitLocale } from '@/i18n/locale-path';
+
+// What Better Auth puts in the links of an email change
+type EmailLinkPayload = { userId?: string; updateTo?: string; requestType?: string };
 
 // Google and GitHub pictures, the same hosts as in next.config.ts. Anything else is not saved
 const providerImageSchema = z
@@ -64,13 +74,18 @@ export const auth = betterAuth({
       // A verified address is replaced after opening two links: this one, sent to the current
       // address, and then one sent to the new address
       sendChangeEmailConfirmation: async ({ user, newEmail, url }) => {
-        await sendAuthEmail({
-          kind: 'approveChange',
-          userId: user.id,
-          to: user.email,
-          email: newEmail,
-          url
-        });
+        try {
+          await sendAuthEmail({
+            kind: 'approveChange',
+            userId: user.id,
+            to: user.email,
+            email: newEmail,
+            url
+          });
+        } catch (error) {
+          await deletePendingEmailChange(user.id); // there is no link to wait for
+          throw error;
+        }
       }
     },
     // Needs a session less than a day old. The user's rows go with the user (cascade), files do not
@@ -80,6 +95,7 @@ export const auth = betterAuth({
         // Offers of the user's company are gone too, so they can't stay in the cached lists
         revalidateTag('posts', { expire: 0 });
         revalidateTag('filter-categories', { expire: 0 });
+        await deletePendingEmailChange(user.id);
         await deleteUserFiles(user.id);
       }
     }
@@ -112,18 +128,33 @@ export const auth = betterAuth({
     // Also sends the second link of an address change, `user.email` is then the new address
     sendVerificationEmail: canSendEmails
       ? async ({ user, url, token }) => {
-          const payload = await verifyJWT<{ requestType?: string }>(token, env.BETTER_AUTH_SECRET);
+          const payload = await verifyJWT<EmailLinkPayload>(token, env.BETTER_AUTH_SECRET);
           const isChange = payload?.requestType === 'change-email-verification';
+          if (isChange) {
+            await savePendingEmailChange(user.id, { newEmail: user.email, step: 'confirm' });
+          }
 
-          await sendAuthEmail({
-            kind: isChange ? 'confirmChange' : 'verifyEmail',
-            userId: user.id,
-            to: user.email,
-            email: user.email,
-            url
-          });
+          try {
+            await sendAuthEmail({
+              kind: isChange ? 'confirmChange' : 'verifyEmail',
+              userId: user.id,
+              to: user.email,
+              email: user.email,
+              url
+            });
+          } catch (error) {
+            // The first link still works, so opening it again sends the second one again
+            if (isChange) {
+              await savePendingEmailChange(user.id, { newEmail: user.email, step: 'approve' });
+            }
+            throw error;
+          }
         }
-      : undefined
+      : undefined,
+    // Also after an email change
+    afterEmailVerification: async user => {
+      await deletePendingEmailChange(user.id);
+    }
   },
   // social providers config
   socialProviders: {
@@ -151,31 +182,9 @@ export const auth = betterAuth({
     }
   },
   hooks: {
-    // Better Auth answers with a success also when it sends nothing, because the address is taken
-    // or the limit is reached. The user would wait for an email that never comes
     before: createAuthMiddleware(async ctx => {
-      if (ctx.path !== '/change-email') return;
-
-      const session = await getSessionFromCtx(ctx);
-      const newEmail = z.email().safeParse(ctx.body?.newEmail).data;
-      if (!session || !newEmail) return; // refused by the endpoint
-
-      const { id, email, emailVerified } = session.user;
-      const isSameEmail = newEmail.toLowerCase() === email;
-      if (!isSameEmail && (await ctx.context.internalAdapter.findUserByEmail(newEmail))) {
-        // Signing up tells the same, so this reveals nothing new
-        throw new APIError('UNPROCESSABLE_ENTITY', {
-          code: EMAIL_TAKEN_CODE,
-          message: 'This email belongs to another account.'
-        });
-      }
-
-      const isLimitReached = await isEmailLimitReached(
-        emailVerified
-          ? { group: 'change', userId: id, address: email }
-          : { group: 'verify', userId: id, address: newEmail }
-      );
-      if (isLimitReached) throw createEmailLimitError();
+      if (ctx.path === '/change-email') await prepareEmailChange(ctx);
+      if (ctx.path === '/verify-email') await checkEmailChangeLink(ctx);
     })
   },
   advanced: {
@@ -201,6 +210,49 @@ export const auth = betterAuth({
     }
   }
 });
+
+type HookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
+
+// Better Auth answers with a success also when it sends nothing, because the address is taken or
+// the limit is reached. The user would wait for an email that never comes
+async function prepareEmailChange(ctx: HookContext) {
+  const session = await getSessionFromCtx(ctx, { disableCookieCache: true });
+  const newEmail = z.email().safeParse(ctx.body?.newEmail).data?.toLowerCase();
+  // refused by the endpoint
+  if (!session || !newEmail || newEmail === session.user.email) return;
+
+  const { id, email, emailVerified } = session.user;
+  if (await ctx.context.internalAdapter.findUserByEmail(newEmail)) {
+    // Signing up tells the same, so this reveals nothing new
+    throw new APIError('UNPROCESSABLE_ENTITY', {
+      code: EMAIL_TAKEN_CODE,
+      message: 'This email belongs to another account.'
+    });
+  }
+
+  const isLimitReached = await isEmailLimitReached(
+    emailVerified
+      ? { kind: 'approveChange', userId: id, address: email }
+      : { kind: 'verifyEmail', userId: id, address: newEmail }
+  );
+  if (isLimitReached) throw createEmailLimitError();
+
+  // An address that is not verified changes right away, so there is nothing to wait for
+  if (emailVerified) await savePendingEmailChange(id, { newEmail, step: 'approve' });
+}
+
+// Links of a change that was cancelled or replaced by another one are still valid for Better Auth
+async function checkEmailChangeLink(ctx: HookContext) {
+  const token = String(ctx.query?.token ?? '');
+  const payload = await verifyJWT<EmailLinkPayload>(token, env.BETTER_AUTH_SECRET);
+  if (!payload?.userId || !payload.updateTo) return; // not a change, or refused by the endpoint
+
+  const pendingChange = await getPendingEmailChange(payload.userId);
+  if (pendingChange?.newEmail === payload.updateTo) return;
+
+  const { locale } = splitLocale(String(ctx.query?.callbackURL ?? '/'));
+  throw ctx.redirect(addLocale(`${AUTH_LINK_PAGES.confirmChange}&error=INVALID_TOKEN`, locale));
+}
 
 export type AuthSession = typeof auth.$Infer.Session;
 export type SessionUser = AuthSession['user'];

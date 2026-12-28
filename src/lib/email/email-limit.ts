@@ -6,14 +6,14 @@ import { verifications } from '@/db/schema';
 import { EMAIL_LIMIT } from '@/config/auth';
 
 // Counted separately, so that asking for one kind of email can't block the others
-export type EmailGroup = 'reset' | 'verify' | 'change';
+export type EmailKind = 'resetPassword' | 'verifyEmail' | 'approveChange' | 'confirmChange';
 
-type SentEmail = { group: EmailGroup; userId: string; address: string };
+type SentEmail = { kind: EmailKind; userId: string; address: string };
 
 // Sent emails are remembered next to the tokens of Better Auth and not in memory, so the limit
 // also works when the app runs in many copies
 const KEY_PREFIX = 'email-sent';
-const getKey = ({ group, userId }: SentEmail) => `${KEY_PREFIX}:${group}:${userId}`;
+const getKey = ({ kind, userId }: SentEmail) => `${KEY_PREFIX}:${kind}:${userId}`;
 
 // Counts the emails of the user and those to the address, because one user can type in many
 // addresses and many users can type in the same one
@@ -27,7 +27,7 @@ export async function isEmailLimitReached(email: SentEmail) {
         or(
           eq(verifications.identifier, getKey(email)),
           and(
-            like(verifications.identifier, `${KEY_PREFIX}:${email.group}:%`),
+            like(verifications.identifier, `${KEY_PREFIX}:${email.kind}:%`),
             eq(verifications.value, email.address.toLowerCase())
           )
         )
@@ -40,10 +40,11 @@ export async function isEmailLimitReached(email: SentEmail) {
 export async function recordSentEmail(email: SentEmail) {
   const now = new Date();
 
+  // Also changes of an email that nobody finished (pending-email-change.ts)
   await db
     .delete(verifications)
     .where(
-      and(like(verifications.identifier, `${KEY_PREFIX}:%`), lt(verifications.expiresAt, now))
+      and(like(verifications.identifier, 'email-%'), lt(verifications.expiresAt, now))
     );
 
   await db.insert(verifications).values({

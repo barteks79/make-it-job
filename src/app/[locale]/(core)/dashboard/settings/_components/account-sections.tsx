@@ -1,5 +1,4 @@
 import { auth } from '@/lib/auth';
-import { canSendEmails } from '@/lib/email';
 import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 import { io } from 'next/cache';
@@ -7,16 +6,14 @@ import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FormSection } from '../../_components/form-section';
-import { ChangeEmailDialog } from './change-email-dialog';
 import { ChangePasswordDialog } from './change-password-dialog';
 import { ConnectButton } from './connect-button';
+import { EmailSection } from './email-section';
 import { RemoveMethodDialog } from './remove-method-dialog';
 import { SetupPasswordDialog } from './setup-password-dialog';
 import { SignInMethod } from './sign-in-method';
-import { VerifyEmailButton } from './verify-email-button';
 import { GithubLogo, GoogleIcon } from '@/app/[locale]/(auth)/sign-in/_components/auth-icons';
 import { AlertCircleIcon, KeyRoundIcon } from 'lucide-react';
 
@@ -41,29 +38,13 @@ export async function AccountSections({ searchParams }: AccountSectionsProps) {
   const accounts = await auth.api.listUserAccounts({ headers: requestHeaders });
   const { error } = await searchParams;
 
-  const { email, emailVerified } = data.user;
+  const { id, email, emailVerified } = data.user;
   const passwordAccount = accounts.find(account => account.providerId === 'credential');
   const isOnlyMethod = accounts.length === 1; // Better Auth refuses to remove the last one
 
   return (
     <>
-      <FormSection title={t('email.title')} description={t('email.description')}>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <p className="min-w-0 text-sm font-medium break-all">{email}</p>
-          <EmailStatus isVerified={emailVerified} />
-
-          {canSendEmails ? (
-            <>
-              {emailVerified ? undefined : <VerifyEmailButton key={email} email={email} />}
-              <ChangeEmailDialog email={email} isVerified={emailVerified}>
-                <Button variant="outline" size="sm">
-                  {t('changeEmail.open')}
-                </Button>
-              </ChangeEmailDialog>
-            </>
-          ) : undefined}
-        </div>
-      </FormSection>
+      <EmailSection userId={id} email={email} isVerified={emailVerified} />
 
       <FormSection title={t('methods.title')} description={t('methods.description')}>
         {error ? <LinkError code={String(error)} /> : undefined}
@@ -125,23 +106,6 @@ export async function AccountSections({ searchParams }: AccountSectionsProps) {
         </ul>
       </FormSection>
     </>
-  );
-}
-
-function EmailStatus({ isVerified }: { isVerified: boolean }) {
-  const t = useTranslations('Settings');
-
-  return isVerified ? (
-    <Badge
-      variant="outline"
-      className="border-emerald-600/20 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/25 dark:text-emerald-200"
-    >
-      {t('email.verified')}
-    </Badge>
-  ) : (
-    <Badge variant="outline" className="text-muted-foreground">
-      {t('email.notVerified')}
-    </Badge>
   );
 }
 
