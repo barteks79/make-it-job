@@ -78,9 +78,9 @@ export function ChangeEmailDialog({ email, isVerified, children }: ChangeEmailDi
     if (isVerified) {
       handleOpenChange(false);
       toast.success(t('changeEmail.approveTitle'), {
-        description: t('changeEmail.approveText', { email }),
-        duration: 10_000
+        description: t('changeEmail.approveText', { email })
       });
+      router.refresh(); // shows the change as waiting
       return;
     }
 

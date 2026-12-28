@@ -1059,6 +1059,18 @@
       "approveText": "Otwórz link wysłany na {email}. Jeśli nie dotrze w kilka minut, zajrzyj do spamu.",
       "done": "Adres zmieniony",
       "doneText": "Na {email} wysłaliśmy link do potwierdzenia."
+    },
+    "pendingEmail": {
+      "approve": {
+        "status": "Czeka na zatwierdzenie",
+        "text": "Zmiana na <strong>{newEmail}</strong>. Otwórz link, który wysłaliśmy na {email}."
+      },
+      "confirm": {
+        "status": "Czeka na potwierdzenie",
+        "text": "Otwórz link, który wysłaliśmy na ten adres. Do tego czasu loguj się adresem <strong>{email}</strong>."
+      },
+      "cancel": "Anuluj zmianę",
+      "cancelError": "Nie udało się anulować zmiany. Spróbuj ponownie."
     }
   },
   "Offers": {

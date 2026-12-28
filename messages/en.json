@@ -1059,6 +1059,18 @@
       "approveText": "Open the link we’ve sent to {email}. If it doesn’t arrive in a few minutes, look in the spam folder.",
       "done": "Email changed",
       "doneText": "We’ve sent a link to {email} to confirm it."
+    },
+    "pendingEmail": {
+      "approve": {
+        "status": "Waiting for approval",
+        "text": "Changing to <strong>{newEmail}</strong>. Open the link we’ve sent to {email}."
+      },
+      "confirm": {
+        "status": "Waiting for confirmation",
+        "text": "Open the link we’ve sent to this address. Until then, sign in with <strong>{email}</strong>."
+      },
+      "cancel": "Cancel the change",
+      "cancelError": "The change was not cancelled. Please try again."
     }
   },
   "Offers": {

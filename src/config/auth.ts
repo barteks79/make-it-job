@@ -19,6 +19,7 @@ export const EMAIL_TAKEN_CODE = 'EMAIL_TAKEN';
 export const AUTH_LINK_PAGES = {
   resetPassword: '/reset-password',
   verifyEmail: '/verify-email?result=verified',
+  // The first link of an email change goes to the current address, the second to the new one
   approveChange: '/verify-email?result=approved',
   confirmChange: '/verify-email?result=changed'
 } as const;
