@@ -143,7 +143,8 @@ export const posts = pgTable('post', {
   ...timestamps
 });
 
-// One row for each visitor and day. The visitor is a random id from a cookie, not the user
+// One row for each view. The visitor is a hash for signed in users, which makes it one view a day,
+// and a random id for others (record-post-view.ts)
 export const postViews = pgTable(
   'post_view',
   {

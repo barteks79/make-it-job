@@ -6,7 +6,7 @@ import { and, eq, isNull, ne, or, sql } from 'drizzle-orm';
 
 type PostView = { postId: string; visitorId: string; userId: string | undefined };
 
-// Saves one view per visitor and day. The owner's own visits and closed offers don't count
+// Saves one view per visitor id and day. The owner's own visits and closed offers don't count
 export async function createPostView({ postId, visitorId, userId }: PostView) {
   await db
     .insert(postViews)

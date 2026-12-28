@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { applyForJob } from '@/lib/application/apply-for-job';
-import { recordPostView } from '@/lib/post/record-post-view';
+import { countPostView } from '@/lib/post/count-post-view';
 import { Link, useRouter } from '@/i18n/navigation';
 import { toast } from 'sonner';
 import { CheckIcon } from 'lucide-react';
@@ -70,7 +70,7 @@ export function ApplyButton({
 
   // The dialog shows the offer too, and on small screens it is the only place that does
   function handleOpenChange(open: boolean) {
-    if (open) recordPostView(post.id).catch(() => {});
+    if (open) countPostView(post.id);
     setIsOpen(open);
   }
 
