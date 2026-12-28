@@ -12,7 +12,7 @@ const WHOLE_AMOUNT = {
 export const getFormats = (locale: AppLocale) =>
   ({
     number: {
-      salary: { ...WHOLE_AMOUNT, currency: SALARY_UNITS[locale].currency }, // see toLocalSalary
+      salary: { ...WHOLE_AMOUNT, currency: SALARY_UNITS[locale].currency },
       USD: { ...WHOLE_AMOUNT, currency: 'USD' },
       PLN: { ...WHOLE_AMOUNT, currency: 'PLN' },
       price: { ...WHOLE_AMOUNT, currency: 'USD' } // plans cost the same in every language

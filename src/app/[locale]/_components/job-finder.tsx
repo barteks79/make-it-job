@@ -14,7 +14,8 @@ import { Spotlight } from '@/components/custom/spotlight';
 import { ArrowRightIcon } from 'lucide-react';
 
 import { FINDER_OPTIONS, type FinderField } from '@/config/landing';
-import { toLocalSalary } from '@/lib/salary';
+import { convertSalary } from '@/lib/salary';
+import type { AppLocale } from '@/i18n/routing';
 import type { OfferSummary } from '@/lib/post/get-offer-summaries';
 
 const VISIBLE_OFFERS = 3;
@@ -29,7 +30,7 @@ export function JobFinder({ offers }: { offers: OfferSummary[] }) {
   const locale = useLocale();
   const [choice, setChoice] = useState(INITIAL_CHOICE);
 
-  const matchingOffers = offers.filter(offer => isMatching(offer, choice));
+  const matchingOffers = offers.filter(offer => isMatching(offer, choice, locale));
   const hasMatches = matchingOffers.length > 0;
   const address = getOffersAddress(choice);
 
@@ -37,7 +38,7 @@ export function JobFinder({ offers }: { offers: OfferSummary[] }) {
     return {
       options: FINDER_OPTIONS[field].map(option =>
         t(`finder.options.${option.id}`, {
-          amount: 'value' in option && typeof option.value === 'number' ? toLocalSalary(option.value, locale) : 0
+          amount: 'value' in option && typeof option.value === 'number' ? convertSalary(option.value, 'en', locale) : 0
         })
       ),
       selected: choice[field],
@@ -173,7 +174,7 @@ function getOption<T>(options: Readonly<{ value?: T; param?: string }[]>, index:
   return options[index];
 }
 
-function isMatching(offer: OfferSummary, choice: Choice) {
+function isMatching(offer: OfferSummary, choice: Choice, locale: AppLocale) {
   const experience = getOption(FINDER_OPTIONS.experience, choice.experience).value;
   const workType = getOption(FINDER_OPTIONS.workType, choice.workType).value;
   const jobType = getOption(FINDER_OPTIONS.jobType, choice.jobType).value;
@@ -183,7 +184,7 @@ function isMatching(offer: OfferSummary, choice: Choice) {
     (!experience || offer.experience === experience) &&
     (!workType || offer.workType === workType) &&
     (!jobType || offer.jobType === jobType) &&
-    (!minSalary || Math.round(offer.salary) >= minSalary)
+    (!minSalary || offer.salary >= convertSalary(minSalary, 'en', locale))
   );
 }
 

@@ -7,7 +7,6 @@ import { CompanyMark } from '@/components/custom/company-mark';
 import { Reveal } from '@/components/custom/reveal';
 import { Spotlight } from '@/components/custom/spotlight';
 
-import { toLocalSalary } from '@/lib/salary';
 import type { OfferSummary } from '@/lib/post/get-offer-summaries';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -26,10 +25,7 @@ export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
   const locale = useLocale();
   if (offers.length === 0) return <p className="text-muted-foreground">{t('salaries.empty')}</p>;
 
-  const columns = getSalaryColumns(
-    offers.map(offer => ({ ...offer, salary: toLocalSalary(offer.salary, locale) })),
-    COLUMN_WIDTHS[locale]
-  );
+  const columns = getSalaryColumns(offers, COLUMN_WIDTHS[locale]);
 
   return (
     <Reveal>
@@ -76,7 +72,6 @@ export function SalaryScale({ offers }: { offers: OfferSummary[] }) {
   );
 }
 
-// The salary is already in the currency of the page
 function SalaryOffer({ offer }: { offer: OfferSummary }) {
   const t = useTranslations('Landing');
   const format = useFormatter();

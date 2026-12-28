@@ -14,7 +14,7 @@ export const LANDING_LINKS = [
 
 // Words of the sentence in the job finder. `id` is the key of the label in the translations,
 // `param` is the filter in the address of the offers page. Options without it do not filter anything.
-// Salaries are in US dollars per year, like in the database
+// Salaries are in US dollars per year, for every language
 type FinderOption<T> = {
   id: keyof Messages['Landing']['finder']['options'];
   value?: T;

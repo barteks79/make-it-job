@@ -1,26 +1,25 @@
 import { SALARY_UNITS } from '@/config/salary';
 import type { AppLocale } from '@/i18n/routing';
 
-// From US dollars per year to the amount shown in the given language
-export function toLocalSalary(salary: number, locale: AppLocale) {
-  const { exchangeRate, paymentsPerYear } = SALARY_UNITS[locale];
-  return Math.round((salary * exchangeRate) / paymentsPerYear);
+// How much of the second language's salary makes one of the first, for example 1 dollar a year
+// is 0.35 zloty a month
+export function getSalaryRatio(from: AppLocale, to: AppLocale) {
+  const { exchangeRate: oldRate, paymentsPerYear: oldPayments } = SALARY_UNITS[from];
+  const { exchangeRate, paymentsPerYear } = SALARY_UNITS[to];
+  return (oldPayments * exchangeRate) / (oldRate * paymentsPerYear);
 }
 
-// The other way round. It is not rounded, so the typed amount comes back exactly the same
-export function toYearlyDollars(amount: number, locale: AppLocale) {
-  const { exchangeRate, paymentsPerYear } = SALARY_UNITS[locale];
-  return (amount * paymentsPerYear) / exchangeRate;
-}
+export const convertSalary = (salary: number, from: AppLocale, to: AppLocale) =>
+  from === to ? salary : Math.round(salary * getSalaryRatio(from, to));
 
 // The filters in the address are always in US dollars per year, so they mean the same in every
-// language. Half a dollar is less than half a zloty a month, so whole dollars are exact enough
+// language. Whole dollars are exact enough, half a dollar a year is less than half a zloty a month
 export const toSalaryParam = (amount: number, locale: AppLocale) =>
-  String(Math.round(toYearlyDollars(amount, locale)));
+  String(Math.round(convertSalary(amount, locale, 'en')));
 
-export function parseSalaryParam(param: string | null, locale: AppLocale) {
+export function parseSalaryParam(param: string | null | undefined, locale: AppLocale) {
   const salary = parseInt(param ?? '', 10);
-  return isNaN(salary) ? undefined : toLocalSalary(salary, locale);
+  return isNaN(salary) ? undefined : convertSalary(salary, 'en', locale);
 }
 
 // "85 000", "85,000", "$85000" and "85 000,00 zł" are all the same salary

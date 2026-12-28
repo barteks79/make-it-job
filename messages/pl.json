@@ -443,10 +443,6 @@
         "en": "Roczna pensja w dolarach",
         "pl": "Miesięczna pensja w złotych"
       },
-      "otherSalary": {
-        "en": "Po angielsku: {amount, number, USD} rocznie",
-        "pl": "Po polsku: {amount, number, PLN} miesięcznie"
-      },
       "experience": "Doświadczenie",
       "jobType": "Wymiar pracy",
       "workType": "Tryb pracy",
@@ -510,7 +506,7 @@
     },
     "language": {
       "title": "Język oferty",
-      "description": "Wybierz oba, aby podać teksty w każdym z nich. To nadal jedno ogłoszenie.",
+      "description": "Wybierz oba, aby podać teksty i pensję w każdym z nich. To nadal jedno ogłoszenie.",
       "tabs": "Język tekstów",
       "hasErrors": "Czegoś tu brakuje"
     }

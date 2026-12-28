@@ -22,8 +22,7 @@ export async function postOffer(values: TOfferInput): Promise<{ error: SaveOffer
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) unauthorized();
 
-  const schema = createOfferSchema(values?.languages, values?.salaryLanguage);
-  const { data, error: validationError } = schema.safeParse(values);
+  const { data, error: validationError } = createOfferSchema(values?.languages).safeParse(values);
   if (validationError) return { error: { message: validationError.issues[0].message } };
 
   let postId: string;

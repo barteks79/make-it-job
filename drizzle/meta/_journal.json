@@ -43,6 +43,13 @@
       "when": 1798408336278,
       "tag": "0005_offer_language",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798464161849,
+      "tag": "0006_separate_salaries",
+      "breakpoints": true
     }
   ]
 }

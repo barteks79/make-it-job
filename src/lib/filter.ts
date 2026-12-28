@@ -2,16 +2,19 @@ import { companies, posts } from '@/db/schema';
 import { JOB_TAGS, type JobTag } from '@/config/job-tags';
 import { JOB_TYPE_WORDS, WORK_TYPE_WORDS } from '@/config/search-words';
 import { routing, type AppLocale } from '@/i18n/routing';
+import { parseSalaryParam } from '@/lib/salary';
+import { selectSalary } from '@/lib/post/localize-post';
 import { PAGE_PARAM } from '@/config/pagination';
 import slugify from 'slugify';
 import { io } from 'next/cache';
+import { getLocale } from 'next-intl/server';
 import {
   inArray,
   isNull,
   gte,
   like,
   sql,
-  lt,
+  lte,
   and,
   or,
   desc,
@@ -29,7 +32,8 @@ export type Filters = {
   workType: WorkType[];
   experience: Experience[];
   languages: AppLocale[];
-  annualSalary?: { min?: number; max?: number };
+  locale: AppLocale; // of the page, decides about the currency
+  salary: { min?: number; max?: number };
   postDate: Date | null;
   sort: 'relevance' | 'latest' | 'high-low' | 'low-high';
 };
@@ -138,13 +142,12 @@ export const buildWhereClause = (
     conditions.push(or(...filters.languages.map(isWrittenIn))!);
   }
 
-  // Salaries typed in zlotys are not whole dollars, so they are compared as if they were rounded
-  if (filters.annualSalary?.min) {
-    conditions.push(gte(posts.salary, filters.annualSalary.min - 0.5));
+  if (filters.salary.min) {
+    conditions.push(gte(selectSalary(filters.locale), filters.salary.min));
   }
 
-  if (filters.annualSalary?.max) {
-    conditions.push(lt(posts.salary, filters.annualSalary.max + 0.5));
+  if (filters.salary.max) {
+    conditions.push(lte(selectSalary(filters.locale), filters.salary.max));
   }
 
   if (filters.postDate) {
@@ -212,9 +215,11 @@ export const getAppliedFilters = async (searchParams: FilterSearchParams): Promi
 
   const sort = params['sort'] ?? 'latest';
 
-  const annualSalary: { min?: number; max?: number } = {};
-  if (params['salary-min']) annualSalary.min = Number(params['salary-min']);
-  if (params['salary-max']) annualSalary.max = Number(params['salary-max']);
+  const locale = await getLocale();
+  const salary = {
+    min: parseSalaryParam(params['salary-min'], locale),
+    max: parseSalaryParam(params['salary-max'], locale)
+  };
 
   const jobType: JobType[] = [];
   if (params['full-time']) jobType.push('Full time');
@@ -242,7 +247,8 @@ export const getAppliedFilters = async (searchParams: FilterSearchParams): Promi
     search,
     location,
     positions,
-    annualSalary,
+    locale,
+    salary,
     jobType,
     workType,
     experience,
@@ -258,12 +264,12 @@ export const getPageNumber = async (searchParams: FilterSearchParams) => {
   return /^[1-9]\d{0,3}$/.test(param) ? Number(param) : 1;
 };
 
-export const getSortClause = (sort: Filters['sort']): SQL => {
+export const getSortClause = ({ sort, locale }: Filters): SQL => {
   if (sort === 'high-low') {
-    return desc(posts.salary);
+    return desc(selectSalary(locale));
   }
   if (sort === 'low-high') {
-    return asc(posts.salary);
+    return asc(selectSalary(locale));
   }
   // Latest by default
   return desc(posts.createdAt);

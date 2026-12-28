@@ -443,10 +443,6 @@
         "en": "Annual salary in US dollars",
         "pl": "Monthly salary in zlotys"
       },
-      "otherSalary": {
-        "en": "In English: {amount, number, USD} a year",
-        "pl": "In Polish: {amount, number, PLN} a month"
-      },
       "experience": "Experience",
       "jobType": "Job type",
       "workType": "Work type",
@@ -510,7 +506,7 @@
     },
     "language": {
       "title": "Offer language",
-      "description": "Choose both to write the texts in each of them. It is still one job post.",
+      "description": "Choose both to give the texts and the salary in each of them. It is still one job post.",
       "tabs": "Language of the texts",
       "hasErrors": "Something is missing here"
     }

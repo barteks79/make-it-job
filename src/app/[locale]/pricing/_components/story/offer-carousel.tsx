@@ -49,7 +49,7 @@ function CarouselCard({ offer }: { offer: DemoOffer }) {
         <p className="text-[0.8125rem] md:text-base font-medium truncate">{offer.position}</p>
         <p className="text-sm text-muted-foreground truncate">{offer.company}</p>
         <p className="pt-2 text-sm font-medium tabular-nums">
-          <Salary value={offer.salary} />
+          <Salary value={offer.salary} writtenIn="en" />
         </p>
       </div>
 
