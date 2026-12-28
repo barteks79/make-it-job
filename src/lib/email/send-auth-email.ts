@@ -1,12 +1,11 @@
 import 'server-only';
 
-import { APIError } from 'better-auth/api';
 import { getTranslations } from 'next-intl/server';
 
 import { addLocale, splitLocale } from '@/i18n/locale-path';
-import { AUTH_LINK_PAGES, EMAIL_LIMIT_CODE } from '@/config/auth';
+import { AUTH_LINK_PAGES } from '@/config/auth';
 import { sendEmail } from './index';
-import { isEmailLimitReached, recordSentEmail, type EmailKind } from './email-limit';
+import { checkEmailLimits, recordSentEmail, type EmailKind } from './email-limit';
 import { renderEmailHtml, renderEmailText } from './email-template';
 
 type AuthEmail = {
@@ -19,7 +18,7 @@ type AuthEmail = {
 
 export async function sendAuthEmail({ kind, userId, to, email, url }: AuthEmail) {
   const sentEmail = { kind, userId, address: to };
-  if (await isEmailLimitReached(sentEmail)) throw createEmailLimitError();
+  await checkEmailLimits(sentEmail);
 
   // The page that asks for an email gives an address in its own language as the callback URL
   const link = new URL(url);
@@ -44,9 +43,3 @@ export async function sendAuthEmail({ kind, userId, to, email, url }: AuthEmail)
   });
   await recordSentEmail(sentEmail);
 }
-
-export const createEmailLimitError = () =>
-  new APIError('TOO_MANY_REQUESTS', {
-    code: EMAIL_LIMIT_CODE,
-    message: 'Too many emails sent. Please try again later.'
-  });

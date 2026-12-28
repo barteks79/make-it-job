@@ -34,10 +34,11 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Spinner } from '@/components/ui/spinner';
 import { AlertCircleIcon } from 'lucide-react';
 
-import { AUTH_LINK_PAGES, EMAIL_LIMIT_CODE, EMAIL_TAKEN_CODE } from '@/config/auth';
+import { AUTH_LINK_PAGES, EMAIL_TAKEN_CODE } from '@/config/auth';
 import { addLocale } from '@/i18n/locale-path';
 import { createChangeEmailSchema, type TChangeEmail } from '@/types/change-email-schema';
 import { errorMessage } from '@/lib/error-message';
+import { getEmailErrorKey } from '@/lib/email-error';
 import { useErrorMessage } from '@/hooks/use-error-message';
 
 type ChangeEmailDialogProps = React.PropsWithChildren<{ email: string; isVerified: boolean }>;
@@ -70,7 +71,7 @@ export function ChangeEmailDialog({ email, isVerified, children }: ChangeEmailDi
     }
 
     if (error) {
-      form.setError('root', { message: getErrorText(error) });
+      form.setError('root', { message: errorMessage(getEmailErrorKey(error)) });
       return;
     }
 
@@ -159,9 +160,4 @@ export function ChangeEmailDialog({ email, isVerified, children }: ChangeEmailDi
       </DialogContent>
     </Dialog>
   );
-}
-
-function getErrorText({ code, status }: { code?: string; status: number }) {
-  if (code === EMAIL_LIMIT_CODE) return errorMessage('tooManyEmails');
-  return errorMessage(status === 429 ? 'tooManyAttempts' : 'unknown');
 }

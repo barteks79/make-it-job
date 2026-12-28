@@ -9,15 +9,15 @@ import { z } from 'zod';
 import { env } from '@/env';
 import { db } from '@/db';
 import { canSendEmails } from '@/lib/email';
-import { isEmailLimitReached } from '@/lib/email/email-limit';
+import { checkDailyEmailLimit, checkEmailLimits } from '@/lib/email/email-limit';
 import {
   deletePendingEmailChange,
   getPendingEmailChange,
   savePendingEmailChange
 } from '@/lib/email/pending-email-change';
-import { createEmailLimitError, sendAuthEmail } from '@/lib/email/send-auth-email';
+import { sendAuthEmail } from '@/lib/email/send-auth-email';
 import { deleteUserFiles } from '@/lib/storage';
-import { users, accounts, verifications, sessions } from '@/db/schema';
+import { users, accounts, verifications, sessions, rateLimits } from '@/db/schema';
 import {
   AUTH_LINK_PAGES,
   EMAIL_LINK_LIFETIME,
@@ -47,7 +47,8 @@ export const auth = betterAuth({
       user: users,
       account: accounts,
       verification: verifications,
-      session: sessions
+      session: sessions,
+      rateLimit: rateLimits
     }
   }),
   user: {
@@ -183,6 +184,8 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async ctx => {
+      // Sent after the response, so without this the user would wait for an email in vain
+      if (ctx.path === '/request-password-reset') await checkDailyEmailLimit('resetPassword');
       if (ctx.path === '/change-email') await prepareEmailChange(ctx);
       if (ctx.path === '/verify-email') await checkEmailChangeLink(ctx);
     })
@@ -204,8 +207,11 @@ export const auth = betterAuth({
   },
   rateLimit: {
     enabled: true,
+    // Shared by all copies of the app and kept after a restart
+    storage: 'database',
     customRules: {
       // paths are relative to /api/auth
+      '/get-session': false, // asked on every page, and mostly answered without the database
       '/change-password': { max: 3, window: 60 }
     }
   }
@@ -230,12 +236,11 @@ async function prepareEmailChange(ctx: HookContext) {
     });
   }
 
-  const isLimitReached = await isEmailLimitReached(
+  await checkEmailLimits(
     emailVerified
       ? { kind: 'approveChange', userId: id, address: email }
       : { kind: 'verifyEmail', userId: id, address: newEmail }
   );
-  if (isLimitReached) throw createEmailLimitError();
 
   // An address that is not verified changes right away, so there is nothing to wait for
   if (emailVerified) await savePendingEmailChange(id, { newEmail, step: 'approve' });

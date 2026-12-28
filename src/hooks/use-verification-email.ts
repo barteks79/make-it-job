@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useLocale } from 'next-intl';
 import { authClient } from '@/lib/auth/client';
 
-import { AUTH_LINK_PAGES, EMAIL_LIMIT_CODE } from '@/config/auth';
+import { AUTH_LINK_PAGES } from '@/config/auth';
 import { addLocale } from '@/i18n/locale-path';
+import { getEmailErrorKey } from '@/lib/email-error';
 import type { ErrorKey } from '@/lib/error-message';
 
 type Status = 'idle' | 'sending' | 'sent';
@@ -23,13 +24,8 @@ export function useVerificationEmail(email: string) {
       callbackURL: addLocale(AUTH_LINK_PAGES.verifyEmail, locale)
     });
     setStatus(error ? 'idle' : 'sent');
-    if (error) setErrorKey(getErrorKey(error));
+    if (error) setErrorKey(getEmailErrorKey(error));
   }
 
   return { status, errorKey, sendLink };
-}
-
-function getErrorKey({ code, status }: { code?: string; status: number }): ErrorKey {
-  if (code === EMAIL_LIMIT_CODE) return 'tooManyEmails';
-  return status === 429 ? 'tooManyAttempts' : 'unknown';
 }

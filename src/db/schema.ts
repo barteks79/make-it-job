@@ -1,5 +1,7 @@
 import {
   pgTable,
+  bigint,
+  integer,
   uuid,
   text,
   timestamp,
@@ -90,6 +92,14 @@ export const verifications = pgTable('verification', {
   value: text('value').notNull(),
   expiresAt: timestamp('expiresAt', { withTimezone: true }).notNull(),
   ...timestamps
+});
+
+// Requests to Better Auth from one IP address to one path. It deletes the old rows itself
+export const rateLimits = pgTable('rateLimit', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  key: text('key').notNull().unique(),
+  count: integer('count').notNull(),
+  lastRequest: bigint('lastRequest', { mode: 'number' }).notNull() // in milliseconds
 });
 
 export const companies = pgTable('company', {
