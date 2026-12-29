@@ -19,11 +19,9 @@ async function SelectedPostDetails({ searchParams }: SelectedPostProps) {
 
   return (
     <LastOffer>
-      {postId ? (
-        <Suspense key={postId} fallback={<PostDetailsSkeleton />}>
-          <PostDetails postId={postId} />
-        </Suspense>
-      ) : undefined}
+      {/* No <Suspense> here: DetailsPanel shows the skeleton while another offer is loading,
+          and React would keep a second one on screen for 300 ms more */}
+      {postId ? <PostDetails key={postId} postId={postId} /> : undefined}
     </LastOffer>
   );
 }
