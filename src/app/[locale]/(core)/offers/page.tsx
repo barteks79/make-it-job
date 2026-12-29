@@ -15,6 +15,10 @@ import { localizePost } from '@/lib/post/localize-post';
 
 type JobPostsProps = { searchParams: FilterSearchParams };
 
+// The browser shows an offer or a list that was already open again without loading it, for 5 minutes.
+// Applying, saving an offer and signing in or out clear what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 // A link to a chosen offer is named after it, so its preview shows what the offer is about
 export async function generateMetadata({ searchParams }: JobPostsProps): Promise<Metadata> {
   const t = await getTranslations('Metadata');

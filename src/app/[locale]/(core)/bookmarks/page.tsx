@@ -9,6 +9,10 @@ import { SelectedPost } from '../offers/@details/_components/selected-post';
 import { BookmarksHeader } from './_components/bookmarks-header';
 import { BookmarksList, type BookmarksSearchParams } from './_components/bookmarks-list';
 
+// The browser shows an offer or a list that was already open again without loading it, for 5 minutes.
+// Applying, saving an offer and signing in or out clear what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'Bookmarks.title',
   description: 'Metadata.bookmarks.description'
