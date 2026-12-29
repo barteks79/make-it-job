@@ -23,36 +23,22 @@
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
 
-  /* Lines on the sign-in and sign-up pages (strands.tsx). The window and the drawing in it
-     need the same time and easing, otherwise the lines would move */
+  /* Lines on the sign-in and sign-up pages (strands.tsx) */
   --ease-strands: cubic-bezier(0.37, 0, 0.35, 1);
-  --animate-strands-window-right: strands-window-right 1.6s var(--ease-strands) backwards;
-  --animate-strands-drawing-right: strands-drawing-right 1.6s var(--ease-strands) backwards;
-  --animate-strands-window-down: strands-window-down 1.5s var(--ease-strands) 0.6s backwards;
-  --animate-strands-drawing-down: strands-drawing-down 1.5s var(--ease-strands) 0.6s backwards;
+  --animate-strands-right: strands-right 1.6s var(--ease-strands) backwards;
+  --animate-strands-down: strands-down 1.5s var(--ease-strands) 0.6s backwards;
   --animate-strands-card: strands-card 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 
-  @keyframes strands-window-right {
+  /* The mask is 125% of the box, so a position of 500% puts it just before the box */
+  @keyframes strands-right {
     from {
-      transform: translateX(-100%);
+      mask-position: 500% 0;
     }
   }
 
-  @keyframes strands-drawing-right {
+  @keyframes strands-down {
     from {
-      transform: translateX(125%);
-    }
-  }
-
-  @keyframes strands-window-down {
-    from {
-      transform: translateY(-100%);
-    }
-  }
-
-  @keyframes strands-drawing-down {
-    from {
-      transform: translateY(125%);
+      mask-position: 0 500%;
     }
   }
 
