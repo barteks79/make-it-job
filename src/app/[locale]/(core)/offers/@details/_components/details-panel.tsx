@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import useOptimisticFilter from '@/hooks/use-optimistic-filter';
+import { useSelectedOffer } from '@/store/selected-offer-context';
 import { XIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PostDetailsSkeleton } from './post-details-skeleton';
 import { cn } from '@/lib/utils';
 
 const KEYBOARD_STEP = 24;
@@ -15,10 +16,11 @@ type PanelSize = { width: number; min: number; max: number };
 // so the text does not rewrap while the panel is opening.
 export function DetailsPanel({ children }: { children: React.ReactNode }) {
   const t = useTranslations('Offers');
-  const [selectedJobId, setSelectedJobId] = useOptimisticFilter<string>('job', '');
-  const isOpen = Boolean(selectedJobId);
+  const { selectedId, isLoading, closeOffer } = useSelectedOffer();
+  const isOpen = Boolean(selectedId);
 
   const contentRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<PanelSize>();
   const [customWidth, setCustomWidth] = useState<number>();
   const [isResizing, setIsResizing] = useState(false);
@@ -32,6 +34,11 @@ export function DetailsPanel({ children }: { children: React.ReactNode }) {
     observer.observe(content);
     return () => observer.disconnect();
   }, []);
+
+  // Another offer starts from its top
+  useLayoutEffect(() => {
+    scrollRef.current?.scrollTo(0, 0);
+  }, [selectedId]);
 
   return (
     <aside
@@ -61,13 +68,21 @@ export function DetailsPanel({ children }: { children: React.ReactNode }) {
             className="size-7 cursor-pointer"
             variant="ghost"
             size="icon"
-            onClick={() => setSelectedJobId('')}
+            onClick={closeOffer}
           >
             <XIcon />
           </Button>
         </header>
 
-        <div className="flex-1 min-h-0 px-5 overflow-y-auto scrollbar-thin">{children}</div>
+        <div
+          ref={scrollRef}
+          aria-busy={isLoading}
+          className="flex-1 min-h-0 px-5 overflow-y-auto scrollbar-thin"
+        >
+          {isLoading ? <PostDetailsSkeleton /> : undefined}
+          {/* Only hidden, because mounting it again would show its own skeleton for longer */}
+          <div className={isLoading ? 'hidden' : 'contents'}>{children}</div>
+        </div>
       </div>
     </aside>
   );
