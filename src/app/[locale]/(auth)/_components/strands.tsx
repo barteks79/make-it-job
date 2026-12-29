@@ -13,9 +13,9 @@ type StrandsProps = {
 // A bundle of thin lines. The drawing is stretched to the size of its box and the strokes
 // keep their width, so the ends of the lines stay next to elements positioned in percent.
 //
-// The lines are revealed by sliding a window with a soft edge over them: the window moves in
-// and the drawing moves the opposite way by the same distance, so the lines stay in place.
-// Only transforms change, so the browser draws the lines once and not in every frame
+// The lines are revealed by sliding a mask with a soft edge over them. Only the mask moves. An
+// earlier version moved the drawing against a moving window, and the lines shook in browsers
+// which don't keep two animations in the same place in every frame
 export function Strands({ paths, area, direction, className }: StrandsProps) {
   const gradientId = `strands-${direction}`;
   const isRight = direction === 'right';
@@ -31,24 +31,21 @@ export function Strands({ paths, area, direction, className }: StrandsProps) {
         height: `${area.height}%`
       }}
     >
-      {/* A quarter longer than the box, so its soft edge ends up outside */}
+      {/* The mask is a quarter longer than the box, so its soft edge ends up outside */}
       <div
         className={cn(
-          'overflow-hidden',
+          'size-full mask-no-repeat',
           isRight
-            ? 'w-[125%] h-full mask-[linear-gradient(to_right,black_80%,transparent)] motion-safe:animate-strands-window-right'
-            : 'w-full h-[125%] mask-[linear-gradient(to_bottom,black_80%,transparent)] motion-safe:animate-strands-window-down'
+            ? 'mask-[linear-gradient(to_right,black_80%,transparent)] mask-size-[125%_100%] motion-safe:animate-strands-right'
+            : 'mask-[linear-gradient(to_bottom,black_80%,transparent)] mask-size-[100%_125%] motion-safe:animate-strands-down'
         )}
       >
+        {/* On its own layer, so the lines are not drawn again when the mask moves */}
         <svg
           viewBox={`${area.x} ${area.y} ${area.width} ${area.height}`}
           preserveAspectRatio="none"
           fill="none"
-          className={
-            isRight
-              ? 'w-4/5 h-full motion-safe:animate-strands-drawing-right'
-              : 'w-full h-4/5 motion-safe:animate-strands-drawing-down'
-          }
+          className="size-full will-change-transform"
         >
           <defs>
             <linearGradient
