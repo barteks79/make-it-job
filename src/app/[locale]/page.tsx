@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { io } from 'next/cache';
 import { useTranslations } from 'next-intl';
+import { hasSessionCookie } from '@/lib/auth/has-session-cookie';
 import { getOfferSummaries } from '@/lib/post/get-offer-summaries';
 
 import { GeistMono } from 'geist/font/mono';
@@ -27,7 +28,7 @@ export default function HomePage() {
     <div
       className={`relative flex-1 overflow-x-clip overflow-y-auto scroll-smooth motion-reduce:scroll-auto ${GeistMono.variable} ${GeistPixelSquare.variable}`}
     >
-      <FloatingNavigation />
+      <FloatingNavigation hasSession={hasSessionCookie()} />
 
       <main>
         <section className="relative isolate -mt-20 pt-36 pb-24 md:pt-40 md:pb-32">

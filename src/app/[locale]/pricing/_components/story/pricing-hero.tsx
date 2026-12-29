@@ -4,7 +4,8 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PricingBackdrop } from '../pricing-backdrop';
-import { HeroAction } from './hero-action';
+import { SignUpFallback } from '../sign-up-fallback';
+import { HeroAction, HeroSignUpButton } from './hero-action';
 import { OfferCarousel } from './offer-carousel';
 
 export function PricingHero() {
@@ -23,7 +24,13 @@ export function PricingHero() {
         </p>
 
         <div className="arrive [--delay:240ms] flex flex-wrap justify-center gap-3 pt-2">
-          <Suspense fallback={<Skeleton className="w-42 h-10 rounded-full" />}>
+          <Suspense
+            fallback={
+              <SignUpFallback skeleton={<Skeleton className="w-42 h-10 rounded-full" />}>
+                <HeroSignUpButton />
+              </SignUpFallback>
+            }
+          >
             <HeroAction />
           </Suspense>
           <Button asChild variant="outline" size="lg">

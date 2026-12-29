@@ -3,6 +3,7 @@ import { getUserPlan } from '@/lib/plan/get-user-plan';
 
 import { headers } from 'next/headers';
 import { io } from 'next/cache';
+import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 
@@ -16,14 +17,7 @@ export async function PlanAction({ plan }: { plan: Plan }) {
   await io(); // the session check depends on the current time
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session)
-    return (
-      <Button asChild className="w-full" variant={plan.id === 'free' ? 'default' : 'outline'}>
-        <Link href="/sign-up">
-          {plan.id === 'free' ? t('createAccount') : t('startWith', { plan: plan.name })}
-        </Link>
-      </Button>
-    );
+  if (!session) return <SignUpPlanButton plan={plan} />;
 
   const currentPlan = await getUserPlan(session.user.id);
 
@@ -46,5 +40,17 @@ export async function PlanAction({ plan }: { plan: Plan }) {
     >
       {isUpgrade ? t('upgradeTo', { plan: plan.name }) : t('switchTo', { plan: plan.name })}
     </ChangePlanButton>
+  );
+}
+
+export function SignUpPlanButton({ plan }: { plan: Plan }) {
+  const t = useTranslations('Pricing');
+
+  return (
+    <Button asChild className="w-full" variant={plan.id === 'free' ? 'default' : 'outline'}>
+      <Link href="/sign-up">
+        {plan.id === 'free' ? t('createAccount') : t('startWith', { plan: plan.name })}
+      </Link>
+    </Button>
   );
 }
