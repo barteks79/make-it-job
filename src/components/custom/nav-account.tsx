@@ -25,12 +25,20 @@ export function NavAccount({ hasSession }: NavAccountProps) {
   return isWaiting || !auth ? <SignedOutLinks isHidden={isWaiting} /> : <SignedInLinks />;
 }
 
-// Hidden until the session is known, so the buttons don't change after loading
+// Hidden until the session is known, so the buttons don't change after loading. React can hold back
+// the final version for 300 ms after it arrives in the HTML (it shows such parts in groups), so the
+// hidden one shows up as soon as the final one, marked with `data-signed-out`, is in the document
 export function SignedOutLinks({ isHidden }: { isHidden: boolean }) {
   const t = useTranslations('Navigation');
 
   return (
-    <div className={cn('flex items-center gap-1', isHidden ? 'invisible' : undefined)}>
+    <div
+      data-signed-out={isHidden ? undefined : ''}
+      className={cn(
+        'flex items-center gap-1',
+        isHidden ? 'invisible [body:has([data-signed-out])_&]:visible' : undefined
+      )}
+    >
       <Button asChild variant="ghost" className="hidden lg:inline-flex">
         <Link href="/sign-in">{t('signIn')}</Link>
       </Button>
