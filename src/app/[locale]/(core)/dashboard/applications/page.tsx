@@ -17,6 +17,10 @@ import { getLocale } from 'next-intl/server';
 
 type ApplicationsProps = { searchParams: Promise<{ status?: string }> };
 
+// The browser shows a visited page again without loading it, for 1 minute. Short, because other
+// people change it too
+export const unstable_dynamicStaleTime = 60;
+
 export const generateMetadata = createPageMetadata({
   title: 'Applications.title',
   description: 'Applications.text'

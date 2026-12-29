@@ -3,6 +3,7 @@
 import { auth } from '@/lib/auth';
 import { unauthorized } from 'next/navigation';
 import { headers } from 'next/headers';
+import { refresh } from 'next/cache';
 
 import { updateProfile, updateUsername } from './update-db-profile';
 import { shallowCompare } from '@/lib/utils';
@@ -27,4 +28,6 @@ export const saveProfileChanges = async (profileData: ProfileChanges) => {
   // update profile if changed
   if (!shallowCompare(profileData.profile, profileData.initialProfile))
     await updateProfile(ProfileSchema.parse(profileData.profile), userId);
+
+  refresh(); // the browser keeps visited pages of the dashboard
 };

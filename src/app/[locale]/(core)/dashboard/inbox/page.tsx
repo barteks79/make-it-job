@@ -5,6 +5,10 @@ import { InboxPanes, type InboxSearchParams } from './_components/inbox-panes';
 import { InboxSkeleton } from './_components/skeletons';
 import { createPageMetadata } from '@/lib/page-metadata';
 
+// The browser shows a visited page again without loading it, for 1 minute. Short, because other
+// people change it too
+export const unstable_dynamicStaleTime = 60;
+
 export const generateMetadata = createPageMetadata({
   title: 'Inbox.title',
   description: 'Inbox.text'

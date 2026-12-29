@@ -4,6 +4,7 @@ import { auth } from '@/lib/auth';
 import { deleteFile, getFileExists, isFileOwner } from '@/lib/storage';
 import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
+import { refresh } from 'next/cache';
 import { z } from 'zod';
 
 import { replaceImage } from './update-db-profile';
@@ -21,6 +22,7 @@ export const saveImage = async (key: string) => {
 
   const oldImage = await replaceImage(newImage, userId);
   if (oldImage && oldImage !== newImage) await deleteFile('avatar', oldImage, userId);
+  refresh(); // the browser keeps visited pages of the dashboard
 };
 
 export const removeImage = async () => {
@@ -30,4 +32,5 @@ export const removeImage = async () => {
   const { id: userId } = data.user;
   const oldImage = await replaceImage(null, userId);
   if (oldImage) await deleteFile('avatar', oldImage, userId);
+  refresh(); // the browser keeps visited pages of the dashboard
 };

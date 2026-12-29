@@ -17,6 +17,10 @@ import { saveCompany } from '../_actions/save-company';
 
 type EditCompanyProps = { params: Promise<{ companyId: string }> };
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'MyCompanies.edit.title',
   description: 'MyCompanies.edit.text'

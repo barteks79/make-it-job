@@ -16,6 +16,10 @@ import { CompaniesList, CompaniesListSkeleton } from './_components/companies-li
 import { MoreCompanies } from './_components/more-companies';
 import { NoCompanies } from './_components/no-companies';
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'MyCompanies.title',
   description: 'MyCompanies.text'

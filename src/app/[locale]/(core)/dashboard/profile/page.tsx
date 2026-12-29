@@ -11,6 +11,10 @@ import ProfileFormProvider from '@/store/profile-form';
 import { Toaster } from '@/components/ui/sonner';
 import { createPageMetadata } from '@/lib/page-metadata';
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'Profile.title',
   description: 'Profile.text'

@@ -21,6 +21,10 @@ import type { TOfferInput, TOfferTextsInput } from '@/types/offer-schema';
 
 type EditOfferProps = { params: Promise<{ offerId: string }> };
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'OfferForm.edit.title',
   description: 'OfferForm.edit.text'

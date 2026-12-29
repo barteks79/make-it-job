@@ -30,6 +30,10 @@ type OfferPageProps = {
   searchParams: Promise<{ applicant?: string; status?: string }>;
 };
 
+// The browser shows a visited page again without loading it, for 1 minute. Short, because other
+// people change it too
+export const unstable_dynamicStaleTime = 60;
+
 export const generateMetadata = createPageMetadata({
   title: 'Metadata.offerDetails.title',
   description: 'Metadata.offerDetails.description'

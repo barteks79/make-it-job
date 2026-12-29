@@ -6,6 +6,7 @@ import { deleteFile, getFileExists, isFileOwner } from '@/lib/storage';
 import { getResumeByUserId } from '@/lib/resume/get-resume';
 import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
+import { refresh } from 'next/cache';
 import { z } from 'zod';
 
 import { deleteDbResume, upsertDbResume } from './update-db-resume';
@@ -32,6 +33,7 @@ export const saveResume = async (input: z.infer<typeof resumeSchema>) => {
 
   await upsertDbResume({ userId, key, extension, fileName: path.parse(fileName).name });
   if (oldResume && oldResume.key !== key) await deleteFile('resume', oldResume.key, userId);
+  refresh(); // the browser keeps visited pages of the dashboard
 };
 
 export const removeResume = async () => {
@@ -41,4 +43,5 @@ export const removeResume = async () => {
   const { id: userId } = data.user;
   const oldResume = await deleteDbResume(userId);
   if (oldResume) await deleteFile('resume', oldResume.key, userId);
+  refresh(); // the browser keeps visited pages of the dashboard
 };

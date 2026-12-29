@@ -89,6 +89,7 @@ export function DeleteAccountDialog({ email, companyNames }: DeleteAccountDialog
     setIsSigningOut(true);
     await authClient.signOut();
     router.push('/sign-in');
+    router.refresh(); // clears the visited pages kept in the browser
   }
 
   return (
