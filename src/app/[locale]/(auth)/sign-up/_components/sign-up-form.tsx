@@ -56,6 +56,7 @@ export function SignUpForm() {
       {
         onSuccess: () => {
           router.push(COMPLETE_PROFILE_URL);
+          router.refresh(); // clears the pages visited before signing up, kept in the browser
         },
         onError: ({ error }) => {
           if (error.status === 422) {
