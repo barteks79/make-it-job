@@ -16,6 +16,10 @@ import { OfferForm } from '../_components/offer-form';
 import { OfferFormSkeleton } from '../_components/offer-form-skeleton';
 import { postOffer } from './_actions/post-offer';
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'OfferForm.new.title',
   description: 'OfferForm.new.text'

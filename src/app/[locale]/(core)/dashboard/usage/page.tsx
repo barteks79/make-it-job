@@ -14,6 +14,10 @@ import { UsageSections } from './_components/usage-sections';
 import { UsageSkeleton } from './_components/usage-skeleton';
 import { getLocale } from 'next-intl/server';
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'Usage.title',
   description: 'Usage.text'

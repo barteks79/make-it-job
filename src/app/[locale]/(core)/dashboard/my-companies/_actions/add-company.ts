@@ -4,6 +4,7 @@ import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { unauthorized } from 'next/navigation';
 import { redirect } from '@/i18n/navigation';
+import { refresh } from 'next/cache';
 
 import { isLogoUploaded } from '@/lib/company/company-logo';
 import { createCompany, type CreateCompanyError } from '@/lib/company/create-company';
@@ -47,6 +48,7 @@ export async function addCompany(
     return { error: { message: errorMessage('companyNotAdded') } };
   }
 
+  refresh(); // the browser keeps visited pages of the dashboard
   const href = nextPage === 'offer' ? NEXT_PAGES.offer : NEXT_PAGES.companies;
   return redirect({ href, locale: await getActionLocale() });
 }

@@ -16,6 +16,10 @@ import { CompanyFormSkeleton } from '../../_components/company-form-skeleton';
 import { MoreCompanies } from '../_components/more-companies';
 import { addCompany } from '../_actions/add-company';
 
+// The browser shows a visited page again without loading it, for 5 minutes. Only the user changes
+// it, and saving anything clears what the browser keeps
+export const unstable_dynamicStaleTime = 300;
+
 export const generateMetadata = createPageMetadata({
   title: 'MyCompanies.new.title',
   description: 'MyCompanies.new.text'
