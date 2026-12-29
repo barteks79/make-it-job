@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
+import { hasSessionCookie } from '@/lib/auth/has-session-cookie';
 
 import { PLANS } from '@/config/pricing';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -8,9 +9,10 @@ import { FloatingNavigation } from '@/components/custom/floating-navigation';
 import { SiteFooter } from '@/components/custom/site-footer';
 import { Spotlight } from '@/components/custom/spotlight';
 import { createPageMetadata } from '@/lib/page-metadata';
-import { PlanAction } from './_components/plan-action';
+import { PlanAction, SignUpPlanButton } from './_components/plan-action';
 import { PlanComparison } from './_components/plan-comparison';
 import { PlanSummary } from './_components/plan-summary';
+import { SignUpFallback } from './_components/sign-up-fallback';
 import { FreeStatement } from './_components/story/free-statement';
 import { JobPostsGrid } from './_components/story/job-posts-grid';
 import { OfferJourney } from './_components/story/offer-journey';
@@ -27,7 +29,7 @@ export default function PricingPage() {
   return (
     // The body does not scroll, so this element does
     <div className="flex-1 overflow-x-clip overflow-y-auto motion-safe:scroll-smooth pointer-coarse:snap-y pointer-coarse:snap-proximity">
-      <FloatingNavigation />
+      <FloatingNavigation hasSession={hasSessionCookie()} />
 
       <main>
         <PricingHero />
@@ -65,7 +67,13 @@ export default function PricingPage() {
 
               {PLANS.map((plan, index) => (
                 <PlanSummary key={plan.id} plan={plan} previousPlan={PLANS[index - 1]}>
-                  <Suspense fallback={<Skeleton className="w-full h-9 rounded-full" />}>
+                  <Suspense
+                    fallback={
+                      <SignUpFallback skeleton={<Skeleton className="w-full h-9 rounded-full" />}>
+                        <SignUpPlanButton plan={plan} />
+                      </SignUpFallback>
+                    }
+                  >
                     <PlanAction plan={plan} />
                   </Suspense>
                 </PlanSummary>

@@ -1,25 +1,29 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
-import { authClient } from '@/lib/auth/client';
 
 import { Link, usePathname } from '@/i18n/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Logo } from './logo';
 import MobileNav from './mobile-nav';
-import NavProfileDropdown from './nav-profile-dropdown';
+import { NavAccount, SignedOutLinks } from './nav-account';
 
 import { LANDING_LINKS } from '@/config/landing';
-import { cn } from '@/lib/utils';
 import { LanguageSwitch } from './language-switch';
 import { ThemeSwitch } from './theme-switch';
 
+type FloatingNavigationProps = {
+  // `hasSessionCookie()` passed without `await`: shows the sign-up button without waiting for the
+  // session. Client components, such as error.tsx, can't give it
+  hasSession?: Promise<boolean>;
+};
+
 // Floats over the landing and the pricing page. It has to be the first child of the element
 // that scrolls, and the section below goes under it with a negative margin
-export function FloatingNavigation() {
+export function FloatingNavigation({ hasSession }: FloatingNavigationProps) {
   const t = useTranslations('Navigation');
-  const { data: auth, isPending } = authClient.useSession();
   const pathname = usePathname();
 
   return (
@@ -56,31 +60,9 @@ export function FloatingNavigation() {
           <LanguageSwitch className="hidden md:flex" />
           <ThemeSwitch className="hidden size-7.5 md:inline-flex" />
 
-          {/* Hidden until the session is known, so the buttons don't change after loading */}
-          <div
-            className={cn(
-              'flex items-center gap-1 transition-opacity',
-              isPending ? 'invisible opacity-0' : 'opacity-100'
-            )}
-          >
-            {auth ? (
-              <>
-                <Button asChild variant="ghost" className="hidden lg:inline-flex">
-                  <Link href="/dashboard/applications">{t('myApplications')}</Link>
-                </Button>
-                <NavProfileDropdown />
-              </>
-            ) : (
-              <>
-                <Button asChild variant="ghost" className="hidden lg:inline-flex">
-                  <Link href="/sign-in">{t('signIn')}</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/sign-up">{t('createAccount')}</Link>
-                </Button>
-              </>
-            )}
-          </div>
+          <Suspense fallback={<SignedOutLinks isHidden />}>
+            <NavAccount hasSession={hasSession} />
+          </Suspense>
         </div>
       </nav>
     </header>
